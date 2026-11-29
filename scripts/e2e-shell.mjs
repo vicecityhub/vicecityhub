@@ -180,7 +180,7 @@ async function go(page, p, { tap = false } = {}) {
 const STORY = fs.readdirSync(path.join(DIST, 'n')).filter((d) => /^\d+-/.test(d)).sort().pop();
 
 const SECTIONS = [
-  ['/vicecityhub/document.html', 'React'], ['/vicecityhub/community.html', 'React'], ['/vicecityhub/market.html', 'React'],
+  ['/vicecityhub/document.html', 'React'], ['/vicecityhub/guides.html', 'React'], ['/vicecityhub/community.html', 'React'], ['/vicecityhub/market.html', 'React'],
   ['/vicecityhub/realestate.html', 'React'], ['/vicecityhub/rp.html', 'React'], ['/vicecityhub/agents.html', 'React'],
   ['/vicecityhub/highlights.html', 'React'], ['/vicecityhub/index.html', 'React'], ['/vicecityhub/news.html', 'React'],
   ['/vicecityhub/n/', 'static'], ...(STORY ? [[`/vicecityhub/n/${STORY}/`, 'static']] : []),

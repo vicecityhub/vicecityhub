@@ -36,6 +36,10 @@ export default function agentSurface(): Plugin {
   if (!cfg) throw new Error('[agent-surface] site.config.json not found or invalid');
   const { site: SITE, api: API } = cfg;
   const feed = (name: string): Record<string, any>[] => readJson<Feed>(join(root, 'public', 'data', `${name}.json`))?.items || [];
+  // Guides & Easter Eggs: the page is a JavaScript app with tabs, so crawlers that do not run it (and never click a tab) get the index here.
+  const GUIDE_SECTIONS: [string, string][] = [['walkthrough', 'Walkthroughs'], ['side-quest', 'Side quests'], ['easter-egg', 'Easter eggs'], ['collectible', 'Collectibles'], ['tip', 'Tips'], ['cheat', 'Cheats']];
+  const guides = (): { id: string; category: string; title: string; summary: string }[] =>
+    readJson<{ entries: { id: string; category: string; title: string; summary: string }[] }>(join(root, 'src', 'data', 'guides.json'))?.entries || [];
 
   // donations: purpose text comes from the generated public/data/donate.json (itself mirrored from the live /v1/donate)
   const DON_PURPOSE = readJson<{ purpose?: string }>(join(root, 'public', 'data', 'donate.json'))?.purpose
@@ -72,6 +76,15 @@ export default function agentSurface(): Plugin {
         description: 'REST + MCP interface for AI agents: GTA VI news, RP data, catalog and price-locked agent purchases with human-set spend limits.',
         documentation: `${SITE}/llms-full.txt`, termsOfService: `${SITE}/agents.html`,
       });
+    }
+    if (page.feed === 'guides') {
+      const all = guides();
+      g.push({
+        '@type': 'ItemList', '@id': `${url}#list`, numberOfItems: all.length,
+        itemListElement: GUIDE_SECTIONS.map(([c, label], i) => ({ '@type': 'ListItem', position: i + 1, name: `${label} (${all.filter((e) => e.category === c).length})`, url: `${url}#${c}` })),
+      });
+      const node = g.find((x) => x['@id'] === `${url}#page`);
+      if (node) node.about = { '@type': 'VideoGame', name: 'Grand Theft Auto VI' };
     }
     if (page.feed === 'news') {
       g.push({
@@ -147,6 +160,10 @@ export default function agentSurface(): Plugin {
     const news = feed('news');
     if (page.feed === 'news' || page.file === 'index.html') {
       data += `<section><h2>Latest news</h2><ul>${news.slice(0, page.feed === 'news' ? 25 : 8).map((n) => li(n.url || `${SITE}/news.html?id=${n.id}`, n.title, clip(n.summary, 180))).join('')}</ul></section>`;
+    }
+    if (page.feed === 'guides') {
+      data += GUIDE_SECTIONS.map(([c, label]) => `<section><h2>${esc(label)}</h2><ul>${guides().filter((e) => e.category === c)
+        .map((e) => `<li><a href="${esc(`${SITE}/${page.file}#${e.id}`)}">${esc(e.title)}</a> — ${esc(clip(e.summary, 220))}</li>`).join('')}</ul></section>`).join('');
     }
     if (page.feed === 'catalog') {
       const rows = feed('catalog').slice(0, 40).map((i) => `<li>${esc(i.title)} — ${esc(i.kind)} — ${typeof i.price_usd === 'number' ? '$' + Number(i.price_usd).toFixed(2) : esc(i.price_note || 'price on request')} — SKU ${esc(i.sku)}</li>`).join('');

@@ -23,6 +23,7 @@ export default defineConfig({
         market:        path.resolve(__dirname, 'market.html'),
         realestate:    path.resolve(__dirname, 'realestate.html'),
         document:      path.resolve(__dirname, 'document.html'),
+        guides:        path.resolve(__dirname, 'guides.html'),
         community:     path.resolve(__dirname, 'community.html'),
         profile:       path.resolve(__dirname, 'profile.html'),
         post:          path.resolve(__dirname, 'post.html'),

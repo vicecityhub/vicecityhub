@@ -279,6 +279,7 @@ ${ag.length ? `<ul class="list">${ag.map((a) => `<li class="card"><b style="colo
     date: 'Countdown, platforms and the FAQ.',
     isout: 'The one-word answer.',
     document: 'Every car, bike and boat in one searchable database.',
+    guides: 'Walkthroughs, Easter eggs, collectibles, tips and cheats. Spoiler-shielded.',
     realestate: 'Properties in Dynasty 8.',
     community: 'Forum, streams, podcasts and listings by the community.',
     rp: 'GTA RP servers, jobs, factions and mods.',

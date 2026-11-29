@@ -27,6 +27,8 @@
       "description": "Screenshots and short clips from GTA, posted by signed-in Hub players, plus auto-drops from the live Restream." },
     { "file": "document.html", "title": "GTA VI Vehicles", "kind": "CollectionPage", "priority": "0.8", "freq": "weekly", "index": true,
       "description": "Every GTA VI vehicle in one searchable database: filter by class, maker and status, and see the real-life car behind each one." },
+    { "file": "guides.html", "title": "GTA VI Guides & Easter Eggs", "kind": "CollectionPage", "priority": "0.8", "freq": "daily", "index": true, "feed": "guides",
+      "description": "GTA VI walkthroughs for every story mission, side quests, Easter eggs, collectibles, money tips and cheats: searchable, spoiler-shielded, with a tick-off checklist." },
     { "file": "realestate.html", "title": "Vice City Real Estate", "kind": "WebPage", "priority": "0.6", "freq": "weekly", "index": true,
       "description": "Leonida virtual real estate showcase and listings." },
     { "file": "post.html", "title": "Post", "kind": "WebPage", "priority": "0.1", "freq": "daily", "index": false,

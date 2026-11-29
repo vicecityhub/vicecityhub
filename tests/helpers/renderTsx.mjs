@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
 
-export async function renderTsx(file, props = {}, children = '') {
+export async function renderTsx(file, props = {}, children = '', exportName = 'default') {
   const dir = mkdtempSync(join(tmpdir(), 'vch-ssr-'));
   const out = join(dir, 'entry.mjs');
   try {
@@ -17,7 +17,8 @@ export async function renderTsx(file, props = {}, children = '') {
         contents: `
           import React from 'react';
           import { renderToStaticMarkup } from 'react-dom/server';
-          import Comp from ${JSON.stringify(resolve(ROOT, file))};
+          import * as M from ${JSON.stringify(resolve(ROOT, file))};
+          const Comp = M[${JSON.stringify(exportName)}];
           export default (props, children) => renderToStaticMarkup(React.createElement(Comp, props, children));`,
         resolveDir: ROOT,
         loader: 'js',

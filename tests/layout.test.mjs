@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderTsx } from './helpers/renderTsx.mjs';
 
-const PAGES = ['home', 'news', 'market', 'realestate', 'document', 'community', 'profile', 'rp', 'agents', 'highlights'];
+const PAGES = ['home', 'news', 'market', 'realestate', 'document', 'guides', 'community', 'profile', 'rp', 'agents', 'highlights'];
 
 const shell = (page) => renderTsx('src/components/Layout.tsx', { activePage: page }, 'CHILD-MARKER');
 
@@ -28,7 +28,7 @@ test('on first render every overlay is closed and the visitor is a guest', async
   assert.ok(!html.includes('Sign out') && !/Logout/i.test(html), 'no member controls for a guest');
 });
 
-test('all ten page keys render, and the active page changes the navigation markup', async () => {
+test('all eleven page keys render, and the active page changes the navigation markup', async () => {
   const seen = new Set();
   for (const page of PAGES) {
     const html = await shell(page);

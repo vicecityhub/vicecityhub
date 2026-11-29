@@ -6,6 +6,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { validateFile } from './lib/guides-schema.mjs';
 
 const DIST = 'dist';
 const cfg = JSON.parse(readFileSync('site.config.json', 'utf8'));
@@ -94,6 +95,29 @@ const sm = read('sitemap.xml');
 check('sitemap lists agents.html', sm.includes('/agents.html'));
 check('sitemap lists highlights.html', sm.includes('/highlights.html'));
 check('highlights.html: H1 + canonical', read('highlights.html').includes('<h1') && read('highlights.html').includes('rel=\"canonical\"'));
+
+// Guides & Easter Eggs: one page, data validated, every entry reachable for crawlers, and no source address leaks into the build
+check('sitemap lists guides.html', sm.includes('/guides.html'));
+check('guides.html: H1 + canonical', read('guides.html').includes('<h1') && read('guides.html').includes('rel=\"canonical\"'));
+{
+  const guides = JSON.parse(readFileSync('src/data/guides.json', 'utf8'));
+  const prov = JSON.parse(readFileSync('docs/guides-provenance.json', 'utf8'));
+  const problems = validateFile(guides, { needId: true, published: true });
+  check(`guides data: ${guides.entries.length} entries valid (schema, mission index, no sources)`, problems.length === 0, problems.slice(0, 3).join(' | '));
+  const g = read('guides.html');
+  const missing = guides.entries.filter((e) => !g.includes(`#${e.id}`));
+  check('guides.html: <noscript> index links every guide', missing.length === 0, missing.slice(0, 3).map((e) => e.id).join(', '));
+  check('guides.html: ItemList + about in JSON-LD', g.includes('"@type":"ItemList"') && g.includes('Grand Theft Auto VI'));
+  check('guides.html: one page for every guide, none of them separate (no /guides/ tree)', !existsSync(join(DIST, 'guides')));
+  // the audit trail stays in the repo: not one source address may appear in anything that is deployed
+  const urls = [...new Set(Object.values(prov.entries).flatMap((e) => e.sources.map((x) => x.url)))];
+  const files = [];
+  const walk = (d) => { for (const n of readdirSync(join(DIST, d), { withFileTypes: true })) { const rel = d ? `${d}/${n.name}` : n.name; if (n.isDirectory()) walk(rel); else if (/\.(js|html|json|txt|xml|css)$/.test(n.name)) files.push(rel); } };
+  walk('');
+  const leaks = [];
+  for (const f of files) { const t = read(f); for (const u of urls) if (t.includes(u)) { leaks.push(`${f}: ${u}`); break; } }
+  check(`guides: none of the ${urls.length} source addresses is in the deployed files`, leaks.length === 0, leaks.slice(0, 3).join(' | '));
+}
 check('sitemap has no noindex pages', !/post\.html|profile\.html|reset-password\.html/.test(sm));
 const rb = read('robots.txt');
 check('robots.txt allows AI agents', /User-agent: ChatGPT-User/.test(rb) && /User-agent: Claude-User/.test(rb) && /Sitemap:/.test(rb));
