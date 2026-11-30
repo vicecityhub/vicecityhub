@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import nav from '../lib/nav.json';
 
 type Item = { href: string; label: string; key: string; badge?: string };
@@ -14,20 +14,57 @@ const Badge = ({ text }: { text: string }) => (
   <span className="text-[8px] px-1.5 py-0.5 rounded border border-neonPink/60 bg-neonPink/10 text-neonPink font-orbitron font-black mr-1.5">{text}</span>
 );
 
-/** One-row desktop menu: five groups, dropdowns open on hover, keyboard focus or click. */
+/** Which dropdown is open. `pinned`: opened by a click or Enter, so it stays until Esc, an outside click or another menu opens. */
+type OpenMenu = { key: string; pinned: boolean } | null;
+
+/** A hover-opened menu closes this long after the pointer leaves it, which bridges the gap between two groups. */
+const CLOSE_DELAY_MS = 140;
+
+/**
+ * One-row desktop menu: five groups with dropdowns. ONE state says which dropdown is open and hover, click and keyboard focus
+ * all write to it, so two dropdowns can never be open together (they used to stack: a click-opened menu stayed up while
+ * hover or focus opened its neighbour). The visibility is state only, no CSS `group-hover` or `focus-within`.
+ *  - mouse hover opens a group and closes the others; leaving closes it (unless a click pinned it);
+ *  - click or Enter pins it, a second click closes it; touch and pen work through the click alone;
+ *  - Tab onto a group (keyboard focus) opens it, Tab out closes it; Esc closes and keeps the focus on the button.
+ */
 export function DesktopNav({ activePage }: { activePage: string }) {
-  const [openKey, setOpenKey] = useState<string | null>(null);
+  const [open, setOpen] = useState<OpenMenu>(null);
+  const openRef = useRef<OpenMenu>(null);
+  openRef.current = open;
+  const root = useRef<HTMLDivElement>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const skipFocusOpen = useRef(false);
+  const cancelClose = () => window.clearTimeout(timer.current);
 
   useEffect(() => {
-    const close = (e: MouseEvent) => {
-      if (!(e.target as HTMLElement)?.closest?.('[data-navgroup]')) setOpenKey(null);
+    const outside = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement)?.closest?.('[data-navgroup]')) setOpen(null);
     };
-    document.addEventListener('click', close);
-    return () => document.removeEventListener('click', close);
+    const escape = (e: KeyboardEvent) => {
+      const current = openRef.current;
+      if (e.key !== 'Escape' || !current) return;
+      setOpen(null);
+      // Focus inside the panel (on a link): hand it back to the group's button, without that focus re-opening the menu.
+      const group = root.current?.querySelector<HTMLElement>(`[data-navgroup="${current.key}"]`);
+      const button = group?.querySelector<HTMLButtonElement>('button');
+      if (button && group?.contains(document.activeElement) && document.activeElement !== button) {
+        skipFocusOpen.current = true;
+        button.focus();
+        skipFocusOpen.current = false;
+      }
+    };
+    document.addEventListener('click', outside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('click', outside);
+      document.removeEventListener('keydown', escape);
+      window.clearTimeout(timer.current);
+    };
   }, []);
 
   return (
-    <div className="hidden lg:flex flex-1 items-center justify-center gap-9 font-bold tracking-widest text-xs uppercase">
+    <div ref={root} className="hidden lg:flex flex-1 items-center justify-center gap-9 font-bold tracking-widest text-xs uppercase">
       {groups.map((g) => {
         const active = groupActive(g, activePage);
         const tone = active ? 'text-neonCyan neon-text-cyan' : 'text-gray-400';
@@ -39,26 +76,54 @@ export function DesktopNav({ activePage }: { activePage: string }) {
             </a>
           );
         }
-        const open = openKey === g.key;
+        const isOpen = open?.key === g.key;
+        const panelId = `navmenu-${g.key}`;
         return (
-          <div key={g.key} data-navgroup className="relative group">
+          <div
+            key={g.key}
+            data-navgroup={g.key}
+            className="relative"
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'mouse') return;
+              cancelClose();
+              setOpen((o) => (o?.key === g.key ? o : { key: g.key, pinned: false }));
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType !== 'mouse') return;
+              cancelClose();
+              timer.current = window.setTimeout(() => setOpen((o) => (o?.key === g.key && !o.pinned ? null : o)), CLOSE_DELAY_MS);
+            }}
+            onFocus={(e) => {
+              // Keyboard focus only: a mouse click also focuses the button, and that must not open it before the click does.
+              if (skipFocusOpen.current || !(e.target as HTMLElement).matches(':focus-visible')) return;
+              cancelClose();
+              setOpen((o) => (o?.key === g.key ? o : { key: g.key, pinned: false }));
+            }}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen((o) => (o?.key === g.key ? null : o));
+            }}
+          >
             <button
               type="button"
               aria-haspopup="true"
-              aria-expanded={open}
-              onClick={() => setOpenKey(open ? null : g.key)}
+              aria-expanded={isOpen}
+              aria-controls={panelId}
+              onClick={() => {
+                cancelClose();
+                setOpen((o) => (o?.key === g.key && o.pinned ? null : { key: g.key, pinned: true }));
+              }}
               className={`py-2 uppercase tracking-widest font-bold hover:text-neonCyan transition-all ${tone}`}
             >
               {g.label} <span aria-hidden className="text-[9px] opacity-70">▾</span>
             </button>
-            <div className={`absolute left-1/2 -translate-x-1/2 top-full pt-3 z-[700] group-hover:block group-focus-within:block ${open ? 'block' : 'hidden'}`}>
+            <div id={panelId} className={`absolute left-1/2 -translate-x-1/2 top-full pt-3 z-[700] ${isOpen ? 'block' : 'hidden'}`}>
               <div className="glass-card min-w-[210px] py-2 border border-neonPink/25 shadow-2xl flex flex-col">
                 {g.items.map((it) => (
                   <a
                     key={it.key}
                     href={`./${it.href}`}
                     aria-current={it.key === activePage ? 'page' : undefined}
-                    className={`px-5 py-2.5 flex items-center hover:bg-white/5 hover:text-neonCyan transition-all ${it.key === activePage ? 'text-neonCyan neon-text-cyan' : 'text-gray-300'}`}
+                    className={`px-5 py-2.5 flex items-center whitespace-nowrap hover:bg-white/5 hover:text-neonCyan transition-all ${it.key === activePage ? 'text-neonCyan neon-text-cyan' : 'text-gray-300'}`}
                   >
                     {it.badge && <Badge text={it.badge} />}
                     {it.label}
