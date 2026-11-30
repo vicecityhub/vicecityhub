@@ -76,7 +76,11 @@ test('static menu: the inline script owns hover, click, keyboard focus and Escap
     assert.ok(script.includes(part), `script is missing ${part}`);
   }
   // one open at a time: showing a menu shuts every other one first
-  assert.ok(/function show\(d,pin\)\{dd\.forEach\(function\(x\)\{if\(x!==d\)shut\(x\)\}\)/.test(script), 'show() closes the other menus');
+  assert.ok(/function show\(d\)\{dd\.forEach\(function\(x\)\{if\(x!==d\)shut\(x\)\}\)/.test(script), 'show() closes the other menus');
+  // a click never pins a menu: no pinned state, the pointer leaving always closes it, only a tap (touch/pen) toggles
+  assert.ok(!script.includes("'pin'"), 'no pinned state');
+  assert.ok(/'pointerleave',function\(e\)\{[^}]*setTimeout\(function\(\)\{shut\(d\)\},140\)/.test(script), 'pointerleave always closes the menu');
+  assert.ok(script.includes("'pointerdown'") && script.includes("pr==='touch'||pr==='pen'"), 'only a tap toggles');
   // the old per-button toggle that left hover and focus-within to show a second panel is gone
   assert.ok(!script.includes("document.querySelectorAll('.ddb').forEach"), 'old click-only handler removed');
 });

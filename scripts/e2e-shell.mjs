@@ -14,7 +14,8 @@
  *   - modified clicks, new tabs and a failing fetch behave like plain links (the real navigation fallback);
  *   - the kill switch (?softnav=off) reproduces the old behaviour, which proves the harness would catch the bug.
  *   - the header dropdowns (scenario "menu", React and static pages): ONE menu is open at a time whatever opened the others
- *     (click, pointer, keyboard, touch), click pins and toggles, Esc and an outside click close, links inside still work.
+ *     (click, pointer, keyboard, touch), a mouse click never pins a menu (it closes when the pointer leaves), a tap toggles, Esc and an
+ *     outside click close, links inside still work.
  * Needs Playwright (preinstalled in agent sandboxes) and ffmpeg (only to generate the test tracks).
  */
 import { spawnSync } from 'node:child_process';
@@ -480,6 +481,7 @@ async function scenarioMenu(browser) {
     for (let i = 0; i < 40 && !(await onButton(page)); i++) await page.keyboard.press('Tab');
   };
   const one = (v) => v.length === 1;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
   for (const [kind, p] of PAGES) {
     const tag = `menu ${kind} ${p}`;
@@ -515,14 +517,24 @@ async function scenarioMenu(browser) {
       check(`${tag}: a hover-opened menu closes when the pointer leaves`, (await shown(page)).length === 0);
       await ctx.close();
     }
-    { // a click pins the menu; an outside click closes it; a second click toggles
+    { // a mouse click must NOT pin the menu: it closes as soon as the pointer leaves (owner's report after the first fix)
       const { ctx, page, btns } = await fresh();
-      await btns[0].click(); await page.mouse.move(700, 600, { steps: 8 }); await sleep(450);
-      check(`${tag}: a click-opened menu stays while the pointer is elsewhere`, one(await shown(page)));
-      await page.mouse.click(700, 600); await sleep(200);
-      check(`${tag}: a click outside closes it`, (await shown(page)).length === 0);
-      await btns[1].click(); await btns[1].click(); await sleep(400);
-      check(`${tag}: a second click on the same button closes it`, (await shown(page)).length === 0 && (await btns[1].getAttribute('aria-expanded')) === 'false');
+      await btns[0].click(); await sleep(200);
+      const clicked = await shown(page);
+      await page.mouse.move(700, 600, { steps: 8 }); await sleep(450);
+      const left = await shown(page);
+      check(`${tag}: a click opens the menu and it closes when the pointer leaves (no pinning)`, one(clicked) && left.length === 0, JSON.stringify([clicked, left]));
+      check(`${tag}: aria-expanded follows the state`, (await btns[0].getAttribute('aria-expanded')) === 'false');
+      // a click on a menu the pointer has already opened keeps it open (no flicker); leaving still closes it
+      const [x, y] = await mid(btns[1]);
+      await page.mouse.move(x, y, { steps: 8 }); await sleep(300);
+      const hovered = await shown(page);
+      await btns[1].click(); await sleep(300);
+      const afterClick = await shown(page);
+      await page.mouse.move(700, 600, { steps: 8 }); await sleep(450);
+      check(`${tag}: a click on a hover-opened menu keeps it open, leaving closes it`, one(hovered) && same(afterClick, hovered) && (await shown(page)).length === 0, JSON.stringify([hovered, afterClick, await shown(page)]));
+      await page.mouse.move(x, y, { steps: 8 }); await sleep(300);
+      check(`${tag}: coming back opens it again`, one(await shown(page)));
       await ctx.close();
     }
     { // Escape, from the button and from inside the panel
@@ -542,11 +554,13 @@ async function scenarioMenu(browser) {
       const first = await page.evaluate(() => document.activeElement.textContent.replace(/[\u25be]/g, '').trim());
       const n = await page.evaluate(() => document.activeElement.nextElementSibling.querySelectorAll('a').length);
       const v1 = await shown(page);
+      await page.keyboard.press('Enter'); await sleep(150);
+      const vEnter = await shown(page);
       for (let i = 0; i < n; i++) await page.keyboard.press('Tab');
       const v2 = await shown(page);
       await page.keyboard.press('Tab'); await sleep(100);
       const v3 = await shown(page);
-      check(`${tag}: Tab opens a group, its links keep it open, the next group replaces it`, v1.length === 1 && v1[0] === first && v2.length === 1 && v2[0] === first && one(v3) && v3[0] !== first, JSON.stringify([v1, v2, v3]));
+      check(`${tag}: Tab opens a group, Enter keeps it open, its links keep it open, the next group replaces it`, v1.length === 1 && v1[0] === first && same(vEnter, v1) && v2.length === 1 && v2[0] === first && one(v3) && v3[0] !== first, JSON.stringify([v1, vEnter, v2, v3]));
       await ctx.close();
     }
     { // keyboard focus in A while the mouse hovers C
@@ -560,9 +574,11 @@ async function scenarioMenu(browser) {
     { // touch on a wide screen: tap A, tap B, tap outside
       const { ctx, page, btns } = await fresh({ touch: true });
       await btns[0].tap(); await sleep(200); const t1 = await shown(page);
+      await btns[0].tap(); await sleep(200); const t1b = await shown(page);
+      await btns[0].tap(); await sleep(200);
       await btns[1].tap(); await sleep(200); const t2 = await shown(page);
       await page.touchscreen.tap(700, 600); await sleep(200); const t3 = await shown(page);
-      check(`${tag}: touch: tap A, tap B, tap outside -> one, the other one, none`, one(t1) && one(t2) && t2[0] !== t1[0] && t3.length === 0, JSON.stringify([t1, t2, t3]));
+      check(`${tag}: touch: tap A opens, tap A again closes, tap A then B swaps, tap outside closes`, one(t1) && t1b.length === 0 && one(t2) && t2[0] !== t1[0] && t3.length === 0, JSON.stringify([t1, t1b, t2, t3]));
       await ctx.close();
     }
     { // a link inside an open menu still navigates

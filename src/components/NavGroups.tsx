@@ -14,24 +14,24 @@ const Badge = ({ text }: { text: string }) => (
   <span className="text-[8px] px-1.5 py-0.5 rounded border border-neonPink/60 bg-neonPink/10 text-neonPink font-orbitron font-black mr-1.5">{text}</span>
 );
 
-/** Which dropdown is open. `pinned`: opened by a click or Enter, so it stays until Esc, an outside click or another menu opens. */
-type OpenMenu = { key: string; pinned: boolean } | null;
-
-/** A hover-opened menu closes this long after the pointer leaves it, which bridges the gap between two groups. */
+/** A menu opened by the pointer closes this long after the pointer leaves it, which bridges the gap between two groups. */
 const CLOSE_DELAY_MS = 140;
 
 /**
  * One-row desktop menu: five groups with dropdowns. ONE state says which dropdown is open and hover, click and keyboard focus
  * all write to it, so two dropdowns can never be open together (they used to stack: a click-opened menu stayed up while
  * hover or focus opened its neighbour). The visibility is state only, no CSS `group-hover` or `focus-within`.
- *  - mouse hover opens a group and closes the others; leaving closes it (unless a click pinned it);
- *  - click or Enter pins it, a second click closes it; touch and pen work through the click alone;
- *  - Tab onto a group (keyboard focus) opens it, Tab out closes it; Esc closes and keeps the focus on the button.
+ *  - mouse: hover opens a group and closes the others; moving the pointer away ALWAYS closes it again, also after a click
+ *    (a click used to pin the menu open, which was wrong); a click on the button only opens, it never closes;
+ *  - touch and pen have no hover, so a tap toggles the menu; a tap outside or on another group closes it;
+ *  - keyboard: Tab onto a group opens it, Tab out closes it, Enter keeps it open; Esc closes and keeps the focus on the button.
  */
 export function DesktopNav({ activePage }: { activePage: string }) {
-  const [open, setOpen] = useState<OpenMenu>(null);
-  const openRef = useRef<OpenMenu>(null);
+  const [open, setOpen] = useState<string | null>(null);
+  const openRef = useRef<string | null>(null);
   openRef.current = open;
+  /** pointerType of the press that is about to produce a click; '' = no press, i.e. the keyboard (Enter or Space). */
+  const press = useRef('');
   const root = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const skipFocusOpen = useRef(false);
@@ -46,7 +46,7 @@ export function DesktopNav({ activePage }: { activePage: string }) {
       if (e.key !== 'Escape' || !current) return;
       setOpen(null);
       // Focus inside the panel (on a link): hand it back to the group's button, without that focus re-opening the menu.
-      const group = root.current?.querySelector<HTMLElement>(`[data-navgroup="${current.key}"]`);
+      const group = root.current?.querySelector<HTMLElement>(`[data-navgroup="${current}"]`);
       const button = group?.querySelector<HTMLButtonElement>('button');
       if (button && group?.contains(document.activeElement) && document.activeElement !== button) {
         skipFocusOpen.current = true;
@@ -76,7 +76,7 @@ export function DesktopNav({ activePage }: { activePage: string }) {
             </a>
           );
         }
-        const isOpen = open?.key === g.key;
+        const isOpen = open === g.key;
         const panelId = `navmenu-${g.key}`;
         return (
           <div
@@ -86,21 +86,21 @@ export function DesktopNav({ activePage }: { activePage: string }) {
             onPointerEnter={(e) => {
               if (e.pointerType !== 'mouse') return;
               cancelClose();
-              setOpen((o) => (o?.key === g.key ? o : { key: g.key, pinned: false }));
+              setOpen(g.key);
             }}
             onPointerLeave={(e) => {
               if (e.pointerType !== 'mouse') return;
               cancelClose();
-              timer.current = window.setTimeout(() => setOpen((o) => (o?.key === g.key && !o.pinned ? null : o)), CLOSE_DELAY_MS);
+              timer.current = window.setTimeout(() => setOpen((k) => (k === g.key ? null : k)), CLOSE_DELAY_MS);
             }}
             onFocus={(e) => {
               // Keyboard focus only: a mouse click also focuses the button, and that must not open it before the click does.
               if (skipFocusOpen.current || !(e.target as HTMLElement).matches(':focus-visible')) return;
               cancelClose();
-              setOpen((o) => (o?.key === g.key ? o : { key: g.key, pinned: false }));
+              setOpen(g.key);
             }}
             onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen((o) => (o?.key === g.key ? null : o));
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen((k) => (k === g.key ? null : k));
             }}
           >
             <button
@@ -108,9 +108,16 @@ export function DesktopNav({ activePage }: { activePage: string }) {
               aria-haspopup="true"
               aria-expanded={isOpen}
               aria-controls={panelId}
+              onPointerDown={(e) => {
+                press.current = e.pointerType;
+              }}
               onClick={() => {
+                // A tap has no hover, so it toggles. A mouse click or Enter only opens: the menu is usually open already
+                // (hover or focus did it) and closing it under the cursor would flicker; the pointer leaving closes it.
+                const tap = press.current === 'touch' || press.current === 'pen';
+                press.current = '';
                 cancelClose();
-                setOpen((o) => (o?.key === g.key && o.pinned ? null : { key: g.key, pinned: true }));
+                setOpen((k) => (tap && k === g.key ? null : g.key));
               }}
               className={`py-2 uppercase tracking-widest font-bold hover:text-neonCyan transition-all ${tone}`}
             >
