@@ -626,7 +626,7 @@ export default function Market() {
 
       {/* BLOCK 02 — DOMAINS */}
       <section className="py-20 px-6 max-w-[1280px] mx-auto z-10 relative">
-        <div className="flex items-baseline gap-3 border-b border-white/5 pb-5 mb-10">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/5 pb-5 mb-10">
           <span className="font-orbitron text-xs text-neonOrange font-extrabold tracking-widest">02</span>
           <h2 className="font-orbitron font-extrabold text-3xl tracking-widest uppercase">Web3 <span className="text-neonOrange">Domains</span></h2>
           <span className="text-[10px] font-bold text-gray-500 tracking-widest uppercase ml-auto">Decentralized assets registry</span>
@@ -672,7 +672,7 @@ export default function Market() {
 
       {/* BLOCK 03 — INVESTOR */}
       <section className="py-20 px-6 max-w-[1280px] mx-auto z-10 relative">
-        <div className="flex items-baseline gap-3 border-b border-white/5 pb-5 mb-10">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/5 pb-5 mb-10">
           <span className="font-orbitron text-xs text-neonPink font-extrabold tracking-widest">03</span>
           <h2 className="font-orbitron font-extrabold text-3xl tracking-widest uppercase">Investor <span className="text-neonCyan">Telemetry</span></h2>
           <span className="text-[10px] font-bold text-gray-500 tracking-widest uppercase ml-auto">Take-two corporate intelligence</span>

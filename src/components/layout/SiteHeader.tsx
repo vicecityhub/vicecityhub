@@ -25,7 +25,7 @@ export function SiteHeader(props: SiteHeaderProps) {
   return (
     <nav className="sticky top-0 z-[500] bg-[#07070f]/90 backdrop-blur-xl border-b border-white/5 flex flex-wrap items-center justify-between px-6 lg:px-12 py-[17px] lg:py-3 shadow-2xl">
       <div className="gradient-line absolute left-0 right-0 bottom-0 pointer-events-none" />
-      <a className="font-orbitron font-extrabold text-2xl tracking-widest bg-gradient-to-r from-neonPink to-neonCyan bg-clip-text text-transparent hover:scale-105 transition-transform" href="./index.html">
+      <a className="vch-brand font-orbitron font-extrabold leading-8 tracking-widest bg-gradient-to-r from-neonPink to-neonCyan bg-clip-text text-transparent hover:scale-105 transition-transform" href="./index.html">
         VICE CITY HUB
       </a>
 
@@ -69,7 +69,8 @@ export function SiteHeader(props: SiteHeaderProps) {
         </button>
 
         {/* Hamburger Mobile Menu */}
-        <button aria-label="Toggle menu" aria-expanded={mobileMenuOpen} onClick={onToggleMobileMenu} className="lg:hidden text-gray-200 hover:text-neonPink transition-colors">
+        {/* 40 px touch target; the negative side margins keep the layout width at the 24 px icon, so nothing moves */}
+        <button aria-label="Toggle menu" aria-expanded={mobileMenuOpen} onClick={onToggleMobileMenu} className="lg:hidden -mx-2 flex h-10 w-10 items-center justify-center text-gray-200 hover:text-neonPink transition-colors">
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>

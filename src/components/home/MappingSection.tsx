@@ -14,7 +14,7 @@ export function MappingSection({ session, onOpenModal }: MappingSectionProps) {
 
   return (
     <section className="py-20 px-6 max-w-[1280px] mx-auto" id="mapping">
-      <div className="flex items-baseline gap-3 border-b border-white/5 pb-5 mb-10">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/5 pb-5 mb-10">
         <span className="font-orbitron text-xs text-neonPink font-extrabold tracking-widest">04</span>
         <h2 className="font-orbitron font-extrabold text-3xl tracking-widest uppercase">
           Mapping <span className="text-neonCyan">Project</span>

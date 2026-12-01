@@ -164,7 +164,7 @@ export default function RealEstate() {
 
       {/* CALCULATOR & PROJECTIONS */}
       <section className="py-20 px-6 max-w-[1280px] mx-auto z-10 relative">
-        <div className="flex items-baseline gap-3 border-b border-white/5 pb-5 mb-12">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/5 pb-5 mb-12">
           <span className="font-orbitron text-xs text-neonCyan font-extrabold tracking-widest">01</span>
           <h2 className="font-orbitron font-extrabold text-3xl tracking-widest uppercase">
             ROI <span className="text-neonCyan">Calculator</span>
@@ -341,9 +341,9 @@ export default function RealEstate() {
 
       {/* NEIGHBORHOOD TIERS */}
       <section className="py-20 px-6 max-w-[1280px] mx-auto z-10 relative">
-        <div className="flex items-baseline gap-3 border-b border-white/5 pb-5 mb-10">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/5 pb-5 mb-10">
           <span className="font-orbitron text-xs text-neonPink font-extrabold tracking-widest">02</span>
-          <h2 className="font-orbitron font-extrabold text-3xl tracking-widest uppercase">
+          <h2 className="font-orbitron font-extrabold text-2xl min-[340px]:text-3xl tracking-widest uppercase">
             Neighborhood <span className="text-neonPink">Tiers</span>
           </h2>
           <span className="text-[10px] font-bold text-gray-500 tracking-widest uppercase ml-auto">

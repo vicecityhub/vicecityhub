@@ -66,6 +66,10 @@
 }
 
 @layer components {
+  /* Header logo: 24 px, but it shrinks smoothly below ~377 px so logo + radio + menu buttons stay on ONE row on narrow phones
+     (360 px used to wrap the header into two rows, 340 px and below scrolled sideways). 237 px is the logo's width at 24 px
+     in Orbitron; 140 px = the side padding (48) + the two buttons (80) + a 12 px gap. Static pages: same rule in scripts/lib/seo.mjs. */
+  .vch-brand { font-size: min(24px, calc((100vw - 140px) * 0.1013)); }
   /* Neon Glow Effects */
   .neon-text-pink {
     text-shadow:

@@ -117,7 +117,7 @@ function ArticleCard({ article: a }: { article: Article }) {
 export function InDepthSection() {
   return (
     <section className="py-20 px-6 max-w-[1280px] mx-auto">
-      <div className="flex items-baseline gap-3 border-b border-white/5 pb-5 mb-12">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/5 pb-5 mb-12">
         <span className="font-orbitron text-xs text-neonPink font-extrabold tracking-widest">03</span>
         <h2 className="font-orbitron font-extrabold text-3xl tracking-widest uppercase">
           In <span className="text-neonCyan">Depth</span>

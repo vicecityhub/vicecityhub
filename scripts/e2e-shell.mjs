@@ -16,6 +16,8 @@
  *   - the header dropdowns (scenario "menu", React and static pages): ONE menu is open at a time whatever opened the others
  *     (click, pointer, keyboard, touch), a mouse click never pins a menu (it closes when the pointer leaves), a tap toggles, Esc and an
  *     outside click close, links inside still work.
+ *   - phones (scenario "phone layout", 320 to 412 px, React and static pages): the header stays on ONE row (logo, radio and
+ *     menu button in order, menu button a 40 px target) and no page scrolls sideways.
  * Needs Playwright (preinstalled in agent sandboxes) and ffmpeg (only to generate the test tracks).
  */
 import { spawnSync } from 'node:child_process';
@@ -55,8 +57,9 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': '*' };
 
 // ---- the fake internet ------------------------------------------------------------------------------------------
-async function newContext(browser, { mobile = false, touch = false, state = {} } = {}) {
-  const ctx = await browser.newContext(mobile ? { ...devices['iPhone 13'] } : { viewport: { width: 1280, height: 900 }, ...(touch ? { hasTouch: true } : {}) });
+async function newContext(browser, { mobile = false, touch = false, width = 0, state = {} } = {}) {
+  const phone = width ? { viewport: { width, height: 800 }, screen: { width, height: 800 } } : {};
+  const ctx = await browser.newContext(mobile ? { ...devices['iPhone 13'], ...phone } : { viewport: { width: 1280, height: 900 }, ...(touch ? { hasTouch: true } : {}) });
   state.failFetch = state.failFetch || new Set();
   state.muz = state.muz || LONG_TRACKS; // what the fake bucket lists
   state.docRequests = [];
@@ -598,6 +601,43 @@ async function scenarioMenu(browser) {
   }
 }
 
+// ---- phones: one header row and no sideways scroll ---------------------------------------------------------------
+// The sitewide header used to wrap into two rows at 360 px (the logo is 237 px wide), the static pages scrolled sideways at
+// 340 px and below, and a few pages (home at 320 px, the agent API page everywhere) were wider than the screen.
+async function scenarioPhoneLayout(browser) {
+  const PAGES = [['React', 'index.html'], ['React', 'guides.html'], ['React', 'realestate.html'], ['static', 'is-gta-6-out-yet/'], ['static', 'alley/']];
+  for (const width of [320, 360, 375, 412]) {
+    const ctx = await newContext(browser, { mobile: true, width });
+    for (const [kind, p] of PAGES) {
+      const tag = `phone ${width}px ${kind} ${p}`;
+      const page = await ctx.newPage();
+      await page.goto(BASE + p);
+      await page.waitForSelector('[data-vch-radio]');
+      await page.evaluate(() => document.fonts.ready);
+      await sleep(400);
+      const m = await page.evaluate(() => {
+        const hdr = document.querySelector('nav.sticky, header.top');
+        const box = (el) => { const b = el.getBoundingClientRect(); return { x: b.x, w: b.width, h: b.height, r: b.right }; };
+        return {
+          hdr: box(hdr),
+          brand: box(hdr.querySelector('a[href$="index.html"]')), // the logo: the first link in the header
+          radio: box(hdr.querySelector('[data-vch-radio]')),
+          burger: box(hdr.querySelector('button[aria-label="Toggle menu"], button#burger')),
+          scrollW: document.documentElement.scrollWidth,
+          clientW: document.documentElement.clientWidth,
+        };
+      });
+      check(`${tag}: the header is one row`, m.hdr.h < 90, `height ${m.hdr.h}`);
+      check(`${tag}: logo, radio and menu button sit in order, inside the screen`,
+        m.brand.r + 6 <= m.radio.x && m.radio.r <= m.burger.x && m.burger.r <= m.clientW, JSON.stringify(m));
+      check(`${tag}: the menu button is a 40 px target`, m.burger.w >= 40 && m.burger.h >= 40, `${m.burger.w}x${m.burger.h}`);
+      check(`${tag}: the page does not scroll sideways`, m.scrollW <= m.clientW, `scrollWidth ${m.scrollW}, screen ${m.clientW}`);
+      await page.close();
+    }
+    await ctx.close();
+  }
+}
+
 // ---- run --------------------------------------------------------------------------------------------------------
 // user-gesture-required:              every NEW <audio> element needs its own touch (what iOS Safari and many in-app
 //                                     browsers do), so a document reload silences the music until the next touch;
@@ -615,7 +655,7 @@ for (const policy of POLICIES) {
     ['links', () => scenarioLinks(browser)],
     ['fallback', () => scenarioFallback(browser)],
   ];
-  if (policy === 'user-gesture-required') scenarios.push(['kill switch', () => scenarioKillSwitch(browser)], ['menu', () => scenarioMenu(browser)]);
+  if (policy === 'user-gesture-required') scenarios.push(['kill switch', () => scenarioKillSwitch(browser)], ['menu', () => scenarioMenu(browser)], ['phone layout', () => scenarioPhoneLayout(browser)]);
   for (const [name, run] of scenarios) {
     if (only && !name.includes(only)) continue;
     console.log(`\n== [${policy}] ${name}`);
