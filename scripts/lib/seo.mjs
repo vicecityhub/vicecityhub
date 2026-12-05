@@ -284,7 +284,7 @@ ${shellTag()}
 
 export const org = () => ({
   '@type': 'Organization', '@id': `${SITE}/#org`, name: cfg.name, url: SITE + '/',
-  logo: { '@type': 'ImageObject', url: cfg.logo }, sameAs: ['https://x.com/vicecity_hub', 'https://www.instagram.com/vicecity_hub', KOFI],
+  logo: { '@type': 'ImageObject', url: cfg.logo }, sameAs: ['https://x.com/vicecity_hub', 'https://www.instagram.com/vicecity_hub', 'https://www.youtube.com/@VICECITY_HUB', 'https://www.twitch.tv/vicecityhub', KOFI],
 });
 export const crumbs = (items) => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',

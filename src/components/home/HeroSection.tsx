@@ -1,11 +1,12 @@
 import React from 'react';
 import { WalkthroughBanner } from './WalkthroughBanner';
+import { StreamsBanner } from './StreamsBanner';
 
 interface HeroSectionProps {
   onOpenModal: (id: string, tab?: 'login' | 'register') => void;
 }
 
-/** Hero banner: headline, the full-walkthrough banner and the two call-to-action buttons. */
+/** Hero banner: headline, the full-walkthrough banner, the streams banner (Twitch | YouTube) and the two call-to-action buttons. */
 export function HeroSection({ onOpenModal }: HeroSectionProps) {
   return (
     <header className="flex flex-col items-center justify-center text-center px-6 pt-1 pb-10 lg:pt-2 lg:pb-12 relative overflow-hidden bg-radial-hero">
@@ -32,6 +33,9 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
 
       {/* FULL WALKTHROUGH: full-width banner, sits right above the call-to-action buttons */}
       <WalkthroughBanner />
+
+      {/* STREAMS: one banner split in two (Twitch | YouTube), the visitor picks the platform */}
+      <StreamsBanner />
 
       <div className="relative z-10 flex flex-col items-center max-w-4xl">
         {/* CALL TO ACTIONS */}

@@ -153,7 +153,9 @@ test('hero: no countdown any more, the banner sits between the intro text and th
   assert.ok(at('Explore Hub') < at('Become a Member'));
 });
 
-test('hero: the stream announcement is gone (trailer, Twitch button and Twitch icon)', async () => {
+// 2026-12-04: the owner asked for a streams banner again, this time split in two (Twitch | YouTube, tests/streamsBanner.test.mjs).
+// What stays gone is the OLD announcement: the YouTube trailer with its click-to-play iframe and the jpeg Twitch icon.
+test('hero: the old stream announcement (trailer and jpeg Twitch icon) is not back', async () => {
   const h = await render('HeroSection', { onOpenModal() {} });
-  assert.doesNotMatch(h, /twitch|qL266kKP5E4|stream trailer/i);
+  assert.doesNotMatch(h, /qL266kKP5E4|stream trailer|twitch-logo\.jpe?g|<iframe/i);
 });
