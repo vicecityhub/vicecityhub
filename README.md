@@ -4,12 +4,14 @@
 
 **Live:** https://vicecityhub.github.io/vicecityhub · **Agent docs:** [`/llms.txt`](https://vicecityhub.github.io/vicecityhub/llms.txt) · **Agent console:** [`/agents.html`](https://vicecityhub.github.io/vicecityhub/agents.html)
 
+<a href="https://mcprush.com/to/vice-city-hub-mcp?ref=badge"><img width="380" height="200" src="https://mcprush.com/badge/vice-city-hub-mcp/card.svg" alt="Vice City Hub MCP server" /></a>
+
 ## What v12 adds
 
 | Layer | What | Where |
 |---|---|---|
 | Agent API (REST) | catalog, news, RP data, search, quotes, orders, intents | `supabase/functions/agent-api/` |
-| MCP server | 17 tools, stateless streamable-HTTP | `…/agent-api/mcp` |
+| MCP server | 25 tools (news, RP, catalog, orders, donations, Back Alley), stateless streamable-HTTP; read tools need no key | `…/agent-api/mcp` |
 | Discovery | `llms.txt`, `llms-full.txt`, `.well-known/{agent.json,mcp.json,api-catalog,ai-plugin.json,security.txt}`, `openapi.json` | generated → `public/` |
 | Static feeds | `data/{news,catalog,rp-*}.json` + manifest `data/index.json` | generated → `public/data/` |
 | Per-page SEO/agent markup | `<link>` hints, one JSON-LD `@graph`, `<noscript>` content | `vite-plugins/agent-surface.ts` |

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { supa } from '../lib/SupabaseClient';
 import { HubQueryAnalyticsPanel } from '../components/HubQueryAnalyticsPanel';
+import { McpDirectoryBadge } from '../components/agents/McpDirectoryBadge';
 import { agentApi, ApiError, API, SITE, type CatalogItem, type OwnerKey } from '../lib/agentApi';
 
 /* ───────────────────────── helpers ───────────────────────── */
@@ -123,6 +124,7 @@ when the order status is paid / fulfilling / completed.`;
           <a key={label} href={href} target="_blank" rel="noreferrer" className="border border-white/10 hover:border-neonPink rounded px-3 py-2 uppercase tracking-widest font-bold text-gray-300 hover:text-neonPink transition-all truncate">{label} ↗</a>
         ))}
       </div>
+      <McpDirectoryBadge />
     </div>
   );
 }
