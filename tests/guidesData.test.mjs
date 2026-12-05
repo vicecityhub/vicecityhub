@@ -102,7 +102,7 @@ test('the app and the schema match missions by the same key', () => {
   for (const e of DATA.entries) assert.equal(appKey(e.title), schemaKey(e.title), e.title);
   for (const c of DATA.missionIndex) for (const m of c.missions) assert.equal(appKey(m), schemaKey(m), m);
   assert.equal(appKey('Just A Scratch'), appKey('Just a Scratch'));
-  assert.equal(appKey("Girls' Trap"), appKey('Girls Trap'));
+  assert.equal(appKey("Girls' Trip"), appKey('Girls Trip'));
 });
 
 // ---------------------------------------------------------------------------------------------------------------------------------

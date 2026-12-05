@@ -25,7 +25,7 @@ test('norm and queryTokens: case, accents and punctuation do not matter, at most
   assert.deepEqual(queryTokens(''), []);
   assert.deepEqual(queryTokens('???'), []);
   assert.equal(queryTokens('a b c d e f g h i j').length, 8);
-  assert.equal(missionKey("Girls' Trap"), 'girlstrap');
+  assert.equal(missionKey("Girls' Trip"), 'girlstrip');
   assert.equal(tagLabel('key-lento'), 'key lento');
 });
 
