@@ -1,5 +1,8 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { OFF_AIR } from '../../lib/streamStatus';
+import type { OnAir } from '../../lib/streamStatus';
+import { useStreamStatus } from './useStreamStatus';
 
 /**
  * Where the channel streams. To point a button somewhere else, change its line.
@@ -29,6 +32,22 @@ function YouTubeGlyph() {
   );
 }
 
+/**
+ * The red "LIVE" tag. Shown only when the stream-status function confirmed the broadcast a moment ago (src/lib/streamStatus.ts).
+ * Decorative for screen readers: the link itself says "live now" (see `hint`). The dot pulses only for people who have not asked for less motion.
+ * The dot is a pseudo-element, so the tag is one flat element and the markup stays simple to read out and to test.
+ */
+function LiveChip() {
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-flex flex-none items-center gap-1 rounded-sm bg-[#e11d2e] px-1.5 py-[3px] font-orbitron text-[9px] font-extrabold uppercase leading-none tracking-widest text-white shadow-[0_0_12px_rgba(255,40,60,0.75)] before:block before:h-1.5 before:w-1.5 before:rounded-full before:bg-white before:content-[''] motion-safe:before:animate-pulse"
+    >
+      Live
+    </span>
+  );
+}
+
 interface PlatformLinkProps {
   href: string;
   /** Platform name, small, above the call to action. Hidden from screen readers: the call to action already names it. */
@@ -37,6 +56,8 @@ interface PlatformLinkProps {
   note: string;
   /** Read out after the call to action (screen readers only). */
   hint: string;
+  /** Is this platform on air right now? Only ever true when the stream-status function confirmed it. */
+  live?: boolean;
   /** Classes for this platform's colors, written out in full so the Tailwind compiler can see every one of them. */
   tone: { hover: string; glyph: string; label: string };
   /** Extra classes for the box (the divider between the two halves). */
@@ -45,7 +66,7 @@ interface PlatformLinkProps {
 }
 
 /** One half of the banner. The whole half is the link; the neon of its own platform lights up on hover and on keyboard focus. */
-function PlatformLink({ href, label, cta, note, hint, tone, extra = '', children }: PlatformLinkProps) {
+function PlatformLink({ href, label, cta, note, hint, live = false, tone, extra = '', children }: PlatformLinkProps) {
   return (
     <a
       href={href}
@@ -60,8 +81,12 @@ function PlatformLink({ href, label, cta, note, hint, tone, extra = '', children
         {children}
       </span>
       <span className="min-w-0 flex-1">
-        <span aria-hidden="true" className={`block font-orbitron text-[9px] font-bold uppercase tracking-[0.25em] ${tone.label}`}>
-          {label}
+        {/* The row is as tall as the tag in both states, so the tag appearing (after the page has loaded) moves nothing. */}
+        <span className="flex min-h-[15px] items-center gap-2">
+          <span aria-hidden="true" className={`block font-orbitron text-[9px] font-bold uppercase tracking-[0.25em] ${tone.label}`}>
+            {label}
+          </span>
+          {live && <LiveChip />}
         </span>
         <span className="mt-0.5 block font-orbitron text-[13px] font-extrabold uppercase leading-tight tracking-wide text-white sm:text-base">
           {cta}
@@ -82,10 +107,18 @@ function PlatformLink({ href, label, cta, note, hint, tone, extra = '', children
  * Streams banner for the home page hero: one banner split in two, Twitch on the left and YouTube on the right (stacked on phones),
  * so the visitor picks the platform they like. Rendered under the walkthrough banner, above the call-to-action buttons.
  *
- * No "LIVE" badge on purpose: a static page cannot know whether the channel is on air right now (the old stream banner had none either).
+ * LIVE tags (added 2026-12-06): a static page cannot know whether the channel is on air, so the home page asks the `stream-status` edge
+ * function (our own server, which holds the Twitch and YouTube keys) and shows a red tag on a half only while that platform is confirmed live.
+ * Without a confirmation there is no tag, and the banner is exactly what it was.
  * No iframe, no thumbnail, no image file: both logos are inline SVG and nothing from Twitch or YouTube loads until the click.
  */
 export function StreamsBanner() {
+  const onAir = useStreamStatus();
+  return <StreamsBannerView onAir={onAir} />;
+}
+
+/** The banner itself; `onAir` says which halves wear the LIVE tag. Split from the hook so it can be looked at, and tested, in either state. */
+export function StreamsBannerView({ onAir = OFF_AIR }: { onAir?: OnAir }) {
   return (
     <section aria-label="Vice City Hub streams: Twitch or YouTube" className="relative z-10 mt-4 w-full max-w-[1280px] text-left lg:mt-5">
       {/* A one-pixel border that runs from Twitch purple to YouTube red; the dark glass inside takes a faint tint of both. */}
@@ -110,7 +143,8 @@ export function StreamsBanner() {
               label="Twitch"
               cta="Watch on Twitch"
               note="Live chat, hot takes, zero filter."
-              hint=" (opens Twitch in a new tab)"
+              hint={onAir.twitch ? ' (live now, opens Twitch in a new tab)' : ' (opens Twitch in a new tab)'}
+              live={onAir.twitch}
               tone={{
                 hover: 'hover:bg-[#9146FF]/10 hover:shadow-[inset_0_0_60px_rgba(145,70,255,0.25)] focus-visible:bg-[#9146FF]/10',
                 glyph: 'text-[#9146FF] drop-shadow-[0_0_6px_rgba(145,70,255,0.55)] group-hover:drop-shadow-[0_0_12px_rgba(145,70,255,1)] group-focus-visible:drop-shadow-[0_0_12px_rgba(145,70,255,1)]',
@@ -124,7 +158,8 @@ export function StreamsBanner() {
               label="YouTube"
               cta="Watch on YouTube"
               note="Streams, uploads and the occasional rage-quit."
-              hint=" (opens YouTube in a new tab)"
+              hint={onAir.youtube ? ' (live now, opens YouTube in a new tab)' : ' (opens YouTube in a new tab)'}
+              live={onAir.youtube}
               extra="border-t border-white/10 md:border-l md:border-t-0"
               tone={{
                 hover: 'hover:bg-[#FF0000]/10 hover:shadow-[inset_0_0_60px_rgba(255,0,0,0.22)] focus-visible:bg-[#FF0000]/10',

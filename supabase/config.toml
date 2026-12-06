@@ -19,3 +19,8 @@ entrypoint = "./functions/printful-hub/index.ts"
 enabled = true
 verify_jwt = false
 entrypoint = "./functions/ai-support/index.ts"
+
+[functions.stream-status]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/stream-status/index.ts"

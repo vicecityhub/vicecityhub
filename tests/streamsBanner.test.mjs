@@ -12,6 +12,9 @@ const PLAYLIST = 'https://www.youtube.com/playlist?list=PLChbuGXLVT8w';
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 
 const banner = () => renderTsx('src/components/home/StreamsBanner.tsx', {}, '', 'StreamsBanner');
+// the banner in a chosen state: which halves are confirmed live (the real component asks the stream-status function; see streamStatusClient.test.mjs)
+const view = (onAir) => renderTsx('src/components/home/StreamsBanner.tsx', { onAir }, '', 'StreamsBannerView');
+const chips = (h) => [...h.matchAll(/<span aria-hidden="true" class="[^"]*">Live<\/span>/g)].map((m) => m[0]);
 const hero = () => renderTsx('src/components/home/HeroSection.tsx', { onOpenModal() {} }, '', 'HeroSection');
 
 const openTags = (h, tag) => [...h.matchAll(new RegExp(`<${tag}(?:\\s[^>]*)?>`, 'g'))].map((m) => m[0]);
@@ -58,11 +61,56 @@ test('streams: loads nothing from third parties, the only addresses in the marku
   assert.deepEqual([...addressesIn(await banner())].sort(), [TWITCH, YOUTUBE].sort());
 });
 
-test('streams: a named region with a heading, and no fake "on air" status (a static page cannot know)', async () => {
+test('streams: a named region with a heading, and in the default state no "on air" claim at all (the page itself cannot know)', async () => {
   const h = await banner();
   assert.match(h, /<section aria-label="Vice City Hub streams: Twitch or YouTube"/);
   assert.match(h, /<h2[^>]*>GTA VI Streams: <span[^>]*>Pick Your Platform<\/span><\/h2>/);
   assert.doesNotMatch(h, /live now|on air|online now|streaming now|\bis live\b|animate-pulse|animate-ping/i);
+});
+
+test('live tag: nothing is shown until a platform is confirmed live (default, empty and all-false states are the same plain banner)', async () => {
+  const plain = await banner();
+  for (const h of [plain, await view(), await view({ twitch: false, youtube: false })]) {
+    assert.equal(chips(h).length, 0);
+    assert.doesNotMatch(h, /live now|animate-pulse|animate-ping/i);
+  }
+  assert.equal(await view(), plain, 'the view without data is the banner');
+});
+
+test('live tag: Twitch alone puts one tag on the Twitch half, YouTube alone on the YouTube half, both on both', async () => {
+  const t = linkBoxes(await view({ twitch: true, youtube: false }));
+  assert.deepEqual([chips(t[0]).length, chips(t[1]).length], [1, 0]);
+  const y = linkBoxes(await view({ twitch: false, youtube: true }));
+  assert.deepEqual([chips(y[0]).length, chips(y[1]).length], [0, 1]);
+  const both = linkBoxes(await view({ twitch: true, youtube: true }));
+  assert.deepEqual([chips(both[0]).length, chips(both[1]).length], [1, 1]);
+});
+
+test('live tag: the tag is decorative; the link itself says "live now", and only on the half that is live', async () => {
+  const [twitch, youtube] = linkBoxes(await view({ twitch: true, youtube: false }));
+  assert.equal(spoken(twitch), 'Watch on Twitch Live chat, hot takes, zero filter. (live now, opens Twitch in a new tab)');
+  assert.equal(spoken(youtube), 'Watch on YouTube Streams, uploads and the occasional rage-quit. (opens YouTube in a new tab)');
+  const [, yt] = linkBoxes(await view({ twitch: false, youtube: true }));
+  assert.equal(spoken(yt), 'Watch on YouTube Streams, uploads and the occasional rage-quit. (live now, opens YouTube in a new tab)');
+});
+
+test('live tag: the label row is as tall with or without the tag (nothing jumps when it arrives) and the dot pulses only if motion is welcome', async () => {
+  const row = /class="flex min-h-\[15px\] items-center gap-2"/g;
+  assert.equal([...(await view()).matchAll(row)].length, 2);
+  const on = await view({ twitch: true, youtube: true });
+  assert.equal([...on.matchAll(row)].length, 2);
+  for (const c of chips(on)) {
+    assert.match(c, /motion-safe:before:animate-pulse/);
+    assert.doesNotMatch(c, /(?<!motion-safe:before:)animate-pulse/, 'no pulse outside the motion-safe variant');
+  }
+});
+
+test('live tag: it adds no address, image or frame; still two links, four inline glyphs, nothing loaded from a third party', async () => {
+  const h = await view({ twitch: true, youtube: true });
+  assert.deepEqual([...addressesIn(h)].sort(), [TWITCH, YOUTUBE].sort());
+  assert.doesNotMatch(h, /<img|<iframe|<video|<picture/i);
+  assert.equal(openTags(h, 'a').length, 2);
+  assert.equal(openTags(h, 'svg').length, 4);
 });
 
 test('streams: side by side from md up, stacked on a phone with equal rows; the "or" chip is decorative and click-through', async () => {
