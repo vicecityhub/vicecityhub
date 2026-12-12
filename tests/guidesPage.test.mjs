@@ -33,7 +33,8 @@ test('page: the tab counts and the hero numbers come from the data', async () =>
   assert.ok(html.includes(`${walk}/${missions}`), 'missions covered tile');
   assert.ok(html.includes(`ALL <span class="ml-1 opacity-70">${total}</span>`), 'All tab count');
   assert.ok(html.includes(`${walk} of ${missions} missions written up`));
-  assert.ok(html.includes(`honest about the ${missions - walk} missions we haven&#x27;t covered yet`) || html.includes(`honest about the ${missions - walk} missions we haven't covered yet`));
+  if (missions > walk) assert.ok(html.includes(`honest about the ${missions - walk} missions we haven&#x27;t covered yet`) || html.includes(`honest about the ${missions - walk} missions we haven't covered yet`));
+  else assert.ok(html.includes('with every story mission written up'), 'every mission is covered: the hero says so');
 });
 
 test('page: the story opens at the first chapter, the others are folded, nothing is ticked off, no dialog yet', async () => {
