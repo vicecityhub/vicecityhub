@@ -24,7 +24,7 @@ export function GuideCard({ entry, done, shielded, onOpen, onToggleDone, onRevea
       data-guide={entry.id}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="font-orbitron font-black text-[9px] tracking-widest" style={{ color: meta.color }}>
+        <span className="font-orbitron font-black text-micro tracking-widest" style={{ color: meta.color }}>
           {meta.icon} {meta.singular.toUpperCase()}
         </span>
         <span className="flex items-center gap-2">
@@ -34,13 +34,13 @@ export function GuideCard({ entry, done, shielded, onOpen, onToggleDone, onRevea
           )}
         </span>
       </div>
-      <h3 className="font-orbitron font-black text-[13px] leading-snug text-white">
+      <h3 className="font-orbitron font-black text-[0.9375rem] leading-snug text-white">
         <button type="button" onClick={onOpen} className="text-left after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-neonCyan">
           {entry.title}
         </button>
       </h3>
       <ShieldedText shielded={shielded} onReveal={onReveal}>
-        <p className="text-[13px] leading-snug text-white/60 line-clamp-3">{entry.summary}</p>
+        <p className="text-[0.9375rem] leading-snug text-white/60 line-clamp-3">{entry.summary}</p>
       </ShieldedText>
       {(entry.area || tags.length > 0) && (
         <div className="mt-auto flex flex-wrap gap-1.5 pt-1">

@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import type { LegacyForum } from './useLegacyForum';
 
 const FIELD_CLASS = 'w-full bg-[#050508] border border-white/10 focus:border-neonPink outline-none rounded p-3 text-sm text-white';
-const LABEL_CLASS = 'text-[10px] text-gray-500 uppercase tracking-widest font-bold';
+const LABEL_CLASS = 'text-micro text-gray-500 uppercase tracking-widest font-bold';
 
 /** New / edit Underground Forum topic modal. */
 export function LegacyComposerModal({ forum }: { forum: LegacyForum }) {
@@ -43,7 +43,7 @@ export function LegacyComposerModal({ forum }: { forum: LegacyForum }) {
               className={`${FIELD_CLASS} font-mono`}
               placeholder="Stitch your evidence, coordinate maps, or share rumors..."
             />
-            <span className="text-[10px] text-gray-600 self-end">{body.length}/10000</span>
+            <span className="text-micro text-gray-600 self-end">{body.length}/10000</span>
           </div>
           {error && <p className="text-xs text-neonPink">{error}</p>}
           <button

@@ -23,7 +23,7 @@ export default function News() {
 
         {/* Info notice */}
         <div className="mt-16 text-center max-w-lg mx-auto">
-          <div className="inline-flex items-center gap-2 border border-white/5 px-6 py-3.5 rounded-full bg-[#050508]/60 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-gray-500 font-orbitron">
+          <div className="inline-flex items-center gap-2 border border-white/5 px-6 py-3.5 rounded-full bg-[#050508]/60 text-micro sm:text-xs font-bold uppercase tracking-widest text-gray-500 font-orbitron">
             <Radio size={14} className="text-neonPink animate-pulse" /> Want to publish leaks or analysis? Access your Dashboard.
           </div>
         </div>

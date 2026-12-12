@@ -57,18 +57,18 @@ export default function PromoteServer() {
   return (
     <>
       <div className="glass-card-static rounded-lg p-4 mb-4 border border-neonPink/25">
-        <h3 className="text-[11px] font-orbitron font-black tracking-widest mb-1 text-neonPink">◈ PROMOTE YOUR SERVER</h3>
-        <p className="text-[10px] text-white/45 mb-3 leading-relaxed">Run a server nobody has heard of? Fix that. Promoted cards are clearly labelled and sit above the organic list.</p>
+        <h3 className="text-mini font-orbitron font-black tracking-widest mb-1 text-neonPink">◈ PROMOTE YOUR SERVER</h3>
+        <p className="text-micro text-white/45 mb-3 leading-relaxed">Run a server nobody has heard of? Fix that. Promoted cards are clearly labelled and sit above the organic list.</p>
         <div className="space-y-2">
           {plans.map((p) => (
             <button key={p.tier} onClick={() => { setOpen(p.tier); setResult(null); }}
               className="w-full text-left p-2.5 rounded transition-all hover:scale-[1.02]"
               style={{ background: 'rgba(255,0,255,0.06)', border: '1px solid rgba(255,0,255,0.25)' }}>
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-black text-white">{p.name}</span>
-                <span className="text-[11px] font-black text-neonCyan">${Number(p.price_usd).toFixed(0)} / {p.days}d</span>
+                <span className="text-mini font-black text-white">{p.name}</span>
+                <span className="text-mini font-black text-neonCyan">${Number(p.price_usd).toFixed(0)} / {p.days}d</span>
               </div>
-              <div className="text-[9px] text-white/40 mt-0.5 leading-snug">{(p.features || []).join(' · ')}</div>
+              <div className="text-micro text-white/40 mt-0.5 leading-snug">{(p.features || []).join(' · ')}</div>
             </button>
           ))}
         </div>
@@ -96,8 +96,8 @@ export default function PromoteServer() {
                 <input className={field} type="email" placeholder="CONTACT EMAIL (we reply here)" value={email} maxLength={254} required onChange={(e) => setEmail(e.target.value)} />
                 <input className={field} placeholder="DISCORD INVITE (optional)" value={discord} maxLength={200} onChange={(e) => setDiscord(e.target.value)} />
                 <textarea className={field} rows={3} placeholder="Anything we should know? (optional)" value={message} maxLength={1000} onChange={(e) => setMessage(e.target.value)} />
-                {result && !result.ok && <div className="text-[11px] text-yellow-300">{result.text}</div>}
-                <p className="text-[9px] text-white/35 leading-relaxed">No payment is taken here. We email you payment options (PayPal or crypto). Your server goes live once paid. No guarantees about player counts; we sell visibility, not miracles.</p>
+                {result && !result.ok && <div className="text-mini text-yellow-300">{result.text}</div>}
+                <p className="text-micro text-white/35 leading-relaxed">No payment is taken here. We email you payment options (PayPal or crypto). Your server goes live once paid. No guarantees about player counts; we sell visibility, not miracles.</p>
                 <button type="submit" disabled={busy || !serverName.trim() || !email.trim()} className="btn-neon w-full justify-center">{busy ? 'SENDING...' : 'SEND REQUEST'}</button>
               </div>
             )}

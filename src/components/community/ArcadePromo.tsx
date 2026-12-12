@@ -14,7 +14,7 @@ export function ArcadePromo() {
           </div>
           <div className="p-8 flex flex-col justify-center flex-grow">
             <div>
-              <span className="text-neonPink font-orbitron font-extrabold text-[10px] tracking-widest uppercase flex items-center gap-1.5">
+              <span className="text-neonPink font-orbitron font-extrabold text-micro tracking-widest uppercase flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-neonPink inline-block animate-pulse" />
                 Playable Right Now
               </span>
@@ -30,7 +30,7 @@ export function ArcadePromo() {
               </ul>
             </div>
             <div className="flex flex-wrap items-center justify-between border-t border-white/5 pt-6 mt-6 gap-4">
-              <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-orbitron">No download. No sign-up. Just vibes.</span>
+              <span className="text-micro text-gray-500 font-bold uppercase tracking-wider font-orbitron">No download. No sign-up. Just vibes.</span>
             </div>
 
           </div>

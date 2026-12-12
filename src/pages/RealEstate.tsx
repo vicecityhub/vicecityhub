@@ -146,7 +146,7 @@ export default function RealEstate() {
         <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_80%_50%_at_50%_85%,rgba(0,255,255,0.07)_0%,transparent_60%)]" />
         
         <div className="relative z-10 flex flex-col items-center max-w-4xl">
-          <div className="font-orbitron text-[10px] sm:text-xs font-bold tracking-[0.3em] text-neonCyan uppercase border border-neonCyan/40 px-6 py-2.5 rounded-full bg-neonCyan/5 shadow-[0_0_15px_rgba(0,255,255,0.15)] mb-6 animate-pulse">
+          <div className="font-orbitron text-micro sm:text-xs font-bold tracking-[0.3em] text-neonCyan uppercase border border-neonCyan/40 px-6 py-2.5 rounded-full bg-neonCyan/5 shadow-[0_0_15px_rgba(0,255,255,0.15)] mb-6 animate-pulse">
             DYNASTY 8 EXECUTIVE &mdash; METAVERSE INVESTMENTS
           </div>
 
@@ -169,7 +169,7 @@ export default function RealEstate() {
           <h2 className="font-orbitron font-extrabold text-3xl tracking-widest uppercase">
             ROI <span className="text-neonCyan">Calculator</span>
           </h2>
-          <span className="text-[10px] font-bold text-gray-500 tracking-widest uppercase ml-auto">
+          <span className="text-micro font-bold text-gray-500 tracking-widest uppercase ml-auto">
             Projections &amp; Yield Engine
           </span>
         </div>
@@ -275,29 +275,29 @@ export default function RealEstate() {
               {/* Stat grid */}
               <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mt-6">
                 <div className="glass-card p-5 border-white/5 flex flex-col">
-                  <span className="text-[10px] text-gray-500 font-extrabold uppercase tracking-widest font-orbitron">Initial Cash Outlay</span>
+                  <span className="text-micro text-gray-500 font-extrabold uppercase tracking-widest font-orbitron">Initial Cash Outlay</span>
                   <span className="text-xl font-orbitron font-extrabold text-white mt-1">
                     ${Number(yields.initialOutlay).toLocaleString()}
                   </span>
-                  <span className="text-[9px] text-gray-600 font-bold uppercase tracking-widest mt-1">
+                  <span className="text-micro text-gray-600 font-bold uppercase tracking-widest mt-1">
                     {useMortgage ? '30% Down payment' : '100% Cash payment'}
                   </span>
                 </div>
                 <div className="glass-card p-5 border-white/5 flex flex-col">
-                  <span className="text-[10px] text-gray-500 font-extrabold uppercase tracking-widest font-orbitron">Est. Monthly Gross Rent</span>
+                  <span className="text-micro text-gray-500 font-extrabold uppercase tracking-widest font-orbitron">Est. Monthly Gross Rent</span>
                   <span className="text-xl font-orbitron font-extrabold text-neonCyan neon-text-cyan mt-1">
                     ${Number(yields.grossMonthly).toLocaleString()}
                   </span>
-                  <span className="text-[9px] text-gray-600 font-bold uppercase tracking-widest mt-1">
+                  <span className="text-micro text-gray-600 font-bold uppercase tracking-widest mt-1">
                     Based on {activeNeighborhood.annualYield}% gross yield
                   </span>
                 </div>
                 <div className="glass-card p-5 border-white/5 flex flex-col">
-                  <span className="text-[10px] text-gray-500 font-extrabold uppercase tracking-widest font-orbitron">Net Monthly Profit</span>
+                  <span className="text-micro text-gray-500 font-extrabold uppercase tracking-widest font-orbitron">Net Monthly Profit</span>
                   <span className={`text-xl font-orbitron font-extrabold mt-1 ${Number(yields.netMonthly) >= 0 ? 'text-green-400' : 'text-neonPink'}`}>
                     ${Number(yields.netMonthly).toLocaleString()}
                   </span>
-                  <span className="text-[9px] text-gray-600 font-bold uppercase tracking-widest mt-1">
+                  <span className="text-micro text-gray-600 font-bold uppercase tracking-widest mt-1">
                     After expenses &amp; debts
                   </span>
                 </div>
@@ -310,14 +310,14 @@ export default function RealEstate() {
                   <span className="text-3xl font-orbitron font-black text-neonCyan neon-text-cyan mt-2">
                     {yields.netPercent}%
                   </span>
-                  <span className="text-[10px] text-gray-500 mt-1 uppercase font-bold tracking-widest">Calculated net ROI</span>
+                  <span className="text-micro text-gray-500 mt-1 uppercase font-bold tracking-widest">Calculated net ROI</span>
                 </div>
                 <div className="border border-white/5 p-6 rounded bg-[#050508]/60 flex flex-col items-center justify-center text-center">
                   <span className="text-xs text-gray-500 uppercase tracking-widest font-bold font-orbitron">Break-Even Timeline</span>
                   <span className="text-3xl font-orbitron font-black text-neonOrange mt-2">
                     {Number(yields.netMonthly) > 0 ? `${yields.breakEvenMonths} Months` : 'Infinite'}
                   </span>
-                  <span className="text-[10px] text-gray-500 mt-1 uppercase font-bold tracking-widest">
+                  <span className="text-micro text-gray-500 mt-1 uppercase font-bold tracking-widest">
                     {Number(yields.netMonthly) > 0 ? `(~${yields.breakEvenYears} Years to recoup outlay)` : 'Expenses exceed revenues'}
                   </span>
                 </div>
@@ -330,7 +330,7 @@ export default function RealEstate() {
               </div>
             )}
             
-            <div className="mt-8 border-t border-white/5 pt-4 text-[10px] text-gray-500 font-bold uppercase tracking-widest font-orbitron leading-relaxed">
+            <div className="mt-8 border-t border-white/5 pt-4 text-micro text-gray-500 font-bold uppercase tracking-widest font-orbitron leading-relaxed">
               Calculations account for standard 1.5% annual upkeep &amp; insurance costs in Leonida. Projections will vary depending on city tax code fluctuations.
             </div>
           </div>
@@ -346,7 +346,7 @@ export default function RealEstate() {
           <h2 className="font-orbitron font-extrabold text-2xl min-[340px]:text-3xl tracking-widest uppercase">
             Neighborhood <span className="text-neonPink">Tiers</span>
           </h2>
-          <span className="text-[10px] font-bold text-gray-500 tracking-widest uppercase ml-auto">
+          <span className="text-micro font-bold text-gray-500 tracking-widest uppercase ml-auto">
             Leonida Property Index
           </span>
         </div>
@@ -375,15 +375,15 @@ export default function RealEstate() {
               </div>
 
               <div className="border-t border-white/5 pt-4 mt-auto">
-                <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest font-orbitron mb-3">
+                <div className="flex justify-between items-center text-micro font-bold uppercase tracking-widest font-orbitron mb-3">
                   <span className="text-gray-500">Average Valuation</span>
                   <span className="text-white">{n.avgPrice}</span>
                 </div>
-                <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest font-orbitron mb-3">
+                <div className="flex justify-between items-center text-micro font-bold uppercase tracking-widest font-orbitron mb-3">
                   <span className="text-gray-500">Annual Return (ROI)</span>
                   <span className="text-neonCyan">{n.annualYield}% Gross</span>
                 </div>
-                <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest font-orbitron">
+                <div className="flex justify-between items-center text-micro font-bold uppercase tracking-widest font-orbitron">
                   <span className="text-gray-500">Speculative Risk Factor</span>
                   <span className={getRiskColor(n.risk)}>{n.risk}</span>
                 </div>

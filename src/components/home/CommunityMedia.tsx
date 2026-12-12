@@ -53,13 +53,13 @@ export function CommunityMedia({ session }: { session: any }) {
         <h2 className="font-orbitron font-extrabold text-3xl tracking-widest uppercase">
           Community <span className="text-neonCyan">Media</span>
         </h2>
-        <span className="text-[10px] font-bold text-gray-500 tracking-widest uppercase ml-auto hidden sm:inline">
+        <span className="text-micro font-bold text-gray-500 tracking-widest uppercase ml-auto hidden sm:inline">
           Trailers &amp; Creators
         </span>
         {isLoggedIn && (
           <button
             onClick={() => media.openComposer()}
-            className="flex items-center gap-1.5 border border-neonCyan/30 text-neonCyan px-3 py-1.5 rounded hover:bg-neonCyan hover:text-black font-orbitron text-[10px] font-bold uppercase transition-all"
+            className="flex items-center gap-1.5 border border-neonCyan/30 text-neonCyan px-3 py-1.5 rounded hover:bg-neonCyan hover:text-black font-orbitron text-micro font-bold uppercase transition-all"
           >
             <Plus size={12} /> Submit
           </button>

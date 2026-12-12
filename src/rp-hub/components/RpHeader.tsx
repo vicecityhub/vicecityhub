@@ -58,7 +58,7 @@ export default function RpHeader({ isPlaying, onToggle }: Props) {
       </div>
 
       <div className="flex items-center gap-3">
-        <span className="lg:hidden font-orbitron font-black text-[10px] tracking-wider bg-gradient-to-r from-[#FF00FF] to-[#00FFFF] bg-clip-text text-transparent">
+        <span className="lg:hidden font-orbitron font-black text-micro tracking-wider bg-gradient-to-r from-[#FF00FF] to-[#00FFFF] bg-clip-text text-transparent">
           RP HUB
         </span>
 

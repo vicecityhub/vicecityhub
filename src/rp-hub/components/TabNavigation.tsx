@@ -45,7 +45,7 @@ export default function TabNavigation({ activeTab, onTabChange }: Props) {
                 key={tab.id}
                 onClick={() => onTabChange(tab.id)}
                 className="relative flex items-center gap-2 px-4 sm:px-5 py-4
-                           font-orbitron font-bold text-[10px] tracking-widest
+                           font-orbitron font-bold text-micro tracking-widest
                            whitespace-nowrap transition-all duration-300 outline-none"
                 style={{
                   color: isActive
@@ -74,7 +74,7 @@ export default function TabNavigation({ activeTab, onTabChange }: Props) {
 
                 {tab.badge && (
                   <span
-                    className="text-[8px] px-1.5 py-0.5 rounded font-black tracking-wider"
+                    className="text-micro px-1.5 py-0.5 rounded font-black tracking-wider"
                     style={
                       tab.badgeType === 'live'
                         ? { background: 'rgba(239,68,68,0.9)', color: '#fff', animation: 'pulse 1.5s infinite' }

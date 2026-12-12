@@ -11,7 +11,7 @@ const groupActive = (g: Group, page: string) => g.items.some((i) => i.key === pa
 const activeGroupKey = (page: string) => groups.find((g) => groupActive(g, page))?.key ?? '';
 
 const Badge = ({ text }: { text: string }) => (
-  <span className="text-[8px] px-1.5 py-0.5 rounded border border-neonPink/60 bg-neonPink/10 text-neonPink font-orbitron font-black mr-1.5">{text}</span>
+  <span className="text-micro px-1.5 py-0.5 rounded border border-neonPink/60 bg-neonPink/10 text-neonPink font-orbitron font-black mr-1.5">{text}</span>
 );
 
 /** A menu opened by the pointer closes this long after the pointer leaves it, which bridges the gap between two groups. */
@@ -121,7 +121,7 @@ export function DesktopNav({ activePage }: { activePage: string }) {
               }}
               className={`py-2 uppercase tracking-widest font-bold hover:text-neonCyan transition-all ${tone}`}
             >
-              {g.label} <span aria-hidden className="text-[9px] opacity-70">▾</span>
+              {g.label} <span aria-hidden className="text-micro opacity-70">▾</span>
             </button>
             <div id={panelId} className={`absolute left-1/2 -translate-x-1/2 top-full pt-3 z-[700] ${isOpen ? 'block' : 'hidden'}`}>
               <div className="glass-card min-w-[210px] py-2 border border-neonPink/25 shadow-2xl flex flex-col">
@@ -151,7 +151,7 @@ export function MobileNavList({ activePage, onNavigate }: { activePage: string; 
     <div className="w-full max-w-[420px] px-8 grid grid-cols-2 gap-x-6 gap-y-7 text-left">
       {groups.map((g) => (
         <div key={g.key} className={g.items.length === 1 ? 'col-span-1' : ''}>
-          <div className="font-orbitron text-[10px] tracking-[0.25em] text-neonPink mb-2">{g.label}</div>
+          <div className="font-orbitron text-micro tracking-[0.25em] text-neonPink mb-2">{g.label}</div>
           <div className="flex flex-col gap-2.5">
             {g.items.map((it) => (
               <a
@@ -184,7 +184,7 @@ export function BottomTabs({ activePage }: { activePage: string }) {
           key={b.group}
           href={`./${b.href}`}
           aria-current={current === b.group ? 'page' : undefined}
-          className={`py-3.5 text-center font-orbitron font-bold text-[10px] tracking-[0.12em] uppercase transition-all ${current === b.group ? 'text-neonCyan neon-text-cyan' : 'text-gray-500'}`}
+          className={`py-3.5 text-center font-orbitron font-bold text-micro tracking-[0.12em] max-[359px]:tracking-[0.02em] uppercase transition-all ${current === b.group ? 'text-neonCyan neon-text-cyan' : 'text-gray-500'}`}
         >
           {b.label}
         </a>
@@ -200,10 +200,10 @@ export function FooterNav() {
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-x-8 gap-y-6 text-left max-w-[760px] mx-auto">
         {groups.map((g) => (
           <div key={g.key}>
-            <div className="font-orbitron text-[10px] tracking-[0.25em] text-neonPink mb-2">{g.label}</div>
+            <div className="font-orbitron text-micro tracking-[0.25em] text-neonPink mb-2">{g.label}</div>
             <div className="flex flex-col gap-1.5">
               {g.items.map((it) => (
-                <a key={it.key} href={`./${it.href}`} className="text-[11px] text-gray-500 hover:text-neonCyan transition-colors uppercase tracking-wider font-bold">
+                <a key={it.key} href={`./${it.href}`} className="text-mini text-gray-500 hover:text-neonCyan transition-colors uppercase tracking-wider font-bold">
                   {it.label}
                 </a>
               ))}
@@ -211,7 +211,7 @@ export function FooterNav() {
           </div>
         ))}
       </div>
-      <a href="./map/" className="inline-block mt-5 text-[10px] text-neonOrange hover:text-neonCyan tracking-widest uppercase font-bold">All pages &rarr;</a>
+      <a href="./map/" className="inline-block mt-5 text-micro text-neonOrange hover:text-neonCyan tracking-widest uppercase font-bold">All pages &rarr;</a>
     </div>
   );
 }

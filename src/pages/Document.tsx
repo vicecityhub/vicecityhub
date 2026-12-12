@@ -116,19 +116,19 @@ function VehicleCard({ v, onClick }: { v: IVehicle; onClick: () => void }) {
           <span className="text-base" style={{ color: cfg.color }}>{cfg.icon}</span>
           <div>
             <div className="font-black text-sm text-white leading-tight group-hover:text-neonPink transition-colors">{v.name}</div>
-            <div className="text-[10px] text-white/40 font-bold tracking-wider">{v.maker}</div>
+            <div className="text-micro text-white/40 font-bold tracking-wider">{v.maker}</div>
           </div>
         </div>
-        <span className="text-[9px] font-black px-2 py-0.5 rounded border tracking-widest flex-shrink-0"
+        <span className="text-micro font-black px-2 py-0.5 rounded border tracking-widest flex-shrink-0"
           style={{ color: statusClr, borderColor: `${statusClr}50`, background: `${statusClr}12` }}>
           {v.status}
         </span>
       </div>
       <div className="flex items-center justify-between mt-auto pt-2">
-        <span className="text-[10px] font-bold tracking-wide" style={{ color: cfg.color }}>{v.cls.toUpperCase()}</span>
-        <span className="text-[9px] text-white/30">{v.body}</span>
+        <span className="text-micro font-bold tracking-wide" style={{ color: cfg.color }}>{v.cls.toUpperCase()}</span>
+        <span className="text-micro text-white/30">{v.body}</span>
       </div>
-      <div className="text-[9px] text-white/40 mt-1 line-clamp-1">{v.realLife}</div>
+      <div className="text-micro text-white/40 mt-1 line-clamp-1">{v.realLife}</div>
     </div>
   );
 }
@@ -146,7 +146,7 @@ function VehicleModal({ v, onClose }: { v: IVehicle; onClose: () => void }) {
         <div className="flex items-start justify-between mb-4">
           <div>
             <div className="font-orbitron font-black text-xl text-white">{v.name}</div>
-            <div className="text-[11px] text-white/45 tracking-widest">{v.maker.toUpperCase()} - {v.cls.toUpperCase()}</div>
+            <div className="text-mini text-white/45 tracking-widest">{v.maker.toUpperCase()} - {v.cls.toUpperCase()}</div>
           </div>
           <button onClick={onClose} className="text-white/30 hover:text-white text-xl font-black ml-4">X</button>
         </div>
@@ -161,7 +161,7 @@ function VehicleModal({ v, onClose }: { v: IVehicle; onClose: () => void }) {
             ...(v.year ? [{ label: 'MODEL YEAR', val: v.year }] : []),
           ].map(r => (
             <div key={r.label} className="p-2 rounded-lg bg-black/30 border border-white/10">
-              <div className="text-[9px] text-white/35 tracking-widest font-bold mb-0.5">{r.label}</div>
+              <div className="text-micro text-white/35 tracking-widest font-bold mb-0.5">{r.label}</div>
               <div className="text-xs font-bold text-white">{r.val}</div>
             </div>
           ))}
@@ -169,7 +169,7 @@ function VehicleModal({ v, onClose }: { v: IVehicle; onClose: () => void }) {
         <p className="text-sm text-white/65 leading-relaxed mb-2">{v.desc}</p>
         {QUIP[v.cls] && <p className="text-xs italic text-neonPink/70 mb-5">{QUIP[v.cls]}</p>}
         <div className="flex gap-3">
-          <a href={v.wiki} target="_blank" rel="noreferrer" className="btn-neon flex-1 justify-center text-[10px]">VIEW ON GTA WIKI</a>
+          <a href={v.wiki} target="_blank" rel="noreferrer" className="btn-neon flex-1 justify-center text-micro">VIEW ON GTA WIKI</a>
           <button onClick={onClose} className="btn-neon btn-neon-sm px-4">CLOSE</button>
         </div>
       </div>
@@ -217,9 +217,9 @@ export default function Document() {
       <div className="relative overflow-hidden border-b border-white/[0.07]" style={{ background: 'linear-gradient(135deg, rgba(255,45,120,0.08) 0%, rgba(180,79,255,0.06) 100%)' }}>
         <div className="max-w-7xl mx-auto px-4 py-10 sm:py-14">
           <div className="flex flex-wrap items-center gap-3 mb-3">
-            <span className="font-orbitron font-black text-[10px] tracking-widest text-neonCyan bg-neonCyan/10 border border-neonCyan/30 px-3 py-1 rounded">GTA VI</span>
-            <span className="font-orbitron font-black text-[10px] tracking-widest text-neonPink bg-neonPink/10 border border-neonPink/30 px-3 py-1 rounded">LEONIDA STATE</span>
-            <span className="text-[10px] text-white/40 font-bold">UPDATED: SEPT 2026</span>
+            <span className="font-orbitron font-black text-micro tracking-widest text-neonCyan bg-neonCyan/10 border border-neonCyan/30 px-3 py-1 rounded">GTA VI</span>
+            <span className="font-orbitron font-black text-micro tracking-widest text-neonPink bg-neonPink/10 border border-neonPink/30 px-3 py-1 rounded">LEONIDA STATE</span>
+            <span className="text-micro text-white/40 font-bold">UPDATED: SEPT 2026</span>
           </div>
           <h1 className="font-orbitron font-black text-3xl sm:text-4xl tracking-wider mb-3" style={{ background: 'linear-gradient(90deg,#FF2D78,#b44fff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
             LEONIDA VEHICLE DATABASE
@@ -236,7 +236,7 @@ export default function Document() {
             ].map(s => (
               <div key={s.label} className="glass-card-static rounded-xl p-3 text-center border border-white/[0.05]">
                 <div className="font-orbitron font-black text-2xl" style={{ color: s.color, textShadow: `0 0 12px ${s.color}66` }}>{s.val}</div>
-                <div className="text-[10px] text-white/40 tracking-wider font-bold mt-0.5">{s.label}</div>
+                <div className="text-micro text-white/40 tracking-wider font-bold mt-0.5">{s.label}</div>
               </div>
             ))}
           </div>
@@ -257,8 +257,8 @@ export default function Document() {
             <div key={f.label} className="flex items-center gap-2 flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity">
               <span className="text-neonPink font-black">{f.icon}</span>
               <div>
-                <div className="text-[9px] font-black tracking-widest text-white">{f.label}</div>
-                <div className="text-[9px] text-white/40">{f.desc}</div>
+                <div className="text-micro font-black tracking-widest text-white">{f.label}</div>
+                <div className="text-micro text-white/40">{f.desc}</div>
               </div>
             </div>
           ))}
@@ -275,7 +275,7 @@ export default function Document() {
           <div className="flex flex-wrap gap-1.5 mb-3">
             {Object.entries(CLASS_CFG).map(([c, cfg]) => (
               <button key={c} onClick={() => setCls(c as VClass)}
-                className="text-[9px] px-3 py-1 rounded font-orbitron font-black tracking-wider transition-all border"
+                className="text-micro px-3 py-1 rounded font-orbitron font-black tracking-wider transition-all border"
                 style={{
                   color: cls === c ? cfg.color : 'rgba(255,255,255,0.35)',
                   borderColor: cls === c ? `${cfg.color}70` : 'rgba(255,255,255,0.1)',
@@ -293,12 +293,12 @@ export default function Document() {
             <div className="flex gap-1.5">
               {['All','NEW','RETURNING'].map(s => (
                 <button key={s} onClick={() => setStatus(s)}
-                  className={`text-[9px] px-3 py-1.5 rounded font-orbitron font-black tracking-wider border transition-all ${status===s?'border-neonPink/60 bg-neonPink/15 text-neonPink':'border-white/10 text-white/35 hover:border-white/25'}`}>
+                  className={`text-micro px-3 py-1.5 rounded font-orbitron font-black tracking-wider border transition-all ${status===s?'border-neonPink/60 bg-neonPink/15 text-neonPink':'border-white/10 text-white/35 hover:border-white/25'}`}>
                   {s}
                 </button>
               ))}
             </div>
-            <div className="text-[10px] text-white/35 self-center ml-auto font-bold">{filtered.length} / {VEHICLES.length} vehicles</div>
+            <div className="text-micro text-white/35 self-center ml-auto font-bold">{filtered.length} / {VEHICLES.length} vehicles</div>
           </div>
         </div>
 
@@ -310,12 +310,12 @@ export default function Document() {
           <div className="text-center py-16">
             <div className="font-orbitron text-sm text-white/25 tracking-widest mb-3">NO VEHICLES MATCH YOUR SEARCH</div>
             <button onClick={() => { setSearch(''); setCls('All'); setMaker('All Makers'); setStatus('All'); }}
-              className="text-[10px] text-neonPink/60 hover:text-neonPink transition-colors font-bold">CLEAR ALL FILTERS</button>
+              className="text-micro text-neonPink/60 hover:text-neonPink transition-colors font-bold">CLEAR ALL FILTERS</button>
           </div>
         )}
 
         <div className="mt-12 p-5 glass-card-static rounded-xl border border-white/[0.05]">
-          <div className="font-orbitron font-black text-[10px] tracking-widest text-neonCyan mb-3">ABOUT THIS DATABASE</div>
+          <div className="font-orbitron font-black text-micro tracking-widest text-neonCyan mb-3">ABOUT THIS DATABASE</div>
           <p className="text-white/45 text-xs leading-relaxed">
             Data sourced from official Rockstar Games trailers, the September 2026 Extended Look, and official pre-order pack descriptions. Vehicle names are community-confirmed from GTA Wiki and GTA Forums.
             GTA VI features <span className="text-white/70">heavier handling physics</span>, a new <span className="text-white/70">fuel system</span>, tiered <span className="text-white/70">car theft mechanics</span> via the WAINK scanner, and <span className="text-white/70">vehicle trunk storage</span>.

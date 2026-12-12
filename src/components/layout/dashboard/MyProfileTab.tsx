@@ -9,7 +9,7 @@ function AvatarUpload({ player }: { player: Player }) {
   const { profile, uploadAvatar } = player;
   return (
     <div className="flex flex-col gap-2">
-      <label className="text-[10px] text-gray-500 uppercase tracking-widest">Profile Avatar</label>
+      <label className="text-micro text-gray-500 uppercase tracking-widest">Profile Avatar</label>
       <div className="flex items-center gap-4">
         <div className="w-24 h-24 rounded-full bg-white/5 border-2 border-neonCyan/30 overflow-hidden flex-shrink-0 flex items-center justify-center">
           {profile?.avatar_url ? (
@@ -19,7 +19,7 @@ function AvatarUpload({ player }: { player: Player }) {
           )}
         </div>
         <div className="flex flex-col gap-2 flex-grow">
-          <label className="flex items-center justify-center gap-2 border border-neonCyan/30 text-neonCyan px-4 py-2.5 rounded cursor-pointer hover:bg-neonCyan hover:text-black font-orbitron text-[10px] font-bold uppercase tracking-wider transition-all">
+          <label className="flex items-center justify-center gap-2 border border-neonCyan/30 text-neonCyan px-4 py-2.5 rounded cursor-pointer hover:bg-neonCyan hover:text-black font-orbitron text-micro font-bold uppercase tracking-wider transition-all">
             <Upload size={13} />
             {profile?.avatar_url ? 'Change Avatar' : 'Upload Avatar'}
             <input
@@ -29,7 +29,7 @@ function AvatarUpload({ player }: { player: Player }) {
               onChange={e => uploadAvatar(e.target.files?.[0])}
             />
           </label>
-          <p className="text-[9px] text-gray-600 text-center">Displayed next to your posts in Community</p>
+          <p className="text-micro text-gray-600 text-center">Displayed next to your posts in Community</p>
         </div>
       </div>
     </div>

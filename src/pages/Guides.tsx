@@ -196,9 +196,9 @@ export default function Guides() {
       <header className="relative overflow-hidden border-b border-white/[0.07]" style={{ background: 'linear-gradient(135deg, rgba(255,45,120,0.09) 0%, rgba(0,255,255,0.05) 55%, rgba(180,79,255,0.07) 100%)' }}>
         <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10">
           <div className="mb-3 flex flex-wrap items-center gap-3">
-            <span className="rounded border border-neonCyan/30 bg-neonCyan/10 px-3 py-1 font-orbitron text-[10px] font-black tracking-widest text-neonCyan">GTA VI</span>
-            <span className="rounded border border-neonPink/30 bg-neonPink/10 px-3 py-1 font-orbitron text-[10px] font-black tracking-widest text-neonPink">LEONIDA STATE</span>
-            <span className="text-[10px] font-bold uppercase text-white/40">Updated: {fmtDate(DATA.updated)}</span>
+            <span className="rounded border border-neonCyan/30 bg-neonCyan/10 px-3 py-1 font-orbitron text-micro font-black tracking-widest text-neonCyan">GTA VI</span>
+            <span className="rounded border border-neonPink/30 bg-neonPink/10 px-3 py-1 font-orbitron text-micro font-black tracking-widest text-neonPink">LEONIDA STATE</span>
+            <span className="text-micro font-bold uppercase text-white/40">Updated: {fmtDate(DATA.updated)}</span>
           </div>
           <h1 className="mb-3 w-fit max-w-full font-orbitron text-3xl font-black tracking-wider sm:text-4xl" style={{ background: 'linear-gradient(90deg,#FF2D78,#00FFFF)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
             GUIDES &amp; EASTER EGGS
@@ -227,7 +227,7 @@ export default function Guides() {
             ].map((s) => (
               <div key={s.label} className="glass-card-static rounded-xl border border-white/[0.05] px-3 py-2.5 text-center">
                 <div className="font-orbitron text-xl font-black sm:text-2xl" style={{ color: s.color, textShadow: `0 0 12px ${s.color}66` }}>{s.val}</div>
-                <div className="mt-0.5 text-[10px] font-bold tracking-wider text-white/40">{s.label.toUpperCase()}</div>
+                <div className="mt-0.5 text-micro font-bold tracking-wider text-white/40">{s.label.toUpperCase()}</div>
               </div>
             ))}
           </div>
@@ -248,7 +248,7 @@ export default function Guides() {
             {query ? (
               <button type="button" onClick={() => { setQuery(''); searchRef.current?.focus(); }} aria-label="Clear search" className="flex-shrink-0 text-lg font-black leading-none text-white/40 hover:text-white">&times;</button>
             ) : (
-              <kbd className="hidden flex-shrink-0 rounded border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-white/30 sm:block" aria-hidden="true">/</kbd>
+              <kbd className="hidden flex-shrink-0 rounded border border-white/15 px-1.5 py-0.5 font-mono text-micro text-white/30 sm:block" aria-hidden="true">/</kbd>
             )}
           </div>
 
@@ -260,7 +260,7 @@ export default function Guides() {
                 <button
                   key={t.key} type="button" role="tab" id={`tab-${t.key}`} aria-selected={active} aria-controls="guides-panel" tabIndex={active ? 0 : -1}
                   onClick={() => choose(t.key)} onKeyDown={(e) => onTabKey(e, i)}
-                  className={`flex-shrink-0 whitespace-nowrap rounded border px-3 py-2 font-orbitron text-[10px] font-black tracking-wider transition-all ${!active && searching && n === 0 ? 'opacity-35' : ''}`}
+                  className={`flex-shrink-0 whitespace-nowrap rounded border px-3 py-2 font-orbitron text-micro font-black tracking-wider transition-all ${!active && searching && n === 0 ? 'opacity-35' : ''}`}
                   style={{
                     color: active ? t.color : 'rgba(255,255,255,0.4)',
                     borderColor: active ? `${t.color}80` : 'rgba(255,255,255,0.1)',
@@ -276,12 +276,12 @@ export default function Guides() {
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
             <div className="flex items-center gap-2" role="group" aria-label="Spoiler shield">
-              <span className="text-[10px] font-bold tracking-widest text-white/40">SPOILERS</span>
+              <span className="text-micro font-bold tracking-widest text-white/40">SPOILERS</span>
               <div className="flex overflow-hidden rounded border border-white/15">
                 {SHIELD_LEVELS.map((l) => (
                   <button
                     key={l} type="button" aria-pressed={shield === l} title={SHIELD_LABEL[l].hint} onClick={() => chooseShield(l)}
-                    className={`px-2.5 py-1.5 max-sm:py-2.5 font-orbitron text-[9px] font-black tracking-wider transition-colors ${shield === l ? 'bg-neonPink/20 text-neonPink' : 'text-white/35 hover:text-white/70'}`}
+                    className={`px-2.5 py-1.5 max-sm:py-2.5 font-orbitron text-micro font-black tracking-wider transition-colors ${shield === l ? 'bg-neonPink/20 text-neonPink' : 'text-white/35 hover:text-white/70'}`}
                   >
                     {SHIELD_LABEL[l].text}
                   </button>
@@ -291,7 +291,7 @@ export default function Guides() {
             <button
               type="button" aria-pressed={confirmedOnly} onClick={() => setConfirmedOnly((v) => !v)}
               title="Only entries that more than one outlet agrees on"
-              className={`rounded border px-3 py-1.5 max-sm:py-2.5 font-orbitron text-[9px] font-black tracking-wider transition-colors ${confirmedOnly ? 'border-neonCyan/60 bg-neonCyan/15 text-neonCyan' : 'border-white/15 text-white/35 hover:text-white/70'}`}
+              className={`rounded border px-3 py-1.5 max-sm:py-2.5 font-orbitron text-micro font-black tracking-wider transition-colors ${confirmedOnly ? 'border-neonCyan/60 bg-neonCyan/15 text-neonCyan' : 'border-white/15 text-white/35 hover:text-white/70'}`}
             >
               {confirmedOnly ? '✓ ' : ''}CROSS-CHECKED ONLY
             </button>
@@ -307,7 +307,7 @@ export default function Guides() {
                 {isTrackable(cat) && <option value="todo">{meta?.tracks === 'found' ? 'Not found yet first' : 'Not done yet first'}</option>}
               </select>
             )}
-            {narrowing && <button type="button" onClick={clearFilters} className="font-orbitron text-[9px] font-black tracking-wider text-neonPink/70 transition-colors hover:text-neonPink max-sm:py-2">CLEAR FILTERS</button>}
+            {narrowing && <button type="button" onClick={clearFilters} className="font-orbitron text-micro font-black tracking-wider text-neonPink/70 transition-colors hover:text-neonPink max-sm:py-2">CLEAR FILTERS</button>}
           </div>
 
           {tags.length > 0 && (
@@ -328,14 +328,14 @@ export default function Guides() {
             <p className="max-w-2xl text-xs leading-relaxed text-white/45">
               {meta ? meta.blurb : 'The whole library. Pick a tab to dig in, or just start typing.'}
             </p>
-            <p className="text-[10px] font-bold tracking-wide text-white/35" aria-live="polite">
+            <p className="text-micro font-bold tracking-wide text-white/35" aria-live="polite">
               {view === 'story' && !narrowing ? `${STATS.missionsCovered} of ${STATS.missionsTotal} missions written up` : `${list.length} of ${total} guides`}
             </p>
           </div>
 
           {tabProgress && tabProgress.total > 0 && (
             <div className="mb-5 max-w-md">
-              <div className="mb-1 flex justify-between text-[10px] font-bold tracking-wider text-white/45">
+              <div className="mb-1 flex justify-between text-micro font-bold tracking-wider text-white/45">
                 <span>{meta?.tracks === 'found' ? 'FOUND' : 'DONE'}</span><span>{tabProgress.done} / {tabProgress.total}</span>
               </div>
               <ProgressBar value={tabProgress.done} total={tabProgress.total} color={meta?.color || '#FF2D78'} />
@@ -359,7 +359,7 @@ export default function Guides() {
                     <h2 className="font-orbitron text-sm font-black tracking-widest" style={{ color: m.color }}>{m.icon} {m.label.toUpperCase()}</h2>
                     <p className="text-xs text-white/45">{m.blurb}</p>
                   </div>
-                  <button type="button" onClick={() => choose(g.c)} className="font-orbitron text-[10px] font-black tracking-widest text-neonCyan transition-colors hover:text-white">SHOW ALL {g.items.length} &rsaquo;</button>
+                  <button type="button" onClick={() => choose(g.c)} className="font-orbitron text-micro font-black tracking-widest text-neonCyan transition-colors hover:text-white">SHOW ALL {g.items.length} &rsaquo;</button>
                 </div>
                 <div className={grid}>{preview.map(card)}</div>
               </section>
@@ -377,21 +377,21 @@ export default function Guides() {
                   <button type="button" onClick={() => choose('all')} className="font-bold text-neonCyan hover:text-white">SEARCH EVERYTHING</button>
                 </p>
               )}
-              {narrowing && <button type="button" onClick={clearFilters} className="text-[10px] font-bold text-neonPink/70 transition-colors hover:text-neonPink">CLEAR ALL FILTERS</button>}
+              {narrowing && <button type="button" onClick={clearFilters} className="text-micro font-bold text-neonPink/70 transition-colors hover:text-neonPink">CLEAR ALL FILTERS</button>}
             </div>
           )}
         </div>
 
         {/* PLAIN INDEX: every title as a link, for scanning with Ctrl+F and for crawlers that never click a tab */}
         <details className="glass-card-static mt-8 rounded-xl border border-white/[0.05] p-5">
-          <summary className="cursor-pointer font-orbitron text-[10px] font-black tracking-widest text-neonCyan">FULL INDEX: ALL {total} GUIDES AT A GLANCE</summary>
+          <summary className="cursor-pointer font-orbitron text-micro font-black tracking-widest text-neonCyan">FULL INDEX: ALL {total} GUIDES AT A GLANCE</summary>
           <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {CATEGORIES.map((c) => {
               const m = CATEGORY_META[c];
               const items = DATA.entries.filter((e) => e.category === c);
               return (
                 <div key={c}>
-                  <h3 className="mb-2 font-orbitron text-[11px] font-black tracking-widest" style={{ color: m.color }}>{m.icon} {m.label.toUpperCase()} ({items.length})</h3>
+                  <h3 className="mb-2 font-orbitron text-mini font-black tracking-widest" style={{ color: m.color }}>{m.icon} {m.label.toUpperCase()} ({items.length})</h3>
                   <ul className="space-y-1 text-xs">
                     {items.map((e) => (
                       <li key={e.id}><a href={`#${e.id}`} className="text-white/55 transition-colors hover:text-neonPink">{e.title}</a></li>
@@ -405,7 +405,7 @@ export default function Guides() {
 
         {/* ABOUT */}
         <div className="glass-card-static mt-12 rounded-xl border border-white/[0.05] p-5">
-          <div className="mb-3 font-orbitron text-[10px] font-black tracking-widest text-neonCyan">ABOUT THESE GUIDES</div>
+          <div className="mb-3 font-orbitron text-micro font-black tracking-widest text-neonCyan">ABOUT THESE GUIDES</div>
           <p className="mb-3 text-xs leading-relaxed text-white/50">
             Every entry is compiled by hand from public reporting, fan wikis and community finds, then rewritten in our own words, so nothing here is a copy of anybody's page.
             An entry that is not cross-checked yet says so in its window, and <span className="text-white/75">CROSS-CHECKED ONLY</span> hides those. GTA VI is out and the internet is still digging:
@@ -415,10 +415,10 @@ export default function Guides() {
             What you tick off is stored in this browser only: no account, no cookies, no tracking. Spoiler shield: <span className="text-white/75">HIDE MAJOR</span> blurs the text of
             plot-defining entries, <span className="text-white/75">HIDE ALL</span> blurs everything that touches the story.
           </p>
-          <p className="mb-4 text-[11px] leading-relaxed text-white/35">
+          <p className="mb-4 text-mini leading-relaxed text-white/35">
             Grand Theft Auto, GTA VI and related names are trademarks of Take-Two Interactive and Rockstar Games. Vice City Hub is an unofficial fan project and is not affiliated with or endorsed by them.
           </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-bold tracking-wider">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-micro font-bold tracking-wider">
             <a href={`mailto:${CONTACT}?subject=${encodeURIComponent('Guides: tip or correction')}`} className="text-neonPink/80 underline decoration-neonPink/30 underline-offset-4 transition-colors hover:text-neonPink">SPOTTED A MISTAKE? TELL US</a>
             {overall.done > 0 && <button type="button" onClick={resetProgress} className="text-white/35 transition-colors hover:text-white/70">RESET MY PROGRESS</button>}
           </div>

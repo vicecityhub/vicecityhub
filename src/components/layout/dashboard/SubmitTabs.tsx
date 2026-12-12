@@ -51,7 +51,7 @@ export function SubmitNewsTab({ form, onChange, onSubmit }: TabProps<NewsForm>) 
           </FormField>
           <div className="flex items-center gap-2.5 pt-5">
             <input type="checkbox" id="newsFeatured" checked={form.featured} onChange={e => onChange({ featured: e.target.checked })} className="w-4 h-4 accent-neonOrange" />
-            <label htmlFor="newsFeatured" className="text-[10px] text-gray-500 uppercase tracking-widest">Pin as Featured / Top Story</label>
+            <label htmlFor="newsFeatured" className="text-micro text-gray-500 uppercase tracking-widest">Pin as Featured / Top Story</label>
           </div>
         </div>
         <button onClick={onSubmit} className="btn-neon font-orbitron text-xs mt-3 uppercase">Publish News</button>

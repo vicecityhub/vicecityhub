@@ -41,7 +41,7 @@ function LiveChip() {
   return (
     <span
       aria-hidden="true"
-      className="inline-flex flex-none items-center gap-1 rounded-sm bg-[#e11d2e] px-1.5 py-[3px] font-orbitron text-[9px] font-extrabold uppercase leading-none tracking-widest text-white shadow-[0_0_12px_rgba(255,40,60,0.75)] before:block before:h-1.5 before:w-1.5 before:rounded-full before:bg-white before:content-[''] motion-safe:before:animate-pulse"
+      className="inline-flex flex-none items-center gap-1 rounded-sm bg-[#e11d2e] px-1.5 py-[3px] font-orbitron text-micro font-extrabold uppercase leading-none tracking-widest text-white shadow-[0_0_12px_rgba(255,40,60,0.75)] before:block before:h-1.5 before:w-1.5 before:rounded-full before:bg-white before:content-[''] motion-safe:before:animate-pulse"
     >
       Live
     </span>
@@ -83,12 +83,12 @@ function PlatformLink({ href, label, cta, note, hint, live = false, tone, extra 
       <span className="min-w-0 flex-1">
         {/* The row is as tall as the tag in both states, so the tag appearing (after the page has loaded) moves nothing. */}
         <span className="flex min-h-[15px] items-center gap-2">
-          <span aria-hidden="true" className={`block font-orbitron text-[9px] font-bold uppercase tracking-[0.25em] ${tone.label}`}>
+          <span aria-hidden="true" className={`block font-orbitron text-micro font-bold uppercase tracking-[0.25em] ${tone.label}`}>
             {label}
           </span>
           {live && <LiveChip />}
         </span>
-        <span className="mt-0.5 block font-orbitron text-[13px] font-extrabold uppercase leading-tight tracking-wide text-white sm:text-base">
+        <span className="mt-0.5 block font-orbitron text-[0.9375rem] font-extrabold uppercase leading-tight tracking-wide text-white sm:text-base">
           {cta}
         </span>
         <span className="mt-1 block text-xs leading-snug text-white/55">{note}</span>
@@ -126,12 +126,12 @@ export function StreamsBannerView({ onAir = OFF_AIR }: { onAir?: OnAir }) {
         <div className="overflow-hidden rounded-[11px] bg-black/85 backdrop-blur-md">
           <div className="flex flex-col gap-1 border-b border-white/10 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-7">
             <div>
-              <p className="font-orbitron text-[9px] font-bold uppercase tracking-[0.25em] text-neonPink">The Streams</p>
+              <p className="font-orbitron text-micro font-bold uppercase tracking-[0.25em] text-neonPink">The Streams</p>
               <h2 className="font-orbitron text-sm font-extrabold uppercase leading-tight text-white sm:text-base">
                 GTA VI Streams: <span className="text-neonCyan">Pick Your Platform</span>
               </h2>
             </div>
-            <p className="text-[11px] leading-snug text-white/45 sm:max-w-sm sm:text-right">
+            <p className="text-mini leading-snug text-white/45 sm:max-w-sm sm:text-right">
               Same host, same crashes, two different chats. Both free. Neither sells Shark Cards.
             </p>
           </div>
@@ -172,7 +172,7 @@ export function StreamsBannerView({ onAir = OFF_AIR }: { onAir?: OnAir }) {
 
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black px-2.5 py-1 font-orbitron text-[10px] font-bold uppercase tracking-widest text-white/70 shadow-[0_0_16px_rgba(255,0,255,0.35)]"
+              className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black px-2.5 py-1 font-orbitron text-micro font-bold uppercase tracking-widest text-white/70 shadow-[0_0_16px_rgba(255,0,255,0.35)]"
             >
               or
             </span>

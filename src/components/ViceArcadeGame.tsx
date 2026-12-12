@@ -33,8 +33,8 @@ export default function ViceArcadeGame() {
       <div className="absolute inset-0 rounded-xl pointer-events-none"
         style={{border:"1px solid rgba(255,45,120,0.35)",boxShadow:"0 0 24px rgba(255,45,120,0.12) inset"}}/>
       <div className="absolute top-0 left-0 right-0 px-4 py-2 flex items-center justify-between z-10">
-        <span className="font-orbitron font-black text-[10px] tracking-widest text-neonPink">VICE CITY HUSTLE</span>
-        <span className="text-[9px] text-white/35 font-bold tracking-widest">{disp.levelName}</span>
+        <span className="font-orbitron font-black text-micro tracking-widest text-neonPink">VICE CITY HUSTLE</span>
+        <span className="text-micro text-white/35 font-bold tracking-widest">{disp.levelName}</span>
       </div>
       <canvas ref={canvasRef} width={W} height={H} className="rounded-lg cursor-pointer"
         style={{imageRendering:"pixelated",maxWidth:"100%",touchAction:"none"}}

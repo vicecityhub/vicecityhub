@@ -35,7 +35,7 @@ function TopicCard({ post, isAuthor, forum }: { post: LegacyForumPost; isAuthor:
           </p>
         </div>
       </div>
-      <div className="flex justify-between items-center border-t border-white/5 pt-3 mt-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest font-orbitron">
+      <div className="flex justify-between items-center border-t border-white/5 pt-3 mt-4 text-micro font-bold text-gray-500 uppercase tracking-widest font-orbitron">
         <div>
           Agent: <span className="text-neonCyan">{post.author_name}</span>
         </div>
@@ -53,12 +53,12 @@ export function UndergroundForum({ forum, currentUserId }: { forum: LegacyForum;
         <h2 className="font-orbitron font-extrabold text-xl tracking-widest uppercase text-white">
           The <span className="text-neonPink">Underground</span> Forum
         </h2>
-        <span className="text-[10px] font-bold text-gray-500 tracking-widest uppercase sm:ml-auto">
+        <span className="text-micro font-bold text-gray-500 tracking-widest uppercase sm:ml-auto">
           Long-form syndicate discussions
         </span>
         <button
           onClick={forum.startNewTopic}
-          className="btn-neon !py-1.5 !px-5 !text-[10px] font-orbitron text-neonPink border-neonPink hover:bg-neonPink hover:text-black font-extrabold tracking-widest self-start sm:self-auto"
+          className="btn-neon !py-1.5 !px-5 !text-micro font-orbitron text-neonPink border-neonPink hover:bg-neonPink hover:text-black font-extrabold tracking-widest self-start sm:self-auto"
         >
           + New Topic
         </button>

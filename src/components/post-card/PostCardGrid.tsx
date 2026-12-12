@@ -35,7 +35,7 @@ export function PostCardGrid({ post, onOpenPost, ownerMenu }: Props) {
       {post.media_url ? <GridMedia post={post as FeedPost & { media_url: string }} /> : null}
 
       <div className="flex-grow p-3 flex flex-col min-h-0">
-        <div className="flex items-center gap-1.5 mb-1 text-[9px] text-gray-500 font-bold uppercase tracking-wider">
+        <div className="flex items-center gap-1.5 mb-1 text-micro text-gray-500 font-bold uppercase tracking-wider">
           {post.is_pinned && <Pin size={10} className="text-neonOrange flex-shrink-0" />}
           {post.subhub_title && <span className="text-neonCyan truncate">r/{post.subhub_slug}</span>}
           <span className="flex-shrink-0">•</span>
@@ -52,7 +52,7 @@ export function PostCardGrid({ post, onOpenPost, ownerMenu }: Props) {
           </p>
         )}
 
-        <div className="flex items-center justify-between mt-auto pt-2 text-[10px] text-gray-500 font-bold">
+        <div className="flex items-center justify-between mt-auto pt-2 text-micro text-gray-500 font-bold">
           <span className="flex items-center gap-1">
             <MessageSquare size={12} />
             {post.comments_count}

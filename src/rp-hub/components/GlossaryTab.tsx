@@ -51,24 +51,24 @@ function JobModal({ job, onClose }: { job: IJob; onClose: () => void }) {
             <span className="text-3xl">{job.icon}</span>
             <div>
               <h2 className="text-lg font-black text-white tracking-wide">{job.title}</h2>
-              <p className="text-[11px] text-white/45 tracking-wider">{job.faction}</p>
+              <p className="text-mini text-white/45 tracking-wider">{job.faction}</p>
             </div>
           </div>
           <button onClick={onClose} className="text-white/40 hover:text-white text-xl font-black">✕</button>
         </div>
         <div className="flex items-center gap-3 mb-4">
-          <span className={`text-[10px] font-black px-2 py-0.5 rounded border tracking-widest ${leg.cls}`}>{leg.label}</span>
+          <span className={`text-micro font-black px-2 py-0.5 rounded border tracking-widest ${leg.cls}`}>{leg.label}</span>
           <DiffBar level={job.difficulty||3}/>
         </div>
         <p className="text-white/65 text-sm leading-relaxed mb-4 italic">{job.description}</p>
         <div className="mb-4 p-3 rounded-lg bg-neonPink/8 border border-neonPink/20">
-          <div className="text-[10px] text-white/40 mb-0.5 tracking-widest">ESTIMATED EARNINGS</div>
+          <div className="text-micro text-white/40 mb-0.5 tracking-widest">ESTIMATED EARNINGS</div>
           <div className="text-neonPink font-black text-sm">{job.salary_range}</div>
         </div>
         {[{title:'DUTIES',items:job.responsibilities},{title:'REQUIREMENTS',items:job.requirements},{title:'UNIQUE MECHANICS',items:job.unique_mechanics}].map(s=>(
           s.items?.length ? (
             <div key={s.title} className="mb-4">
-              <h4 className="text-[10px] font-black tracking-widest text-neonCyan mb-2 border-b border-neonCyan/15 pb-1">◈ {s.title}</h4>
+              <h4 className="text-micro font-black tracking-widest text-neonCyan mb-2 border-b border-neonCyan/15 pb-1">◈ {s.title}</h4>
               <ul className="space-y-1">{s.items.map((item,i)=><li key={i} className="text-xs text-white/60 flex gap-2"><span className="text-neonPink mt-0.5">›</span>{item}</li>)}</ul>
             </div>
           ) : null
@@ -111,7 +111,7 @@ function QuizSection({ questions }: { questions: IQuestion[] }) {
     return (
       <div className="glass-card-static rounded-xl p-6 text-center slide-in border" style={{borderColor:result.color}}>
         <div className="text-5xl mb-3">{result.icon}</div>
-        <div className="text-[10px] tracking-widest text-white/40 mb-1">YOUR RP CLASSIFICATION</div>
+        <div className="text-micro tracking-widest text-white/40 mb-1">YOUR RP CLASSIFICATION</div>
         <h3 className="text-2xl font-black mb-1" style={{color:result.color,textShadow:`0 0 15px ${result.color}88`}}>{result.title}</h3>
         <p className="text-sm text-white/50 mb-4 italic">{result.subtitle}</p>
         <p className="text-white/65 text-sm leading-relaxed mb-6">{result.description}</p>
@@ -127,7 +127,7 @@ function QuizSection({ questions }: { questions: IQuestion[] }) {
     <div className="glass-card-static rounded-xl p-5 slide-in border border-neonPink/20">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-xs font-black tracking-widest text-neonPurple font-orbitron">◈ RP SUITABILITY TEST</h3>
-        <span className="text-[10px] text-white/40">{step+1} / {questions.length}</span>
+        <span className="text-micro text-white/40">{step+1} / {questions.length}</span>
       </div>
       <div className="w-full h-1 bg-white/10 rounded mb-5">
         <div className="progress-bar-fill h-1 rounded" style={{width:`${(step/questions.length)*100}%`}} />
@@ -177,7 +177,7 @@ export default function GlossaryTab() {
       </div>
       <div className="flex flex-col lg:flex-row gap-6">
         <div className="flex-1">
-          <p className="text-[11px] text-white/35 tracking-widest mb-4 font-bold">SELECT A PROFESSION TO ACCESS CLASSIFIED DOSSIER</p>
+          <p className="text-mini text-white/35 tracking-widest mb-4 font-bold">SELECT A PROFESSION TO ACCESS CLASSIFIED DOSSIER</p>
           {loading ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {[1,2,3,4,5,6].map(i=><div key={i} className="glass-card-static rounded-xl p-4 border border-white/[0.04] h-28 animate-pulse"/>)}
@@ -191,8 +191,8 @@ export default function GlossaryTab() {
                     className="glass-card rounded-xl p-4 text-left group hover:border-neonPink/40 transition-all">
                     <div className="text-2xl mb-2">{job.icon||'💼'}</div>
                     <div className="text-xs font-black text-white mb-1 group-hover:text-neonPink transition-colors">{job.title}</div>
-                    <div className={`text-[9px] font-black tracking-widest border px-1.5 py-0.5 rounded inline-block mb-2 ${leg.cls}`}>{leg.label}</div>
-                    <div className="text-[10px] text-neonCyan/70 font-bold">{(job.salary_range||'').split('-')[0]}+</div>
+                    <div className={`text-micro font-black tracking-widest border px-1.5 py-0.5 rounded inline-block mb-2 ${leg.cls}`}>{leg.label}</div>
+                    <div className="text-micro text-neonCyan/70 font-bold">{(job.salary_range||'').split('-')[0]}+</div>
                     <div className="mt-2"><DiffBar level={job.difficulty||3}/></div>
                   </button>
                 );
@@ -202,8 +202,8 @@ export default function GlossaryTab() {
         </div>
         <div className="lg:w-72 xl:w-80">
           <div className="mb-3">
-            <h3 className="text-[11px] font-orbitron font-black tracking-widest text-neonPurple mb-1">◈ WHAT'S YOUR CLASS?</h3>
-            <p className="text-[10px] text-white/35">{questions.length} scenarios. One verdict. No appeals.</p>
+            <h3 className="text-mini font-orbitron font-black tracking-widest text-neonPurple mb-1">◈ WHAT'S YOUR CLASS?</h3>
+            <p className="text-micro text-white/35">{questions.length} scenarios. One verdict. No appeals.</p>
           </div>
           <QuizSection questions={questions}/>
         </div>

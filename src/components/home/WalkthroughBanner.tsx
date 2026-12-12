@@ -63,7 +63,7 @@ export function WalkthroughBanner() {
             <span className="vch-sheen absolute -inset-y-2 left-0 w-1/3 will-change-transform animate-vch-sheen motion-reduce:animate-none" />
           </span>
 
-          <span className="absolute left-3 top-3 rounded border border-neonCyan/40 bg-black/60 px-2 py-1 font-orbitron text-[9px] font-bold uppercase tracking-[0.2em] text-neonCyan backdrop-blur">
+          <span className="absolute left-3 top-3 rounded border border-neonCyan/40 bg-black/60 px-2 py-1 font-orbitron text-micro font-bold uppercase tracking-[0.2em] text-neonCyan backdrop-blur">
             Story Mode
           </span>
           <span className="absolute inset-0 flex items-center justify-center">
@@ -78,7 +78,7 @@ export function WalkthroughBanner() {
 
         {/* Pitch + button */}
         <div className="flex-1 flex flex-col justify-center px-6 py-6 md:px-8">
-          <p className="mb-2 font-orbitron text-[9px] font-bold uppercase tracking-[0.25em] text-neonPink">
+          <p className="mb-2 font-orbitron text-micro font-bold uppercase tracking-[0.25em] text-neonPink">
             The Walkthrough
           </p>
           <h2 className="mb-3 font-orbitron text-xl font-extrabold uppercase leading-tight text-white sm:text-2xl">
@@ -99,7 +99,7 @@ export function WalkthroughBanner() {
             Watch the Playlist
             <span className="sr-only"> (opens YouTube in a new tab)</span>
           </a>
-          <p className="mt-3 text-[11px] text-white/40">
+          <p className="mt-3 text-mini text-white/40">
             Free on YouTube. No paywall, no battle pass, no crypto broker.
           </p>
         </div>

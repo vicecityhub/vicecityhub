@@ -19,7 +19,7 @@ export function MappingSection({ session, onOpenModal }: MappingSectionProps) {
         <h2 className="font-orbitron font-extrabold text-3xl tracking-widest uppercase">
           Mapping <span className="text-neonCyan">Project</span>
         </h2>
-        <span className="text-[10px] font-bold text-gray-500 tracking-widest uppercase ml-auto">
+        <span className="text-micro font-bold text-gray-500 tracking-widest uppercase ml-auto">
           Leonida speculate cartography
         </span>
       </div>
@@ -49,19 +49,19 @@ export function MappingSection({ session, onOpenModal }: MappingSectionProps) {
             </div>
             <div className="flex flex-wrap items-center justify-between border-t border-white/5 pt-6 mt-6 gap-4">
               <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="border border-neonCyan/30 text-neonCyan text-xs font-bold font-orbitron uppercase tracking-widest px-6 py-2.5 rounded hover:bg-neonCyan hover:text-black transition-all">Open Direct View ↗</a>
-              <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider font-orbitron">Updated Realtime</span>
+              <span className="text-micro text-gray-500 font-bold uppercase tracking-wider font-orbitron">Updated Realtime</span>
             </div>
 
             {/* Map Comments Block */}
             <div className="mt-8 pt-6 border-t border-white/5">
-              <span className="text-[10px] text-gray-500 uppercase tracking-widest font-extrabold font-orbitron mb-4 block">Speculate Map Intelligence Comments</span>
+              <span className="text-micro text-gray-500 uppercase tracking-widest font-extrabold font-orbitron mb-4 block">Speculate Map Intelligence Comments</span>
               <div className="flex flex-col gap-3 max-h-[220px] overflow-y-auto pr-2 no-scrollbar">
                 {comments.map1?.length === 0 ? (
-                  <div className="text-[10px] text-gray-600 uppercase tracking-widest font-bold font-orbitron py-2">No dispatches logged on Speculate Map A.</div>
+                  <div className="text-micro text-gray-600 uppercase tracking-widest font-bold font-orbitron py-2">No dispatches logged on Speculate Map A.</div>
                 ) : (
                   comments.map1?.map((c: any) => (
                     <div key={c.id} className="bg-[#050508]/60 p-3 rounded border border-white/5 text-xs">
-                      <div className="flex justify-between items-center mb-1 text-[9px] font-extrabold font-orbitron uppercase tracking-widest">
+                      <div className="flex justify-between items-center mb-1 text-micro font-extrabold font-orbitron uppercase tracking-widest">
                         <span className="text-neonCyan">{c.author_name}</span>
                         <span className="text-gray-600">{new Date(c.created_at).toLocaleDateString()}</span>
                       </div>
@@ -82,7 +82,7 @@ export function MappingSection({ session, onOpenModal }: MappingSectionProps) {
                 <button
                   onClick={() => submit('map1')}
                   disabled={!session || !drafts.map1.trim()}
-                  className="btn-neon btn-neon-cyan !py-2 !px-5 !text-[10px] font-orbitron tracking-widest font-bold uppercase disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-neonCyan disabled:hover:shadow-none"
+                  className="btn-neon btn-neon-cyan !py-2 !px-5 !text-micro font-orbitron tracking-widest font-bold uppercase disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-neonCyan disabled:hover:shadow-none"
                 >
                   Send
                 </button>

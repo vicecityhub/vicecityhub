@@ -49,12 +49,12 @@ export default function SubmitServer({ onListed }: { onListed: () => void }) {
     <div className="glass-card-static rounded-lg p-4 border border-white/[0.05]">
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open}
         className="w-full flex items-center justify-between text-left">
-        <h3 className="text-[11px] font-orbitron font-black tracking-widest text-neonCyan">◈ LIST YOUR SERVER (FREE)</h3>
+        <h3 className="text-mini font-orbitron font-black tracking-widest text-neonCyan">◈ LIST YOUR SERVER (FREE)</h3>
         <span className="text-white/40 text-xs">{open ? '−' : '+'}</span>
       </button>
       {open && (
         <div className="mt-3">
-          <p className="text-[11px] text-white/45 leading-relaxed mb-3">
+          <p className="text-mini text-white/45 leading-relaxed mb-3">
             Paste your Cfx.re join link. We check it live: online with 5+ players, roleplay tags, a working Discord with 100+ members. Pass, and you are listed instantly. No forms, no waiting, no begging.
           </p>
           <label className="sr-only" htmlFor="rp-submit-code">Cfx.re join link or code</label>
@@ -65,11 +65,11 @@ export default function SubmitServer({ onListed }: { onListed: () => void }) {
             {busy && !res ? 'CHECKING…' : 'CHECK MY SERVER'}
           </button>
 
-          {err && <p role="alert" className="text-[11px] text-red-400 mt-2">{err}</p>}
-          {done && <p role="status" className="text-[11px] text-green-400 mt-2">✓ {done} is listed. Look for it in the grid. Try not to let it go to your head.</p>}
+          {err && <p role="alert" className="text-mini text-red-400 mt-2">{err}</p>}
+          {done && <p role="status" className="text-mini text-green-400 mt-2">✓ {done} is listed. Look for it in the grid. Try not to let it go to your head.</p>}
 
           {res && (
-            <div className="mt-3 text-[11px]" role="status">
+            <div className="mt-3 text-mini" role="status">
               {res.preview && (
                 <div className="mb-2 text-white/70"><b>{res.preview.name}</b> · {fmt(res.preview.players)} online{res.preview.discord_members ? ` · ${fmt(res.preview.discord_members)} Discord members` : ''}</div>
               )}

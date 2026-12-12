@@ -67,7 +67,7 @@ function ResetPasswordPage() {
         {status === 'ready' && (
           <div className="flex flex-col gap-4 mt-5">
             <div className="flex flex-col gap-2">
-              <label className="text-[10px] text-gray-500 uppercase tracking-widest font-bold">New Password</label>
+              <label className="text-micro text-gray-500 uppercase tracking-widest font-bold">New Password</label>
               <input
                 type="password"
                 value={newPassword}
@@ -77,7 +77,7 @@ function ResetPasswordPage() {
               />
             </div>
             <div className="flex flex-col gap-2">
-              <label className="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Confirm New Password</label>
+              <label className="text-micro text-gray-500 uppercase tracking-widest font-bold">Confirm New Password</label>
               <input
                 type="password"
                 value={confirmPassword}

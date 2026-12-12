@@ -16,7 +16,7 @@ function AuthorAvatar({ post }: { post: FeedPost }) {
     />
   ) : (
     <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-      <span className="text-[10px] font-bold text-gray-400">{authorInitial(post.author_name)}</span>
+      <span className="text-micro font-bold text-gray-400">{authorInitial(post.author_name)}</span>
     </div>
   );
 }
@@ -70,7 +70,7 @@ export function PostCardList({ post, isLoggedIn, onRequireAuth, onOpenPost, owne
         className="flex-grow p-4 cursor-pointer flex flex-col min-h-0 overflow-hidden"
         onClick={() => onOpenPost(post.id)}
       >
-        <div className="flex items-center gap-2 mb-1.5 text-[10px] text-gray-500 font-bold uppercase tracking-wider flex-shrink-0 flex-wrap">
+        <div className="flex items-center gap-2 mb-1.5 text-micro text-gray-500 font-bold uppercase tracking-wider flex-shrink-0 flex-wrap">
           {post.is_pinned && <Pin size={11} className="text-neonOrange" />}
           {post.subhub_title && (
             <span className="text-neonCyan">r/{post.subhub_slug}</span>

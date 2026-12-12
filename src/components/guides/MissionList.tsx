@@ -33,9 +33,9 @@ export function MissionList({ blocks, open, forceOpen, done, isShielded, onToggl
                 className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-left transition-colors hover:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neonCyan"
               >
                 <span className="font-orbitron text-xs font-black tracking-widest" style={{ color }}>CHAPTER {b.chapter}</span>
-                <span className="text-[11px] font-bold text-white/45">{b.covered}/{b.total} write-ups</span>
+                <span className="text-mini font-bold text-white/45">{b.covered}/{b.total} write-ups</span>
                 <span className="ml-auto flex items-center gap-3">
-                  <span className="text-[11px] font-bold text-neonCyan">{doneHere}/{covered} done</span>
+                  <span className="text-mini font-bold text-neonCyan">{doneHere}/{covered} done</span>
                   <span aria-hidden="true" className="w-4 text-center text-lg font-black leading-none text-white/40">{isOpen ? '−' : '+'}</span>
                 </span>
                 <span className="basis-full"><ProgressBar value={doneHere} total={Math.max(covered, 1)} color={color} /></span>
@@ -50,9 +50,9 @@ export function MissionList({ blocks, open, forceOpen, done, isShielded, onToggl
                     return (
                       <li key={r.order} className="flex items-center gap-3 border-t border-white/[0.04] px-4 py-2.5 first:border-t-0 opacity-45">
                         <span className="h-5 w-5 flex-shrink-0 rounded border border-dashed border-white/20" aria-hidden="true" />
-                        <span className="w-6 flex-shrink-0 font-orbitron text-[10px] text-white/30">{pos}</span>
-                        <span className="font-orbitron text-[13px] font-bold text-white/70">{r.name}</span>
-                        <span className="ml-auto text-[10px] font-bold uppercase tracking-widest text-white/35">Write-up pending</span>
+                        <span className="w-6 flex-shrink-0 font-orbitron text-micro text-white/30">{pos}</span>
+                        <span className="font-orbitron text-[0.9375rem] font-bold text-white/70">{r.name}</span>
+                        <span className="ml-auto text-micro font-bold uppercase tracking-widest text-white/35">Write-up pending</span>
                       </li>
                     );
                   }
@@ -60,10 +60,10 @@ export function MissionList({ blocks, open, forceOpen, done, isShielded, onToggl
                   return (
                     <li key={e.id} data-guide={e.id} className="relative flex items-start gap-3 border-t border-white/[0.04] px-4 py-3 first:border-t-0 transition-colors hover:bg-white/[0.04]">
                       <span className="pt-0.5"><TickButton done={isDone} color={color} onToggle={() => onToggleDone(e.id)} label={isDone ? `Unmark ${e.title}` : `Mark ${e.title} as done`} /></span>
-                      <span className="w-6 flex-shrink-0 pt-1 font-orbitron text-[10px] text-white/30">{pos}</span>
+                      <span className="w-6 flex-shrink-0 pt-1 font-orbitron text-micro text-white/30">{pos}</span>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                          <h3 className="font-orbitron text-[13px] font-bold text-white">
+                          <h3 className="font-orbitron text-[0.9375rem] font-bold text-white">
                             <button type="button" onClick={() => onOpen(e)} className="text-left after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-neonCyan">
                               {e.title}
                             </button>

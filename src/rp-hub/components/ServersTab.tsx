@@ -13,12 +13,12 @@ import { ago, fmt } from '../servers/format';
 
 const PAGE = 24;
 
-const selectCls = 'bg-black/40 border border-white/10 rounded px-2 py-1.5 text-[11px] font-bold text-white/80 outline-none focus:border-neonCyan/60 w-full';
+const selectCls = 'bg-black/40 border border-white/10 rounded px-2 py-1.5 text-mini font-bold text-white/80 outline-none focus:border-neonCyan/60 w-full';
 
 function Stat({ label, value, color }: { label: string; value: string; color: string }) {
   return (
     <div className="glass-card-static rounded-lg p-3 border border-white/[0.05] text-center">
-      <div className="text-[9px] font-orbitron font-black tracking-widest text-white/30 mb-1">{label}</div>
+      <div className="text-micro font-orbitron font-black tracking-widest text-white/30 mb-1">{label}</div>
       <div className="text-lg font-black tabular-nums" style={{ color }}>{value}</div>
     </div>
   );
@@ -73,30 +73,30 @@ export default function ServersTab() {
             <input id="rp-search" type="search" value={f.q} onChange={(e) => set('q', e.target.value)} placeholder="Search by name, tag or description…"
               className="w-full bg-transparent text-white text-sm font-bold placeholder-white/25 outline-none pb-3 mb-3 border-b border-neonPink/20" />
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 mb-3">
-              <label className="text-[9px] font-orbitron text-white/30 tracking-widest">STYLE
+              <label className="text-micro font-orbitron text-white/30 tracking-widest">STYLE
                 <select className={selectCls} value={f.style} onChange={(e) => set('style', e.target.value as Filters['style'])}>
                   <option value="all">Any</option>
                   {(Object.keys(STYLES) as (keyof typeof STYLES)[]).map((k) => <option key={k} value={k}>{STYLES[k]}</option>)}
                 </select>
               </label>
-              <label className="text-[9px] font-orbitron text-white/30 tracking-widest">ACCESS
+              <label className="text-micro font-orbitron text-white/30 tracking-widest">ACCESS
                 <select className={selectCls} value={f.access} onChange={(e) => set('access', e.target.value as Filters['access'])}>
                   <option value="all">Any</option><option value="public">Open join</option><option value="allowlist">Allowlist</option>
                 </select>
               </label>
-              <label className="text-[9px] font-orbitron text-white/30 tracking-widest">LANGUAGE
+              <label className="text-micro font-orbitron text-white/30 tracking-widest">LANGUAGE
                 <select className={selectCls} value={f.lang} onChange={(e) => set('lang', e.target.value)}>
                   <option value="all">Any</option>
                   {langs.map((l) => <option key={l.code} value={l.code}>{l.label} ({l.count})</option>)}
                 </select>
               </label>
-              <label className="text-[9px] font-orbitron text-white/30 tracking-widest">FRAMEWORK
+              <label className="text-micro font-orbitron text-white/30 tracking-widest">FRAMEWORK
                 <select className={selectCls} value={f.framework} onChange={(e) => set('framework', e.target.value)}>
                   <option value="all">Any</option>
                   {fws.map((k) => <option key={k} value={k}>{FRAMEWORKS[k] || k}</option>)}
                 </select>
               </label>
-              <label className="text-[9px] font-orbitron text-white/30 tracking-widest">SORT
+              <label className="text-micro font-orbitron text-white/30 tracking-widest">SORT
                 <select className={selectCls} value={f.sort} onChange={(e) => set('sort', e.target.value as SortKey)}>
                   {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => <option key={k} value={k}>{SORT_LABELS[k]}</option>)}
                 </select>
@@ -104,14 +104,14 @@ export default function ServersTab() {
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
               <button type="button" aria-pressed={f.onlineOnly} onClick={() => set('onlineOnly', !f.onlineOnly)}
-                className={`text-[10px] px-2.5 py-1 rounded-full font-black tracking-wider border transition-all ${f.onlineOnly ? 'border-green-400/60 bg-green-500/15 text-green-300' : 'border-white/10 text-white/40 hover:border-white/25'}`}>
+                className={`text-micro px-2.5 py-1 rounded-full font-black tracking-wider border transition-all ${f.onlineOnly ? 'border-green-400/60 bg-green-500/15 text-green-300' : 'border-white/10 text-white/40 hover:border-white/25'}`}>
                 ● ONLINE ONLY
               </button>
               {feats.map((k) => {
                 const on = f.features.includes(k);
                 return (
                   <button key={k} type="button" aria-pressed={on} onClick={() => set('features', on ? f.features.filter((x) => x !== k) : [...f.features, k])}
-                    className={`text-[10px] px-2.5 py-1 rounded-full font-bold tracking-wider border transition-all ${on ? 'border-neonPink/60 bg-neonPink/15 text-neonPink' : 'border-white/10 text-white/40 hover:border-white/25'}`}>
+                    className={`text-micro px-2.5 py-1 rounded-full font-bold tracking-wider border transition-all ${on ? 'border-neonPink/60 bg-neonPink/15 text-neonPink' : 'border-white/10 text-white/40 hover:border-white/25'}`}>
                     {FEATURES[k]}
                   </button>
                 );
@@ -120,10 +120,10 @@ export default function ServersTab() {
           </section>
 
           <div className="flex items-center justify-between mb-3" aria-live="polite">
-            <span className="text-[10px] font-orbitron font-black text-white/30 tracking-widest">
+            <span className="text-micro font-orbitron font-black text-white/30 tracking-widest">
               {list.length} {list.length === 1 ? 'SERVER' : 'SERVERS'}{updatedAt ? ` · UPDATED ${ago(new Date(updatedAt).toISOString()).toUpperCase()}` : ''}
             </span>
-            {isFiltered(f) && <button type="button" onClick={() => { setF(DEFAULT_FILTERS); setShown(PAGE); }} className="text-[10px] text-neonPink/70 hover:text-neonPink font-bold tracking-wider">✕ CLEAR FILTERS</button>}
+            {isFiltered(f) && <button type="button" onClick={() => { setF(DEFAULT_FILTERS); setShown(PAGE); }} className="text-micro text-neonPink/70 hover:text-neonPink font-bold tracking-wider">✕ CLEAR FILTERS</button>}
           </div>
 
           {loading && servers.length === 0 ? (
@@ -137,7 +137,7 @@ export default function ServersTab() {
           ) : list.length === 0 ? (
             <div className="text-center py-14">
               <div className="font-orbitron text-sm text-white/40 tracking-widest mb-2">NOTHING MATCHES. PICKY, AREN'T WE?</div>
-              <button type="button" onClick={() => setF(DEFAULT_FILTERS)} className="text-[11px] text-neonPink/70 hover:text-neonPink font-bold tracking-wider">CLEAR ALL FILTERS</button>
+              <button type="button" onClick={() => setF(DEFAULT_FILTERS)} className="text-mini text-neonPink/70 hover:text-neonPink font-bold tracking-wider">CLEAR ALL FILTERS</button>
             </div>
           ) : (
             <>
@@ -157,9 +157,9 @@ export default function ServersTab() {
           <SubmitServer onListed={reload} />
           <PromoteServer />
           <div className="glass-card-static rounded-lg p-3 border border-white/[0.05] text-center">
-            <p className="text-[9px] font-orbitron text-white/30 tracking-widest mb-1">DATA SOURCE</p>
-            <a href="https://servers.fivem.net" target="_blank" rel="noopener noreferrer" className="text-[10px] font-orbitron font-bold text-neonCyan/60 hover:text-neonCyan tracking-wider">CFX.RE SERVER LIST</a>
-            <p className="text-[9px] text-white/25 mt-1">Discord invites validated automatically. Listed servers are third-party; we do not host or endorse them.</p>
+            <p className="text-micro font-orbitron text-white/30 tracking-widest mb-1">DATA SOURCE</p>
+            <a href="https://servers.fivem.net" target="_blank" rel="noopener noreferrer" className="text-micro font-orbitron font-bold text-neonCyan/60 hover:text-neonCyan tracking-wider">CFX.RE SERVER LIST</a>
+            <p className="text-micro text-white/25 mt-1">Discord invites validated automatically. Listed servers are third-party; we do not host or endorse them.</p>
           </div>
         </aside>
       </div>

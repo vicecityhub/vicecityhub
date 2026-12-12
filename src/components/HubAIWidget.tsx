@@ -171,7 +171,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
               <div className="font-orbitron text-xs font-bold uppercase tracking-widest text-white">
                 Hub AI Assistant
               </div>
-              <div className="text-[11px] text-gray-400 truncate">
+              <div className="text-mini text-gray-400 truncate">
                 Hub + Google Web Search · Multi-language
               </div>
             </div>
@@ -179,7 +179,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
               <button
                 type="button"
                 onClick={cycleWebMode}
-                className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[10px] font-bold uppercase tracking-wider border transition-colors ${
+                className={`inline-flex items-center gap-1 rounded px-2 py-1 text-micro font-bold uppercase tracking-wider border transition-colors ${
                   webSearchMode === 'off'
                     ? 'border-white/15 text-gray-400 hover:text-white'
                     : 'border-neonCyan/40 bg-neonCyan/10 text-neonCyan hover:bg-neonCyan/20'
@@ -253,7 +253,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                             href={match.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center justify-between gap-2 text-[11px] text-neonCyan hover:underline"
+                            className="flex items-center justify-between gap-2 text-mini text-neonCyan hover:underline"
                           >
                             <span className="truncate">{match.title}</span>
                             <ExternalLink size={11} className="shrink-0" />
@@ -263,7 +263,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                     )}
                     {m.webSources && m.webSources.length > 0 && (
                       <div className="mt-2 pt-2 border-t border-white/10 space-y-1">
-                        <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-neonCyan">
+                        <div className="flex items-center gap-1 text-micro font-bold uppercase tracking-wider text-neonCyan">
                           <Globe size={10} />
                           <span>Web Sources</span>
                         </div>
@@ -273,7 +273,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                             href={src.uri}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center justify-between gap-2 text-[11px] text-sky-300 hover:underline"
+                            className="flex items-center justify-between gap-2 text-mini text-sky-300 hover:underline"
                           >
                             <span className="truncate">{src.title}</span>
                             <ExternalLink size={11} className="shrink-0" />
@@ -290,7 +290,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                   </div>
                 )}
                 {chatError && (
-                  <div className="text-[11px] text-rose-300 bg-rose-950/40 border border-rose-700/40 rounded px-2.5 py-1.5">
+                  <div className="text-mini text-rose-300 bg-rose-950/40 border border-rose-700/40 rounded px-2.5 py-1.5">
                     {chatError}
                   </div>
                 )}
@@ -304,7 +304,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                     type="button"
                     disabled={chatLoading}
                     onClick={() => handleSendChat(q)}
-                    className="text-[10px] px-2 py-1 rounded border border-white/10 bg-white/5 text-gray-300 hover:border-neonCyan/50 hover:text-white transition-colors"
+                    className="text-micro px-2 py-1 rounded border border-white/10 bg-white/5 text-gray-300 hover:border-neonCyan/50 hover:text-white transition-colors"
                   >
                     {q}
                   </button>
@@ -323,7 +323,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
                   placeholder="Ask Hub or search the web (any language)..."
-                  className="flex-1 rounded-lg bg-black/50 border border-white/15 px-3 py-1.5 text-xs text-white placeholder:text-gray-500 focus:border-neonCyan focus:outline-none"
+                  className="flex-1 rounded-lg bg-black/50 border border-white/15 px-3 py-1.5 text-sm text-white placeholder:text-gray-500 focus:border-neonCyan focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -350,7 +350,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search Hub feeds or the web..."
-                    className="flex-1 rounded-lg bg-black/50 border border-white/15 px-3 py-1.5 text-xs text-white placeholder:text-gray-500 focus:border-neonCyan focus:outline-none"
+                    className="flex-1 rounded-lg bg-black/50 border border-white/15 px-3 py-1.5 text-sm text-white placeholder:text-gray-500 focus:border-neonCyan focus:outline-none"
                   />
                   <button
                     type="submit"
@@ -366,7 +366,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                       key={c.id}
                       type="button"
                       onClick={() => setSearchCategory(c.id)}
-                      className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider transition-colors ${
+                      className={`px-2 py-0.5 rounded text-micro font-bold uppercase tracking-wider transition-colors ${
                         searchCategory === c.id
                           ? 'bg-neonCyan/20 text-neonCyan border border-neonCyan/40'
                           : 'text-gray-400 hover:text-gray-200'
@@ -382,7 +382,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                 {/* Compact Recent Searches Widget */}
                 <div className="rounded-lg border border-white/10 bg-black/35 p-2.5">
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-gray-300">
+                    <span className="flex items-center gap-1 text-micro font-bold uppercase tracking-wider text-gray-300">
                       <Clock size={11} className="text-neonCyan" />
                       Recent Searches ({recentSearches.length})
                     </span>
@@ -390,7 +390,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                       <button
                         type="button"
                         onClick={() => setRecentSearches(clearRecentSearches())}
-                        className="flex items-center gap-1 text-[10px] text-gray-400 hover:text-white"
+                        className="flex items-center gap-1 text-micro text-gray-400 hover:text-white"
                       >
                         <Trash2 size={10} />
                         Clear
@@ -398,7 +398,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                     )}
                   </div>
                   {recentSearches.length === 0 ? (
-                    <div className="text-[11px] text-gray-500">
+                    <div className="text-mini text-gray-500">
                       Session search history appears here for one-click re-runs.
                     </div>
                   ) : (
@@ -414,7 +414,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                             }}
                             className="w-full flex items-center justify-between gap-2 text-left hover:text-neonCyan transition-colors"
                           >
-                            <span className="truncate text-[11px] text-gray-200">
+                            <span className="truncate text-mini text-gray-200">
                               {item.query}
                             </span>
                             <RotateCcw size={11} className="shrink-0 text-gray-500" />
@@ -426,7 +426,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                 </div>
 
                 {searchError && (
-                  <div className="text-[11px] text-rose-300 bg-rose-950/40 border border-rose-700/40 rounded px-2.5 py-1.5">
+                  <div className="text-mini text-rose-300 bg-rose-950/40 border border-rose-700/40 rounded px-2.5 py-1.5">
                     {searchError}
                   </div>
                 )}
@@ -434,11 +434,11 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                 {searchAnswer && (
                   <div className="rounded-lg border border-neonCyan/30 bg-white/5 p-3 space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="text-[10px] font-bold uppercase tracking-widest text-neonCyan">
+                      <div className="text-micro font-bold uppercase tracking-widest text-neonCyan">
                         AI Answer
                       </div>
                       {searchUsedWeb && (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-sky-300">
+                        <span className="inline-flex items-center gap-1 text-micro text-sky-300">
                           <Globe size={10} />
                           Web Grounded
                         </span>
@@ -452,7 +452,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
 
                 {searchWebSources.length > 0 && (
                   <div className="space-y-1.5">
-                    <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-sky-300">
+                    <div className="flex items-center gap-1 text-micro font-bold uppercase tracking-widest text-sky-300">
                       <Globe size={10} />
                       <span>Web Sources ({searchWebSources.length})</span>
                     </div>
@@ -475,7 +475,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
 
                 {searchMatches.length > 0 && (
                   <div className="space-y-1.5">
-                    <div className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                    <div className="text-micro font-bold uppercase tracking-widest text-gray-400">
                       Matched Hub Items ({searchMatches.length})
                     </div>
                     {searchMatches.slice(0, 5).map((m) => (
@@ -490,7 +490,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                           <span className="truncate">{m.title}</span>
                           <ExternalLink size={11} className="shrink-0" />
                         </div>
-                        <div className="text-[10px] text-gray-400 mt-0.5">{m.meta}</div>
+                        <div className="text-micro text-gray-400 mt-0.5">{m.meta}</div>
                       </a>
                     ))}
                   </div>

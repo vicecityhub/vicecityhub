@@ -172,7 +172,7 @@ export function HubQueryAnalyticsPanel() {
               type="button"
               onClick={loadAnalytics}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 rounded border border-white/15 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-gray-200 hover:border-neonCyan hover:text-neonCyan transition-colors"
+              className="inline-flex items-center gap-1.5 rounded border border-white/15 px-3 py-1.5 text-mini font-bold uppercase tracking-wider text-gray-200 hover:border-neonCyan hover:text-neonCyan transition-colors"
             >
               <RefreshCw size={12} className={loading ? 'animate-spin' : ''} />
               Refresh
@@ -181,7 +181,7 @@ export function HubQueryAnalyticsPanel() {
               type="button"
               onClick={handleGenerateInsights}
               disabled={insightsLoading || (snapshot?.total ?? 0) === 0}
-              className="inline-flex items-center gap-1.5 rounded bg-neonPink/80 hover:bg-neonPink px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white disabled:opacity-40 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded bg-neonPink/80 hover:bg-neonPink px-3 py-1.5 text-mini font-bold uppercase tracking-wider text-white disabled:opacity-40 transition-colors"
             >
               {insightsLoading ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />}
               Generate UX Report

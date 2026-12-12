@@ -4,7 +4,7 @@ import { spoilerLabel, type Spoiler } from '../../lib/guides';
 /** Small label; with onClick it is a filter button (sits above a card's stretched link, hence z-10). */
 export function Chip({ children, color = '#ffffff', onClick, title, active }: { children: ReactNode; color?: string; onClick?: () => void; title?: string; active?: boolean }) {
   const style = { color: active ? '#000' : color, borderColor: `${color}55`, background: active ? color : `${color}14` };
-  const cls = 'inline-flex items-center text-[10px] font-bold tracking-wide px-2 py-0.5 rounded border leading-tight';
+  const cls = 'inline-flex items-center text-micro font-bold tracking-wide px-2 py-0.5 rounded border leading-tight';
   return onClick ? (
     <button type="button" onClick={onClick} title={title} aria-pressed={!!active} className={`${cls} relative z-10 max-sm:py-1.5 hover:brightness-125 transition`} style={style}>{children}</button>
   ) : (
@@ -24,7 +24,7 @@ export function TickButton({ done, color, label, onToggle }: { done: boolean; co
   return (
     <button
       type="button" role="checkbox" aria-checked={done} aria-label={label} title={label} onClick={onToggle}
-      className="relative z-10 flex-shrink-0 w-5 h-5 rounded border flex items-center justify-center text-[12px] font-black leading-none transition-all hover:brightness-125 after:absolute after:-inset-2 after:content-['']"
+      className="relative z-10 flex-shrink-0 w-5 h-5 rounded border flex items-center justify-center text-xs font-black leading-none transition-all hover:brightness-125 after:absolute after:-inset-2 after:content-['']"
       style={{ borderColor: done ? color : 'rgba(255,255,255,0.28)', background: done ? `${color}30` : 'transparent', color, boxShadow: done ? `0 0 8px ${color}55` : undefined }}
     >
       {done ? '✓' : ''}
@@ -43,7 +43,7 @@ export function ShieldedText({ shielded, onReveal, children, className = '' }: {
       <div aria-hidden="true" className="select-none pointer-events-none" style={{ filter: 'blur(6px)', opacity: 0.7 }}>{children}</div>
       <button
         type="button" onClick={onReveal}
-        className="absolute inset-0 z-10 flex items-center justify-center rounded-md border border-dashed border-neonPink/40 bg-black/30 text-[10px] font-orbitron font-black tracking-widest text-neonPink hover:bg-neonPink/10 transition-colors"
+        className="absolute inset-0 z-10 flex items-center justify-center rounded-md border border-dashed border-neonPink/40 bg-black/30 text-micro font-orbitron font-black tracking-widest text-neonPink hover:bg-neonPink/10 transition-colors"
       >
         SPOILER &middot; TAP TO REVEAL
       </button>

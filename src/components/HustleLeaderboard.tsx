@@ -85,25 +85,25 @@ export default function HustleLeaderboard({ score, levelName, gameOver }: Props)
     shareX();
   };
 
-  const btn = 'px-2 py-1 rounded font-orbitron font-black text-[9px] tracking-widest uppercase transition-all hover:brightness-125';
+  const btn = 'px-2 py-1 rounded font-orbitron font-black text-micro tracking-widest uppercase transition-all hover:brightness-125';
   return (
-    <div className="absolute left-2 right-2 bottom-2 z-20 rounded-lg p-2 text-[11px] text-white"
+    <div className="absolute left-2 right-2 bottom-2 z-20 rounded-lg p-2 text-mini text-white"
       style={{ background: 'rgba(7,7,15,0.92)', border: '1px solid rgba(255,45,120,0.55)', boxShadow: '0 0 18px rgba(255,45,120,0.25)' }}
       onClick={(e) => e.stopPropagation()}>
       {state === 'done' ? (
-        <div className="font-orbitron font-black text-[10px] tracking-widest text-neonCyan">SCORE LOGGED{rank ? ` - RANK #${rank}` : ''}</div>
+        <div className="font-orbitron font-black text-micro tracking-widest text-neonCyan">SCORE LOGGED{rank ? ` - RANK #${rank}` : ''}</div>
       ) : (
         <div className="flex gap-2 items-center">
           <input value={name} maxLength={16} placeholder="YOUR STREET NAME"
             onChange={(e) => setName(e.target.value)}
             onKeyDown={(e) => { e.stopPropagation(); if (e.key === 'Enter') void submit(); }}
-            className="flex-1 min-w-0 px-2 py-1 rounded bg-black/60 border border-white/20 text-white placeholder-white/30 outline-none focus:border-neonPink font-mono text-[11px]" />
+            className="flex-1 min-w-0 px-2 py-1 rounded bg-black/60 border border-white/20 text-white placeholder-white/30 outline-none focus:border-neonPink font-mono text-mini" />
           <button className={btn} style={{ background: '#FF2D78', color: '#fff' }} disabled={state === 'sending' || !name.trim()} onClick={() => void submit()}>
             {state === 'sending' ? '...' : 'Log it'}
           </button>
         </div>
       )}
-      {state === 'error' && <div className="mt-1 text-[10px] text-yellow-300">Could not log that score. Try again later.</div>}
+      {state === 'error' && <div className="mt-1 text-micro text-yellow-300">Could not log that score. Try again later.</div>}
       <div className="flex flex-wrap gap-1.5 mt-2">
         <button className={btn} style={{ border: '1px solid #00F0FF', color: '#00F0FF' }} onClick={() => void nativeShare()}>Share</button>
         <button className={btn} style={{ border: '1px solid #00F0FF', color: '#00F0FF' }} onClick={shareX}>Post on X</button>
@@ -111,7 +111,7 @@ export default function HustleLeaderboard({ score, levelName, gameOver }: Props)
         <a className={btn} style={{ border: '1px solid #FFB300', color: '#FFB300' }} href={KOFI} target="_blank" rel="noopener noreferrer">Fund the heist</a>
       </div>
       {rows.length > 0 && (
-        <ol className="mt-2 space-y-0.5 font-mono text-[10px] text-white/70">
+        <ol className="mt-2 space-y-0.5 font-mono text-micro text-white/70">
           {rows.map((r, i) => (
             <li key={i} className="flex justify-between gap-2"><span className="truncate">#{i + 1} {r.player_name}</span><span className="text-neonCyan">{fmt(r.score)}</span></li>
           ))}

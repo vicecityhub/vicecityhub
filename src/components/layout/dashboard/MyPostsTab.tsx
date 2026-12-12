@@ -7,7 +7,7 @@ import type { usePostManager } from './usePostManager';
 type PostManager = ReturnType<typeof usePostManager>;
 
 const EDIT_INPUT_CLASS = 'w-full bg-[#050508] border border-white/10 rounded p-2 text-sm text-white';
-const EDIT_LABEL_CLASS = 'text-[10px] text-gray-500 uppercase tracking-widest';
+const EDIT_LABEL_CLASS = 'text-micro text-gray-500 uppercase tracking-widest';
 
 function PostEditor({ post, manager }: { post: any; manager: PostManager }) {
   const { editing, updateEditing, saveEdit, cancelEditing } = manager;
@@ -61,14 +61,14 @@ function PostSummary({ post, manager }: { post: any; manager: PostManager }) {
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
           <span className="font-bold text-lg text-white font-orbitron tracking-wide">{post.title}</span>
-          <span className={`text-[9px] px-2 py-0.5 rounded font-extrabold uppercase ${post.type === 'domain' ? 'bg-neonOrange/10 text-neonOrange border border-neonOrange/20' : 'bg-neonCyan/10 text-neonCyan border border-neonCyan/20'
+          <span className={`text-micro px-2 py-0.5 rounded font-extrabold uppercase ${post.type === 'domain' ? 'bg-neonOrange/10 text-neonOrange border border-neonOrange/20' : 'bg-neonCyan/10 text-neonCyan border border-neonCyan/20'
             }`}>{post.type}</span>
         </div>
         <p className="text-gray-400 text-xs line-clamp-2 max-w-[600px] mt-1">{post.body}</p>
         {post.type === 'domain' && price && (
           <span className="text-neonOrange text-xs font-orbitron font-extrabold mt-1">PRICE: ${price} USD</span>
         )}
-        <span className="text-[10px] text-gray-600 font-bold uppercase tracking-wider mt-1">{new Date(post.created_at).toLocaleDateString()}</span>
+        <span className="text-micro text-gray-600 font-bold uppercase tracking-wider mt-1">{new Date(post.created_at).toLocaleDateString()}</span>
       </div>
       <div className="flex items-center gap-2">
         <button onClick={() => manager.startEditing(post)} className="border border-neonCyan/25 text-neonCyan p-2 rounded hover:bg-neonCyan hover:text-black transition-all" title="Edit Post">

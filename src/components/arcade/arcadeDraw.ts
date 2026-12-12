@@ -288,14 +288,14 @@ export function drawPickup(ctx: CanvasRenderingContext2D, sx: number, z: number,
 export function drawStartScreen(ctx: CanvasRenderingContext2D, s: GameState) {
   ctx.fillStyle = "rgba(0,0,0,0.72)"; ctx.fillRect(0,0,W,H);
   ctx.textAlign="center"; ctx.shadowColor="#FF2D78"; ctx.shadowBlur=20;
-  ctx.fillStyle="#FF2D78"; ctx.font="bold 19px monospace"; ctx.fillText("VICE CITY HUSTLE", W/2, H/2-64);
-  ctx.shadowBlur=0; ctx.fillStyle="#aaa"; ctx.font="11px monospace";
+  ctx.fillStyle="#FF2D78"; ctx.font="bold 20px monospace"; ctx.fillText("VICE CITY HUSTLE", W/2, H/2-64);
+  ctx.shadowBlur=0; ctx.fillStyle="#aaa"; ctx.font="13px monospace";
   ctx.fillText("HOLD ARROWS / TAP+HOLD TO STEER", W/2, H/2-34);
   ctx.fillText("STAY BETWEEN THE GUARDRAILS", W/2, H/2-16);
-  ctx.fillStyle="#00FFFF"; ctx.font="10px monospace";
+  ctx.fillStyle="#00FFFF"; ctx.font="12px monospace";
   ctx.fillText("N=NITRO  BLUE=SHIELD  RED LANE=CHOPPER STRIKE", W/2, H/2+6);
-  ctx.fillStyle="#FFE135"; ctx.font="bold 12px monospace"; ctx.fillText("[ TAP OR PRESS SPACE ]", W/2, H/2+36);
-  if (s.highScore>0) { ctx.fillStyle="#00FFFF"; ctx.font="11px monospace"; ctx.fillText("BEST: $"+s.highScore.toLocaleString(), W/2, H/2+58); }
+  ctx.fillStyle="#FFE135"; ctx.font="bold 14px monospace"; ctx.fillText("[ TAP OR PRESS SPACE ]", W/2, H/2+36);
+  if (s.highScore>0) { ctx.fillStyle="#00FFFF"; ctx.font="13px monospace"; ctx.fillText("BEST: $"+s.highScore.toLocaleString(), W/2, H/2+58); }
 }
 
 /** "BUSTED!" screen. `lvl` is the level at the start of the frame. */
@@ -303,13 +303,13 @@ export function drawGameOverScreen(ctx: CanvasRenderingContext2D, s: GameState, 
   ctx.fillStyle="rgba(0,0,0,0.76)"; ctx.fillRect(0,0,W,H);
   ctx.textAlign="center"; ctx.shadowColor="#FF2D78"; ctx.shadowBlur=20;
   ctx.fillStyle="#FF2D78"; ctx.font="bold 22px monospace"; ctx.fillText("BUSTED!", W/2, H/2-58);
-  ctx.shadowBlur=0; ctx.fillStyle="#fff"; ctx.font="bold 14px monospace"; ctx.fillText("$"+s.score.toLocaleString(), W/2, H/2-24);
-  ctx.fillStyle="#00FFFF"; ctx.font="11px monospace"; ctx.fillText("REACHED: "+lvl.name, W/2, H/2-6);
-  if (s.score>=s.highScore && s.score>0) { ctx.fillStyle="#FFE135"; ctx.font="12px monospace"; ctx.fillText("NEW HIGH SCORE!", W/2, H/2+14); }
-  else if (s.highScore>0) { ctx.fillStyle="#888"; ctx.font="11px monospace"; ctx.fillText("BEST: $"+s.highScore.toLocaleString(), W/2, H/2+14); }
+  ctx.shadowBlur=0; ctx.fillStyle="#fff"; ctx.font="bold 16px monospace"; ctx.fillText("$"+s.score.toLocaleString(), W/2, H/2-24);
+  ctx.fillStyle="#00FFFF"; ctx.font="13px monospace"; ctx.fillText("REACHED: "+lvl.name, W/2, H/2-6);
+  if (s.score>=s.highScore && s.score>0) { ctx.fillStyle="#FFE135"; ctx.font="14px monospace"; ctx.fillText("NEW HIGH SCORE!", W/2, H/2+14); }
+  else if (s.highScore>0) { ctx.fillStyle="#888"; ctx.font="13px monospace"; ctx.fillText("BEST: $"+s.highScore.toLocaleString(), W/2, H/2+14); }
   const stars = getStars(s.score);
-  ctx.fillStyle="#FF2D78"; ctx.font="13px monospace"; ctx.fillText("*".repeat(stars)+".".repeat(5-stars), W/2, H/2+38);
-  ctx.fillStyle="#fff"; ctx.font="11px monospace"; ctx.fillText("TAP / SPACE TO RETRY", W/2, H/2+62);
+  ctx.fillStyle="#FF2D78"; ctx.font="15px monospace"; ctx.fillText("*".repeat(stars)+".".repeat(5-stars), W/2, H/2+38);
+  ctx.fillStyle="#fff"; ctx.font="13px monospace"; ctx.fillText("TAP / SPACE TO RETRY", W/2, H/2+62);
 }
 
 /** Traffic, pickups and roadblocks. Drawn from the last array entry to the first, like the original loop. */
@@ -359,14 +359,14 @@ function drawWallSparks(ctx: CanvasRenderingContext2D, s: GameState, playerSX: n
 /** Score, stars, lives and speed. */
 function drawHud(ctx: CanvasRenderingContext2D, s: GameState, mph: number) {
   ctx.fillStyle="rgba(0,0,0,0.55)"; ctx.fillRect(0,0,W,28);
-  ctx.fillStyle="#FFE135"; ctx.font="bold 12px monospace"; ctx.textAlign="left"; ctx.fillText("$"+s.score.toLocaleString(),8,18);
+  ctx.fillStyle="#FFE135"; ctx.font="bold 14px monospace"; ctx.textAlign="left"; ctx.fillText("$"+s.score.toLocaleString(),8,18);
   const st2 = getStars(s.score);
   if (st2>0) { ctx.fillStyle="#FF2D78"; ctx.textAlign="center"; ctx.fillText("*".repeat(st2), W/2, 18); }
   ctx.textAlign="right";
   for (let i=0;i<3;i++){ ctx.fillStyle = i<s.lives ? "#FF2D78" : "#333"; ctx.fillText("v", W-8-i*18, 18); }
 
   ctx.textAlign="left"; ctx.fillStyle="rgba(0,0,0,0.5)"; ctx.fillRect(0,H-22,70,22);
-  ctx.fillStyle="#00FFFF"; ctx.font="bold 11px monospace"; ctx.fillText(mph+" MPH", 6, H-7);
+  ctx.fillStyle="#00FFFF"; ctx.font="bold 13px monospace"; ctx.fillText(mph+" MPH", 6, H-7);
 }
 
 /** "WANTED LEVEL UP" banner. `lvl` is the level at the start of the frame, so the frame of the level-up still names the old one. */
@@ -375,8 +375,8 @@ function drawLevelBanner(ctx: CanvasRenderingContext2D, s: GameState, lvl: Level
     const a = Math.min(1, s.levelBannerTimer/25);
     ctx.fillStyle = `rgba(0,0,0,${0.5*a})`; ctx.fillRect(0,H/2-30,W,60);
     ctx.textAlign="center"; ctx.shadowColor="#FF2D78"; ctx.shadowBlur=16*a;
-    ctx.fillStyle=`rgba(255,45,120,${a})`; ctx.font="bold 16px monospace"; ctx.fillText("WANTED LEVEL UP", W/2, H/2-6);
-    ctx.fillStyle=`rgba(255,255,255,${a})`; ctx.font="bold 12px monospace"; ctx.fillText(lvl.name, W/2, H/2+14);
+    ctx.fillStyle=`rgba(255,45,120,${a})`; ctx.font="bold 17px monospace"; ctx.fillText("WANTED LEVEL UP", W/2, H/2-6);
+    ctx.fillStyle=`rgba(255,255,255,${a})`; ctx.font="bold 14px monospace"; ctx.fillText(lvl.name, W/2, H/2+14);
     ctx.shadowBlur=0;
   }
 }

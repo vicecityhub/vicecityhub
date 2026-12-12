@@ -4,7 +4,7 @@ import type { MediaCardsController } from './useMediaCards';
 import type { MediaType } from '../../lib/homeLogic';
 
 const INPUT_CLASS = 'w-full bg-[#050508] border border-white/10 focus:border-neonCyan outline-none rounded p-3 text-sm text-white';
-const LABEL_CLASS = 'text-[10px] text-gray-500 uppercase tracking-widest font-bold block mb-1.5';
+const LABEL_CLASS = 'text-micro text-gray-500 uppercase tracking-widest font-bold block mb-1.5';
 
 function submitLabel(saving: boolean, editing: boolean) {
   return saving ? 'Submitting...' : editing ? 'Save Changes' : 'Submit for Review';
@@ -22,7 +22,7 @@ export function MediaComposerModal({ composer, activeTab }: { composer: MediaCar
         <h2 className="font-orbitron font-extrabold text-xl text-neonCyan uppercase tracking-wider mb-2">
           {editingId ? 'Edit Submission' : `Submit ${activeTab}`}
         </h2>
-        <p className="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-6">
+        <p className="text-micro text-gray-500 uppercase tracking-widest font-bold mb-6">
           {editingId
             ? 'Your pending submission will be updated.'
             : 'Submissions are reviewed before appearing on the site.'}
@@ -60,7 +60,7 @@ export function MediaComposerModal({ composer, activeTab }: { composer: MediaCar
               className={INPUT_CLASS}
               placeholder="e.g. EiQEBYDox_k  (from youtu.be/EiQEBYDox_k)"
             />
-            <p className="text-[10px] text-gray-600 mt-1">Paste the part after youtu.be/ or watch?v=</p>
+            <p className="text-micro text-gray-600 mt-1">Paste the part after youtu.be/ or watch?v=</p>
           </div>
           <div>
             <label className={LABEL_CLASS}>External Link (optional)</label>

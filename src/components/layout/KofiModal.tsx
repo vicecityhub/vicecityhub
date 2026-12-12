@@ -24,7 +24,7 @@ export function KofiModal({ onClose }: { onClose: () => void }) {
             <div className="font-orbitron font-extrabold text-sm text-[#FF5E5B] uppercase tracking-wider">
               Buy Us a Coffee
             </div>
-            <div className="text-[9px] text-gray-500 uppercase tracking-widest font-bold">
+            <div className="text-micro text-gray-500 uppercase tracking-widest font-bold">
               Keep the Hub alive · No ads · No tracking
             </div>
           </div>

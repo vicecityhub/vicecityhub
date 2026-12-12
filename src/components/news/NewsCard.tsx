@@ -31,7 +31,7 @@ const cardClasses = (important: boolean, isExpanded: boolean) =>
 /** Featured / pinned ribbon. */
 function FeaturedRibbon() {
   return (
-    <div className="absolute top-0 left-0 bg-neonOrange text-black text-[9px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-br-lg flex items-center gap-1.5 font-orbitron shadow-lg z-10">
+    <div className="absolute top-0 left-0 bg-neonOrange text-black text-micro font-extrabold uppercase tracking-widest px-3 py-1 rounded-br-lg flex items-center gap-1.5 font-orbitron shadow-lg z-10">
       <Pin size={10} /> Featured
     </div>
   );
@@ -99,7 +99,7 @@ function CardText({ text, isExpanded }: { text: string; isExpanded: boolean }) {
 /** Author line and the link to the original source (when there is one). */
 function CardFooter({ author, srcUrl }: { author: string; srcUrl: string }) {
   return (
-    <div className="border-t border-white/5 pt-4 mt-auto flex items-center justify-between text-[10px] font-bold uppercase tracking-widest font-orbitron flex-wrap gap-2">
+    <div className="border-t border-white/5 pt-4 mt-auto flex items-center justify-between text-micro font-bold uppercase tracking-widest font-orbitron flex-wrap gap-2">
       <div className="text-gray-500">
         Operator: <span className="text-neonCyan">{author}</span>
       </div>
@@ -134,14 +134,14 @@ export function NewsCard({ item, isExpanded, onToggle }: Props) {
 
         <div className={important ? 'mt-5' : ''}>
           <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
-            <span className={`border text-[9px] font-extrabold tracking-widest px-2.5 py-1 uppercase rounded font-orbitron flex items-center gap-1.5 ${getTagStyle(tag)}`}>
+            <span className={`border text-micro font-extrabold tracking-widest px-2.5 py-1 uppercase rounded font-orbitron flex items-center gap-1.5 ${getTagStyle(tag)}`}>
               <TagIcon tag={tag} />
               {tag}
             </span>
 
             <div className="flex items-center gap-3">
               {stars > 0 && <StarRating stars={stars} />}
-              <span className="text-[10px] text-gray-500 font-extrabold tracking-wider uppercase font-orbitron flex items-center gap-1.5">
+              <span className="text-micro text-gray-500 font-extrabold tracking-wider uppercase font-orbitron flex items-center gap-1.5">
                 <Calendar size={11} />
                 {new Date(item.created_at).toLocaleDateString()}
               </span>
@@ -159,7 +159,7 @@ export function NewsCard({ item, isExpanded, onToggle }: Props) {
           {/* Read More / Collapse toggle */}
           <button
             onClick={(e) => { stop(e); onToggle(item.id); }}
-            className="text-[10px] font-extrabold uppercase tracking-widest font-orbitron text-neonCyan hover:text-white transition-colors mb-4"
+            className="text-micro font-extrabold uppercase tracking-widest font-orbitron text-neonCyan hover:text-white transition-colors mb-4"
           >
             {isExpanded ? 'Collapse ▲' : 'Read More ▼'}
           </button>

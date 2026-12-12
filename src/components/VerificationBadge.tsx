@@ -46,7 +46,7 @@ const CONFIG: Record<VerificationLevel, { label: string; icon: React.ReactNode; 
 
 export default function VerificationBadge({ level, size = 'md' }: VerificationBadgeProps) {
   const cfg = CONFIG[level] || CONFIG.unverified;
-  const sizeClasses = size === 'sm' ? 'text-[9px] px-1.5 py-0.5 gap-1' : 'text-[10px] px-2.5 py-1 gap-1.5';
+  const sizeClasses = size === 'sm' ? 'text-micro px-1.5 py-0.5 gap-1' : 'text-micro px-2.5 py-1 gap-1.5';
 
   return (
     <span

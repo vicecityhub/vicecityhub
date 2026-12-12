@@ -20,7 +20,7 @@ export function CommentComposer({ composer, isLoggedIn, requireAuth }: Props) {
         onFocus={() => !isLoggedIn && requireAuth()}
         className="w-full bg-[#050508] border border-white/10 focus:border-neonCyan outline-none rounded p-3 text-sm text-white"
       />
-      <span className="text-[10px] text-gray-600 block text-right mt-1">{composer.body.length}/5000</span>
+      <span className="text-micro text-gray-600 block text-right mt-1">{composer.body.length}/5000</span>
       <button
         onClick={composer.submit}
         disabled={composer.submitting || !composer.body.trim()}

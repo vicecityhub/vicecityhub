@@ -13,7 +13,7 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
       <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_80%_50%_at_50%_85%,rgba(255,0,255,0.12)_0%,transparent_60%)]" />
 
       <div className="relative z-10 flex flex-col items-center max-w-4xl">
-        <div className="font-orbitron text-[10px] sm:text-xs font-bold tracking-[0.3em] text-neonCyan uppercase border border-neonCyan/40 px-6 py-1 rounded-full bg-neonCyan/5 shadow-[0_0_15px_rgba(0,255,255,0.15)] mb-2 lg:mb-3">
+        <div className="font-orbitron text-micro sm:text-xs font-bold tracking-[0.3em] text-neonCyan uppercase border border-neonCyan/40 px-6 py-1 rounded-full bg-neonCyan/5 shadow-[0_0_15px_rgba(0,255,255,0.15)] mb-2 lg:mb-3">
           Vice City Hub &mdash; GTA VI Official Fan Community
         </div>
 

@@ -82,7 +82,7 @@ export function GuideModal({ entry, list, index, done, shielded, onClose, onOpen
       >
         <div className="mb-3 flex items-start justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-orbitron text-[10px] font-black tracking-widest" style={{ color: meta.color }}>{meta.icon} {meta.singular.toUpperCase()}</span>
+            <span className="font-orbitron text-micro font-black tracking-widest" style={{ color: meta.color }}>{meta.icon} {meta.singular.toUpperCase()}</span>
             {chapter && position > 0 && <Chip color="#9ca3af">CHAPTER {chapter.chapter} &middot; MISSION {position} OF {chapter.missions.length}</Chip>}
             {entry.area && <Chip color={meta.color} onClick={() => onPickArea(entry.area as string)} title={`More in ${entry.area}`}>{entry.area}</Chip>}
             <SpoilerBadge spoiler={entry.spoiler} />
@@ -95,10 +95,10 @@ export function GuideModal({ entry, list, index, done, shielded, onClose, onOpen
         <h2 id={headingId} className="mb-4 font-orbitron text-xl font-black leading-tight text-white sm:text-2xl">{entry.title}</h2>
 
         <ShieldedText shielded={shielded} onReveal={onReveal} className="mb-4">
-          <p className="mb-4 text-[15px] leading-relaxed text-white/75">{entry.summary}</p>
+          <p className="mb-4 text-[1.0625rem] leading-relaxed text-white/75">{entry.summary}</p>
           {entry.details.length > 0 && (
             <>
-              <div className="mb-2 font-orbitron text-[10px] font-black tracking-widest" style={{ color: meta.color }}>WHAT TO KNOW</div>
+              <div className="mb-2 font-orbitron text-micro font-black tracking-widest" style={{ color: meta.color }}>WHAT TO KNOW</div>
               <ul className="space-y-2">
                 {entry.details.map((d, i) => (
                   <li key={i} className="flex gap-2.5 text-sm leading-snug text-white/65">
@@ -117,7 +117,7 @@ export function GuideModal({ entry, list, index, done, shielded, onClose, onOpen
           </div>
         )}
 
-        <p className="mb-5 text-[11px] leading-snug text-white/40">
+        <p className="mb-5 text-mini leading-snug text-white/40">
           {entry.confidence === 'high'
             ? 'Cross-checked: more than one outlet agrees on this. '
             : "Not cross-checked yet: one outlet so far, or the outlets differ on a detail. Likely right, not gospel; if the game says otherwise, tell us. "}
@@ -131,7 +131,7 @@ export function GuideModal({ entry, list, index, done, shielded, onClose, onOpen
             </button>
           )}
           <button type="button" onClick={copyLink} className="btn-neon btn-neon-sm btn-neon-cyan max-sm:min-h-10">{copied ? 'LINK COPIED' : 'COPY LINK'}</button>
-          <a href={correctionHref(entry)} className="text-[10px] font-bold tracking-wider text-white/40 underline decoration-white/20 underline-offset-4 transition-colors hover:text-neonPink max-sm:py-2.5">REPORT A CORRECTION</a>
+          <a href={correctionHref(entry)} className="text-micro font-bold tracking-wider text-white/40 underline decoration-white/20 underline-offset-4 transition-colors hover:text-neonPink max-sm:py-2.5">REPORT A CORRECTION</a>
           {list.length > 1 && (
             <span className="ml-auto flex items-center gap-2">
               <button type="button" disabled={!prev} onClick={() => prev && onOpen(prev)} aria-label={prev ? `Previous: ${prev.title}` : 'Previous'} title={prev ? prev.title : undefined} className="btn-neon btn-neon-sm max-sm:min-h-10 disabled:opacity-30">&lsaquo; PREV</button>

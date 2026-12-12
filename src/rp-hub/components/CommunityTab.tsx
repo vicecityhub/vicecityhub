@@ -86,12 +86,12 @@ function FactionSlotCard({ slot }: { slot: FactionSlot }) {
           </div>
           <div>
             <div className="font-black text-sm text-white leading-tight">{slot.faction_name}</div>
-            <div className="text-[9px] font-bold tracking-wider" style={{ color: cfg.color }}>{cfg.label} • {slot.server_name}</div>
+            <div className="text-micro font-bold tracking-wider" style={{ color: cfg.color }}>{cfg.label} • {slot.server_name}</div>
           </div>
         </div>
 
         {/* Available badge */}
-        <div className={`text-[8px] font-black tracking-widest px-2 py-1 rounded border ${
+        <div className={`text-micro font-black tracking-widest px-2 py-1 rounded border ${
           slot.is_available
             ? 'text-emerald-400 border-emerald-400/50 bg-emerald-400/10'
             : 'text-red-400 border-red-400/30 bg-red-400/08'
@@ -102,7 +102,7 @@ function FactionSlotCard({ slot }: { slot: FactionSlot }) {
 
       {/* Slots bar */}
       <div className="mb-3">
-        <div className="flex justify-between text-[9px] mb-1">
+        <div className="flex justify-between text-micro mb-1">
           <span className="text-white/35 font-bold tracking-wider">SLOTS</span>
           <span className="font-black" style={{ color: cfg.color }}>{slot.slots_filled}/{slot.slots_total}</span>
         </div>
@@ -113,15 +113,15 @@ function FactionSlotCard({ slot }: { slot: FactionSlot }) {
       </div>
 
       {/* Description */}
-      <p className="text-[10px] text-white/50 leading-relaxed mb-3 flex-1">{slot.description}</p>
+      <p className="text-micro text-white/50 leading-relaxed mb-3 flex-1">{slot.description}</p>
 
       {/* Requirements */}
       {slot.requirements?.length > 0 && (
         <div className="mb-3">
-          <div className="text-[8px] text-white/30 font-black tracking-widest mb-1.5">REQUIREMENTS</div>
+          <div className="text-micro text-white/30 font-black tracking-widest mb-1.5">REQUIREMENTS</div>
           <div className="flex flex-wrap gap-1">
             {slot.requirements.map((r, i) => (
-              <span key={i} className="text-[8px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-white/45">{r}</span>
+              <span key={i} className="text-micro px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-white/45">{r}</span>
             ))}
           </div>
         </div>
@@ -129,7 +129,7 @@ function FactionSlotCard({ slot }: { slot: FactionSlot }) {
 
       {/* Lore badge */}
       {!slot.is_lore_friendly && (
-        <div className="text-[8px] text-yellow-400/70 mb-2 flex items-center gap-1">
+        <div className="text-micro text-yellow-400/70 mb-2 flex items-center gap-1">
           <span>⚠</span> Hors lore accepté  -  préférence lore existant
         </div>
       )}
@@ -142,11 +142,11 @@ function FactionSlotCard({ slot }: { slot: FactionSlot }) {
           APPLY NOW
         </a>
       ) : slot.is_available ? (
-        <div className="text-[9px] text-white/30 text-center font-bold tracking-wider pt-1">
+        <div className="text-micro text-white/30 text-center font-bold tracking-wider pt-1">
           Contact server Discord to apply
         </div>
       ) : (
-        <div className="text-[9px] text-red-400/60 text-center font-bold tracking-wider pt-1">
+        <div className="text-micro text-red-400/60 text-center font-bold tracking-wider pt-1">
           SLOT OCCUPIED
         </div>
       )}
@@ -167,29 +167,29 @@ function PostCard({ post }: { post: CommunityPost }) {
       {/* Header */}
       <div className="flex items-start justify-between gap-3 mb-2">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[8px] font-black tracking-widest px-2 py-0.5 rounded border"
+          <span className="text-micro font-black tracking-widest px-2 py-0.5 rounded border"
             style={{ color: cfg.color, borderColor: `${cfg.color}55`, background: `${cfg.color}11` }}>
             {cfg.icon} {cfg.label}
           </span>
           {post.is_pinned && (
-            <span className="text-[8px] font-black tracking-widest px-2 py-0.5 rounded border border-neonPink/50 bg-neonPink/10 text-neonPink">
+            <span className="text-micro font-black tracking-widest px-2 py-0.5 rounded border border-neonPink/50 bg-neonPink/10 text-neonPink">
               📌 PINNED
             </span>
           )}
-          <span className="text-[9px] text-white/25">{dateStr}</span>
+          <span className="text-micro text-white/25">{dateStr}</span>
         </div>
-        <span className="text-[9px] text-white/25 flex-shrink-0">{post.upvotes} ▲</span>
+        <span className="text-micro text-white/25 flex-shrink-0">{post.upvotes} ▲</span>
       </div>
 
       <h3 className="font-bold text-sm text-white leading-tight mb-2">{post.title}</h3>
 
-      <p className={`text-[10px] text-white/55 leading-relaxed mb-3 ${!expanded ? 'line-clamp-3' : ''}`}>
+      <p className={`text-micro text-white/55 leading-relaxed mb-3 ${!expanded ? 'line-clamp-3' : ''}`}>
         {post.body}
       </p>
 
       {post.body.length > 200 && (
         <button onClick={() => setExpanded(!expanded)}
-          className="text-[9px] text-white/35 hover:text-white/60 font-bold tracking-wider transition-colors mb-2">
+          className="text-micro text-white/35 hover:text-white/60 font-bold tracking-wider transition-colors mb-2">
           {expanded ? '▲ COLLAPSE' : '▼ READ MORE'}
         </button>
       )}
@@ -198,7 +198,7 @@ function PostCard({ post }: { post: CommunityPost }) {
       {post.tags?.length > 0 && (
         <div className="flex flex-wrap gap-1 mb-3">
           {post.tags.map(t => (
-            <span key={t} className="text-[8px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-white/35">{t}</span>
+            <span key={t} className="text-micro px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-white/35">{t}</span>
           ))}
         </div>
       )}
@@ -208,12 +208,12 @@ function PostCard({ post }: { post: CommunityPost }) {
         <div className="flex gap-2 mt-2">
           {post.contact_url && post.contact_url.startsWith('http') && (
             <a href={post.contact_url} target="_blank" rel="noreferrer"
-              className="btn-neon btn-neon-sm btn-neon-cyan px-3 text-[9px]">
+              className="btn-neon btn-neon-sm btn-neon-cyan px-3 text-micro">
               JOIN DISCORD
             </a>
           )}
           {post.contact_discord && !post.contact_discord.startsWith('http') && (
-            <span className="text-[9px] text-neonCyan/60 font-bold flex items-center gap-1">
+            <span className="text-micro text-neonCyan/60 font-bold flex items-center gap-1">
               💬 {post.contact_discord}
             </span>
           )}
@@ -265,7 +265,7 @@ function NewPostForm({ onSubmit, onClose }: { onSubmit: (p: Partial<CommunityPos
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
         <div>
-          <label className="text-[9px] text-white/35 font-bold tracking-widest block mb-1">POST TYPE</label>
+          <label className="text-micro text-white/35 font-bold tracking-widest block mb-1">POST TYPE</label>
           <select value={form.post_type}
             onChange={e => setForm(p => ({ ...p, post_type: e.target.value as PostType }))}
             className="w-full bg-black/40 border border-neonPink/20 rounded px-3 py-2 text-sm text-white outline-none focus:border-neonPink/50">
@@ -277,7 +277,7 @@ function NewPostForm({ onSubmit, onClose }: { onSubmit: (p: Partial<CommunityPos
           </select>
         </div>
         <div>
-          <label className="text-[9px] text-white/35 font-bold tracking-widest block mb-1">TITLE *</label>
+          <label className="text-micro text-white/35 font-bold tracking-widest block mb-1">TITLE *</label>
           <input type="text" placeholder="Your headline..." value={form.title}
             onChange={e => setForm(p => ({ ...p, title: e.target.value }))}
             className="w-full bg-black/40 border border-neonPink/20 rounded px-3 py-2 text-sm text-white placeholder-white/20 outline-none focus:border-neonPink/50" />
@@ -285,7 +285,7 @@ function NewPostForm({ onSubmit, onClose }: { onSubmit: (p: Partial<CommunityPos
       </div>
 
       <div className="mb-3">
-        <label className="text-[9px] text-white/35 font-bold tracking-widest block mb-1">MESSAGE *</label>
+        <label className="text-micro text-white/35 font-bold tracking-widest block mb-1">MESSAGE *</label>
         <textarea rows={4} placeholder="Drop your full intel here..." value={form.body}
           onChange={e => setForm(p => ({ ...p, body: e.target.value }))}
           className="w-full bg-black/40 border border-neonPink/20 rounded px-3 py-2 text-sm text-white placeholder-white/20 outline-none focus:border-neonPink/50 resize-none" />
@@ -293,19 +293,19 @@ function NewPostForm({ onSubmit, onClose }: { onSubmit: (p: Partial<CommunityPos
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
         <div>
-          <label className="text-[9px] text-white/35 font-bold tracking-widest block mb-1">DISCORD</label>
+          <label className="text-micro text-white/35 font-bold tracking-widest block mb-1">DISCORD</label>
           <input type="text" placeholder="discord.gg/..." value={form.contact_discord}
             onChange={e => setForm(p => ({ ...p, contact_discord: e.target.value }))}
             className="w-full bg-black/40 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-white/20 outline-none focus:border-neonCyan/40" />
         </div>
         <div>
-          <label className="text-[9px] text-white/35 font-bold tracking-widest block mb-1">URL (optional)</label>
+          <label className="text-micro text-white/35 font-bold tracking-widest block mb-1">URL (optional)</label>
           <input type="url" placeholder="https://..." value={form.contact_url}
             onChange={e => setForm(p => ({ ...p, contact_url: e.target.value }))}
             className="w-full bg-black/40 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-white/20 outline-none focus:border-neonCyan/40" />
         </div>
         <div>
-          <label className="text-[9px] text-white/35 font-bold tracking-widest block mb-1">TAGS (comma sep.)</label>
+          <label className="text-micro text-white/35 font-bold tracking-widest block mb-1">TAGS (comma sep.)</label>
           <input type="text" placeholder="WL, LSPD, Serious RP" value={form.tags}
             onChange={e => setForm(p => ({ ...p, tags: e.target.value }))}
             className="w-full bg-black/40 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-white/20 outline-none focus:border-neonCyan/40" />
@@ -329,16 +329,16 @@ function MarketplaceCard({ item }: { item: MarketplaceItem }) {
     <div className="glass-card-static rounded-xl p-5 border border-neonYellow/20 hover:border-neonYellow/40 transition-all duration-200 hover:transform hover:-translate-y-0.5">
       <div className="flex items-start justify-between mb-3">
         <div>
-          <div className="text-[8px] font-black tracking-widest text-neonYellow/70 mb-1">💰 FOR SALE</div>
+          <div className="text-micro font-black tracking-widest text-neonYellow/70 mb-1">💰 FOR SALE</div>
           <h3 className="font-bold text-sm text-white leading-tight">{item.title}</h3>
         </div>
         <div className="text-right flex-shrink-0 ml-3">
           <div className="font-orbitron font-black text-neonYellow text-lg">{item.price_label}</div>
-          <div className="text-[9px] text-white/30">{item.framework}</div>
+          <div className="text-micro text-white/30">{item.framework}</div>
         </div>
       </div>
 
-      <p className="text-[10px] text-white/50 leading-relaxed mb-3 line-clamp-3">{item.description}</p>
+      <p className="text-micro text-white/50 leading-relaxed mb-3 line-clamp-3">{item.description}</p>
 
       <div className="grid grid-cols-3 gap-2 mb-3">
         {[
@@ -348,17 +348,17 @@ function MarketplaceCard({ item }: { item: MarketplaceItem }) {
         ].map(s => (
           <div key={s.label} className="text-center p-2 rounded bg-white/[0.03] border border-white/[0.05]">
             <div className="font-orbitron font-black text-sm text-neonYellow">{s.val}</div>
-            <div className="text-[8px] text-white/30 mt-0.5">{s.label}</div>
+            <div className="text-micro text-white/30 mt-0.5">{s.label}</div>
           </div>
         ))}
       </div>
 
       {item.includes?.length > 0 && (
         <div className="mb-4">
-          <div className="text-[8px] text-white/30 font-black tracking-widest mb-1.5">INCLUDES</div>
+          <div className="text-micro text-white/30 font-black tracking-widest mb-1.5">INCLUDES</div>
           <div className="space-y-1">
             {item.includes.map((inc, i) => (
-              <div key={i} className="text-[9px] text-white/55 flex items-center gap-1.5">
+              <div key={i} className="text-micro text-white/55 flex items-center gap-1.5">
                 <span className="text-neonYellow/60">✓</span> {inc}
               </div>
             ))}
@@ -366,7 +366,7 @@ function MarketplaceCard({ item }: { item: MarketplaceItem }) {
         </div>
       )}
 
-      <div className="text-[9px] text-white/35 font-bold">
+      <div className="text-micro text-white/35 font-bold">
         📬 Contact: {item.seller_contact}
       </div>
     </div>
@@ -383,11 +383,11 @@ function DevCard({ dev }: { dev: VerifiedDev }) {
       <div className="flex items-start justify-between mb-3">
         <div>
           <div className="font-orbitron font-black text-sm text-white">{dev.name}</div>
-          <div className="text-[9px] font-bold mt-0.5" style={{ color: badgeColor }}>
+          <div className="text-micro font-bold mt-0.5" style={{ color: badgeColor }}>
             {badgeIcon} - {dev.completed_projects} projects
           </div>
         </div>
-        <div className={`flex items-center gap-1 text-[9px] font-black px-2 py-0.5 rounded border ${
+        <div className={`flex items-center gap-1 text-micro font-black px-2 py-0.5 rounded border ${
           dev.is_available
             ? 'text-emerald-400 border-emerald-400/50 bg-emerald-400/10'
             : 'text-white/30 border-white/15'
@@ -396,21 +396,21 @@ function DevCard({ dev }: { dev: VerifiedDev }) {
         </div>
       </div>
 
-      <p className="text-[10px] text-white/50 leading-relaxed mb-3">{dev.bio}</p>
+      <p className="text-micro text-white/50 leading-relaxed mb-3">{dev.bio}</p>
 
       <div className="flex flex-wrap gap-1 mb-3">
         {dev.frameworks?.map(f => (
-          <span key={f} className="text-[8px] px-1.5 py-0.5 rounded bg-neonCyan/10 border border-neonCyan/25 text-neonCyan/70 font-bold">{f}</span>
+          <span key={f} className="text-micro px-1.5 py-0.5 rounded bg-neonCyan/10 border border-neonCyan/25 text-neonCyan/70 font-bold">{f}</span>
         ))}
         {dev.specialties?.slice(0, 3).map(s => (
-          <span key={s} className="text-[8px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-white/40">{s}</span>
+          <span key={s} className="text-micro px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-white/40">{s}</span>
         ))}
       </div>
 
       <div className="flex items-center justify-between">
         <span className="font-orbitron font-black text-xs text-neonPink">{dev.rate_label}</span>
         {dev.discord_handle && (
-          <span className="text-[9px] text-white/30 font-bold">💬 {dev.discord_handle}</span>
+          <span className="text-micro text-white/30 font-bold">💬 {dev.discord_handle}</span>
         )}
       </div>
     </div>
@@ -507,7 +507,7 @@ export default function CommunityTab() {
             <div className="font-orbitron font-black text-2xl" style={{ color: s.color, textShadow: `0 0 10px ${s.color}66` }}>
               {s.val}
             </div>
-            <div className="text-[9px] text-white/30 tracking-wider mt-0.5">{s.label}</div>
+            <div className="text-micro text-white/30 tracking-wider mt-0.5">{s.label}</div>
           </div>
         ))}
       </div>
@@ -516,7 +516,7 @@ export default function CommunityTab() {
       <div className="flex flex-wrap gap-1 p-1 glass-card-static rounded-lg mb-6 border border-white/[0.05]">
         {SECTIONS.map(s => (
           <button key={s.id} onClick={() => setSection(s.id)}
-            className={`flex items-center gap-2 px-4 py-2 rounded text-[10px] font-orbitron font-black tracking-widest transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 rounded text-micro font-orbitron font-black tracking-widest transition-all ${
               section === s.id
                 ? 'bg-neonPink/20 border border-neonPink/60 text-neonPink'
                 : 'text-white/35 hover:text-white/60'
@@ -524,7 +524,7 @@ export default function CommunityTab() {
             <span>{s.icon}</span>
             <span>{s.label}</span>
             {s.badge && (
-              <span className="text-[8px] px-1.5 py-0.5 rounded bg-white/10 text-white/50 font-bold">{s.badge}</span>
+              <span className="text-micro px-1.5 py-0.5 rounded bg-white/10 text-white/50 font-bold">{s.badge}</span>
             )}
           </button>
         ))}
@@ -548,7 +548,7 @@ export default function CommunityTab() {
                 <div className="flex flex-wrap gap-1.5 flex-1">
                   {(['ALL', ...Object.keys(FACTION_CONFIG)] as (FactionType | 'ALL')[]).map(ft => (
                     <button key={ft} onClick={() => setFactionTypeFilter(ft)}
-                      className={`text-[9px] px-2.5 py-1 rounded font-orbitron font-black tracking-wider border transition-all ${
+                      className={`text-micro px-2.5 py-1 rounded font-orbitron font-black tracking-wider border transition-all ${
                         factionTypeFilter === ft
                           ? 'border-neonPink/60 bg-neonPink/15 text-neonPink'
                           : 'border-white/10 text-white/30 hover:border-white/25'
@@ -558,7 +558,7 @@ export default function CommunityTab() {
                   ))}
                 </div>
                 <select value={serverFilter} onChange={e => setServerFilter(e.target.value)}
-                  className="bg-black/40 border border-white/15 rounded px-3 py-1.5 text-[10px] text-white font-bold outline-none">
+                  className="bg-black/40 border border-white/15 rounded px-3 py-1.5 text-micro text-white font-bold outline-none">
                   <option value="ALL">All Servers</option>
                   {servers.map(sv => <option key={sv} value={sv}>{sv}</option>)}
                 </select>
@@ -567,7 +567,7 @@ export default function CommunityTab() {
               {/* Open slots first */}
               {filteredFactions.filter(f => f.is_available).length > 0 && (
                 <div className="mb-6">
-                  <div className="text-[10px] font-orbitron font-black tracking-widest text-emerald-400 mb-3">
+                  <div className="text-micro font-orbitron font-black tracking-widest text-emerald-400 mb-3">
                     * {filteredFactions.filter(f => f.is_available).length} OPEN SLOTS
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -579,7 +579,7 @@ export default function CommunityTab() {
               {/* Taken slots */}
               {filteredFactions.filter(f => !f.is_available).length > 0 && (
                 <div>
-                  <div className="text-[10px] font-orbitron font-black tracking-widest text-red-400/60 mb-3">
+                  <div className="text-micro font-orbitron font-black tracking-widest text-red-400/60 mb-3">
                     ✕ {filteredFactions.filter(f => !f.is_available).length} TAKEN SLOTS
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -607,7 +607,7 @@ export default function CommunityTab() {
                     const cfg = pt !== 'ALL' ? POST_CONFIG[pt as PostType] : null;
                     return (
                       <button key={pt} onClick={() => setPostTypeFilter(pt)}
-                        className={`text-[9px] px-2.5 py-1 rounded font-orbitron font-black tracking-wider border transition-all ${
+                        className={`text-micro px-2.5 py-1 rounded font-orbitron font-black tracking-wider border transition-all ${
                           postTypeFilter === pt
                             ? 'border-neonCyan/60 bg-neonCyan/15 text-neonCyan'
                             : 'border-white/10 text-white/30 hover:border-white/25'
@@ -643,7 +643,7 @@ export default function CommunityTab() {
 
               <div className="glass-card-static rounded-xl p-4 mb-5 border border-neonYellow/15"
                 style={{ background: 'rgba(255,225,53,0.03)' }}>
-                <p className="text-[10px] text-neonYellow/60 leading-relaxed">
+                <p className="text-micro text-neonYellow/60 leading-relaxed">
                   ⚠ <strong>VICE CITY HUB IS NOT A PARTY TO THESE TRANSACTIONS.</strong> Always verify CFX key ownership, request working server proof, and use milestone-based payments. We recommend escrow for transactions over €500.
                   No refunds. No exceptions. The streets aren't a courtroom.
                 </p>
@@ -660,7 +660,7 @@ export default function CommunityTab() {
 
               <div className="glass-card-static rounded-xl p-5 border border-white/[0.06] text-center">
                 <div className="font-orbitron font-black text-xs tracking-widest text-white/40 mb-2">SELLING YOUR SERVER?</div>
-                <p className="text-[10px] text-white/30 mb-4">
+                <p className="text-micro text-white/30 mb-4">
                   List your complete server package on the Vice City Hub marketplace. Reach thousands of serious buyers in the FiveM community.
                 </p>
                 <button className="btn-neon btn-neon-sm">
@@ -682,7 +682,7 @@ export default function CommunityTab() {
                   <span className="text-xl flex-shrink-0">⚠️</span>
                   <div>
                     <div className="font-orbitron font-black text-xs text-red-400 tracking-widest mb-1">COMMUNITY ALERT  -  DEV FRAUD</div>
-                    <p className="text-[10px] text-white/50 leading-relaxed">
+                    <p className="text-micro text-white/50 leading-relaxed">
                       Multiple community reports of developers taking €65-€500+ payments, promising server builds in weeks,
                       then going dark. <strong className="text-white/70">Never pay 100% upfront.</strong> Always demand a live portfolio link,
                       split payments into milestones, and verify their CFX work. Use the verified list below.
@@ -698,7 +698,7 @@ export default function CommunityTab() {
               {/* Get verified CTA */}
               <div className="glass-card-static rounded-xl p-6 border border-neonPurple/20 text-center">
                 <div className="font-orbitron font-black text-sm text-neonPurple tracking-widest mb-2">GET VERIFIED</div>
-                <p className="text-[10px] text-white/40 leading-relaxed mb-4">
+                <p className="text-micro text-white/40 leading-relaxed mb-4">
                   Submit your portfolio for review. Badge levels: Standard → Verified → Elite.<br />
                   Elite status requires 10+ completed projects with community ratings and active references.
                 </p>

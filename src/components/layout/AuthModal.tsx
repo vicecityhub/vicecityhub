@@ -4,7 +4,7 @@ import type { AuthModalController } from './useAuthModal';
 
 const FIELD_INPUT = 'w-full bg-[#050508] border border-white/10 focus:border-neonCyan outline-none rounded p-3 text-sm transition-all';
 const RESET_INPUT = 'bg-[#050508] border border-white/10 focus:border-neonCyan outline-none rounded p-3 text-sm text-white';
-const LABEL = 'text-[10px] text-gray-500 uppercase tracking-widest font-bold';
+const LABEL = 'text-micro text-gray-500 uppercase tracking-widest font-bold';
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -18,7 +18,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function ResetPasswordForm({ reset }: { reset: AuthModalController['reset'] }) {
   return (
     <div className="flex flex-col gap-4">
-      <div className="text-[10px] text-neonCyan uppercase tracking-widest font-bold mb-2">
+      <div className="text-micro text-neonCyan uppercase tracking-widest font-bold mb-2">
         🔐 Set Your New Password
       </div>
       {reset.done ? (
@@ -84,7 +84,7 @@ function LoginForm({ login }: { login: AuthModalController['login'] }) {
         <button
           type="button"
           onClick={login.forgotPassword}
-          className="self-end text-[10px] text-gray-500 hover:text-neonCyan underline transition-colors"
+          className="self-end text-micro text-gray-500 hover:text-neonCyan underline transition-colors"
         >
           Forgot password?
         </button>
@@ -150,7 +150,7 @@ export function AuthModal({ auth }: { auth: AuthModalController }) {
           <X size={20} />
         </button>
         <div className={`font-orbitron font-extrabold text-3xl text-neonPink neon-text-pink mb-1 tracking-widest uppercase ${isReset ? 'hidden' : ''}`}>MEMBER</div>
-        <div className={`text-[10px] text-gray-500 tracking-widest uppercase font-bold ${isReset ? 'hidden' : 'mb-6'}`}>Access • Post • Share Intel</div>
+        <div className={`text-micro text-gray-500 tracking-widest uppercase font-bold ${isReset ? 'hidden' : 'mb-6'}`}>Access • Post • Share Intel</div>
 
         {/* Modal Tabs — hide tabs during password reset flow */}
         {!isReset && (

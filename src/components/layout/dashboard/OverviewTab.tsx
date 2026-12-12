@@ -24,7 +24,7 @@ export function OverviewTab({ userPosts }: { userPosts: any[] }) {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {STATS.map(s => (
           <div key={s.label} className={`glass-card p-6 ${s.card} flex flex-col justify-center`}>
-            <span className="text-[10px] text-gray-500 uppercase tracking-widest font-bold">{s.label}</span>
+            <span className="text-micro text-gray-500 uppercase tracking-widest font-bold">{s.label}</span>
             <span className={`text-3xl font-orbitron font-extrabold ${s.value} mt-2`}>{s.count(userPosts)}</span>
           </div>
         ))}

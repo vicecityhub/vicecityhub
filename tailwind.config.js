@@ -30,6 +30,22 @@ module.exports = {
 				darkBg: '#0a0a0f',
 				muted: '#636382',
 			},
+			// TYPE SCALE (decision of the owner, Dec 12 2026: the hub was too small to read). One scale for every page; rem on purpose, so the
+			// visitor's own browser font setting still applies. The smallest text anywhere is `micro` = 12px: NEVER write text-[Npx] below 12px
+			// (tests/typography.test.mjs fails the build). Full table, rules and the static-page / widget counterparts: docs/TYPOGRAPHY.md.
+			//   micro 12px  tags, badges, caps labels      (was 7-10px)     mini 13px  captions                    (was 11px)
+			//   xs    14px  small text                     (was 12px)       sm   16px  body / default reading size (was 14px)
+			//   base  17px  lead text    lg 19px    xl 21px (were 16/18/20px)           2xl and up: unchanged
+			// micro/mini carry no line-height on purpose: they replace arbitrary sizes that never set one (the line height stays inherited).
+			fontSize: {
+				micro: '0.75rem',
+				mini: '0.8125rem',
+				xs: ['0.875rem', '1.25rem'],
+				sm: ['1rem', '1.5rem'],
+				base: ['1.0625rem', '1.6rem'],
+				lg: ['1.1875rem', '1.75rem'],
+				xl: ['1.3125rem', '1.85rem'],
+			},
 			fontFamily: {
 				orbitron: ['Orbitron', 'sans-serif'],
 				rajdhani: ['Rajdhani', 'sans-serif'],

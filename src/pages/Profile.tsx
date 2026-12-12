@@ -183,7 +183,7 @@ export default function Profile({ onOpenModal, session }: ProfileProps) {
           )}
           {avatarUploading && (
             <div className="absolute inset-0 rounded-full bg-black/60 flex items-center justify-center">
-              <span className="text-[9px] text-neonCyan font-bold">...</span>
+              <span className="text-micro text-neonCyan font-bold">...</span>
             </div>
           )}
         </div>
@@ -203,7 +203,7 @@ export default function Profile({ onOpenModal, session }: ProfileProps) {
 
           {profile.bio && <p className="text-sm text-gray-400 leading-relaxed mb-3 max-w-md">{profile.bio}</p>}
 
-          <div className="flex flex-wrap gap-3 text-[11px] text-gray-500 font-bold uppercase tracking-wider">
+          <div className="flex flex-wrap gap-3 text-mini text-gray-500 font-bold uppercase tracking-wider">
             {profile.platform && (
               <span className="border border-white/10 rounded px-2.5 py-1">{profile.platform}</span>
             )}
@@ -253,7 +253,7 @@ export default function Profile({ onOpenModal, session }: ProfileProps) {
                 <img src={m.media_url} alt={m.caption || ''} className="w-full aspect-square object-cover" loading="lazy" />
               )}
               {m.caption && (
-                <div className="absolute bottom-0 left-0 right-0 bg-black/70 p-2 text-[10px] text-gray-200 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute bottom-0 left-0 right-0 bg-black/70 p-2 text-micro text-gray-200 opacity-0 group-hover:opacity-100 transition-opacity">
                   {m.caption}
                 </div>
               )}

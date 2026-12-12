@@ -94,8 +94,8 @@ function ArticleCard({ article: a }: { article: Article }) {
       <div className={`w-full md:w-1/2 p-8 lg:p-12 z-10 relative flex flex-col justify-between${a.imageRight ? ' order-2 md:order-1' : ''}`}>
         <div>
           <div className="flex gap-3 items-center mb-6">
-            <span className={`border ${a.badgeClass} text-[9px] font-bold tracking-widest px-2.5 py-1 uppercase rounded`}>{a.badge}</span>
-            <span className="text-[10px] text-gray-500 font-bold tracking-wider uppercase">{a.readTime}</span>
+            <span className={`border ${a.badgeClass} text-micro font-bold tracking-widest px-2.5 py-1 uppercase rounded`}>{a.badge}</span>
+            <span className="text-micro text-gray-500 font-bold tracking-wider uppercase">{a.readTime}</span>
           </div>
           <h3 className="font-orbitron font-bold text-3xl text-white tracking-wide leading-snug mb-6">
             {a.title}
@@ -105,7 +105,7 @@ function ArticleCard({ article: a }: { article: Article }) {
           </div>
         </div>
         <div className="flex justify-between items-center border-t border-white/5 pt-6 mt-8">
-          <span className="text-[10px] text-gray-500 uppercase tracking-widest font-bold">{a.source}</span>
+          <span className="text-micro text-gray-500 uppercase tracking-widest font-bold">{a.source}</span>
           <a href={a.link} target="_blank" rel="noopener noreferrer" className="text-neonCyan hover:underline text-xs font-bold uppercase tracking-widest flex items-center gap-1.5 font-orbitron">Read Source <ExternalLink size={12} /></a>
         </div>
       </div>
@@ -122,7 +122,7 @@ export function InDepthSection() {
         <h2 className="font-orbitron font-extrabold text-3xl tracking-widest uppercase">
           In <span className="text-neonCyan">Depth</span>
         </h2>
-        <span className="text-[10px] font-bold text-gray-500 tracking-widest uppercase ml-auto">
+        <span className="text-micro font-bold text-gray-500 tracking-widest uppercase ml-auto">
           Analysis &amp; Features
         </span>
       </div>

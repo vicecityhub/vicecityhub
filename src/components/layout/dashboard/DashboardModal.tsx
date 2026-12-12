@@ -61,11 +61,11 @@ export function DashboardModal({ dashboard, username }: { dashboard: DashboardCo
           <div className="font-orbitron font-extrabold text-2xl text-neonCyan neon-text-cyan mb-2 uppercase tracking-widest flex items-center gap-2">
             <Radio size={20} className="text-neonCyan animate-pulse" /> HUB
           </div>
-          <div className="text-[10px] text-gray-500 tracking-widest uppercase mb-6 font-bold">Agent: {username}</div>
+          <div className="text-micro text-gray-500 tracking-widest uppercase mb-6 font-bold">Agent: {username}</div>
 
           <SidebarButtons items={SIDEBAR_ACCOUNT} active={tab} onSelect={setTab} />
           <div className="h-px bg-white/5 my-4" />
-          <div className="text-[9px] text-gray-600 uppercase tracking-widest font-extrabold mb-2 ml-4">Submit Operations</div>
+          <div className="text-micro text-gray-600 uppercase tracking-widest font-extrabold mb-2 ml-4">Submit Operations</div>
           <SidebarButtons items={SIDEBAR_SUBMIT} active={tab} onSelect={setTab} />
         </div>
 

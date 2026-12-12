@@ -139,12 +139,12 @@ export default function CommentThread({
       </div>
 
       <div className="border-l-2 border-white/5 pl-4 mt-1.5">
-        <div className="flex items-center gap-2 text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-1">
+        <div className="flex items-center gap-2 text-micro text-gray-500 font-bold uppercase tracking-wider mb-1">
           {comment.author_avatar ? (
             <img src={comment.author_avatar} alt={comment.author_name || 'agent'} className="w-6 h-6 rounded-full object-cover border border-white/10 flex-shrink-0" />
           ) : (
             <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-              <span className="text-[8px] font-bold text-gray-400">{(comment.author_name || 'A').slice(0,1).toUpperCase()}</span>
+              <span className="text-micro font-bold text-gray-400">{(comment.author_name || 'A').slice(0,1).toUpperCase()}</span>
             </div>
           )}
           <span className="text-neonCyan">{comment.author_name || 'agent'}</span>
@@ -161,7 +161,7 @@ export default function CommentThread({
               maxLength={5000}
               className="w-full bg-[#050508] border border-white/10 focus:border-neonCyan outline-none rounded p-2.5 text-sm text-white"
             />
-            <span className="text-[10px] text-gray-600 self-end">{editBody.length}/5000</span>
+            <span className="text-micro text-gray-600 self-end">{editBody.length}/5000</span>
             <div className="flex gap-2">
               <button
                 onClick={saveEdit}
@@ -193,7 +193,7 @@ export default function CommentThread({
           <div className="flex items-center gap-3 mt-1.5">
             <button
               onClick={() => (isLoggedIn ? setReplying((r) => !r) : onRequireAuth())}
-              className="text-[10px] text-gray-500 hover:text-neonCyan font-bold uppercase tracking-wider flex items-center gap-1 transition-colors"
+              className="text-micro text-gray-500 hover:text-neonCyan font-bold uppercase tracking-wider flex items-center gap-1 transition-colors"
             >
               <CornerDownRight size={11} /> Reply
             </button>
@@ -202,14 +202,14 @@ export default function CommentThread({
               <>
                 <button
                   onClick={() => setEditing(true)}
-                  className="text-[10px] text-gray-500 hover:text-neonCyan font-bold uppercase tracking-wider flex items-center gap-1 transition-colors"
+                  className="text-micro text-gray-500 hover:text-neonCyan font-bold uppercase tracking-wider flex items-center gap-1 transition-colors"
                 >
                   <Pencil size={11} /> Edit
                 </button>
                 <button
                   onClick={deleteComment}
                   disabled={deleting}
-                  className="text-[10px] text-gray-500 hover:text-neonPink font-bold uppercase tracking-wider flex items-center gap-1 transition-colors disabled:opacity-40"
+                  className="text-micro text-gray-500 hover:text-neonPink font-bold uppercase tracking-wider flex items-center gap-1 transition-colors disabled:opacity-40"
                 >
                   <Trash2 size={11} /> {deleting ? 'Deleting...' : 'Delete'}
                 </button>
@@ -228,7 +228,7 @@ export default function CommentThread({
               placeholder={`Replying as ${currentUserName || 'you'}...`}
               className="w-full bg-[#050508] border border-white/10 focus:border-neonCyan outline-none rounded p-2.5 text-sm text-white"
             />
-            <span className="text-[10px] text-gray-600 self-end">{replyBody.length}/5000</span>
+            <span className="text-micro text-gray-600 self-end">{replyBody.length}/5000</span>
             <div className="flex gap-2">
               <button
                 onClick={submitReply}

@@ -33,25 +33,25 @@ function ModCard({mod,onVote,userId}:{mod:IMod;onVote:(id:string)=>void;userId:s
             style={{background:`${cat.color}18`,border:`1px solid ${cat.color}44`,color:cat.color}}>{cat.icon}</div>
           <div>
             <div className="font-black text-sm text-white leading-tight">{mod.title}</div>
-            <p className="text-[10px] text-white/40">by {mod.author}</p>
+            <p className="text-micro text-white/40">by {mod.author}</p>
           </div>
         </div>
-        <span className="text-[8px] font-black px-2 py-0.5 rounded border tracking-wider flex-shrink-0"
+        <span className="text-micro font-black px-2 py-0.5 rounded border tracking-wider flex-shrink-0"
           style={{color:cat.color,borderColor:`${cat.color}55`}}>{cat.label.toUpperCase()}</span>
       </div>
       <p className="text-xs text-white/55 leading-relaxed mb-3 flex-1">{mod.description}</p>
       <div className="flex flex-wrap gap-1 mb-3">
-        {(mod.tags||[]).map(t=><span key={t} className="text-[8px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-white/35">{t}</span>)}
+        {(mod.tags||[]).map(t=><span key={t} className="text-micro px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-white/35">{t}</span>)}
       </div>
       <div className="mb-3">
-        <div className="flex justify-between text-[9px] mb-1">
+        <div className="flex justify-between text-micro mb-1">
           <span className="text-white/35 font-bold">GTA 6 COMPAT</span>
           <span className="font-black" style={{color:cat.color}}>{mod.progress_pct}%</span>
         </div>
         <PBar pct={mod.progress_pct} color={cat.color}/>
       </div>
       <button onClick={()=>onVote(mod.id)} disabled={voted}
-        className={`flex items-center justify-center gap-2 w-full py-2 rounded text-[10px] font-black tracking-wider transition-all
+        className={`flex items-center justify-center gap-2 w-full py-2 rounded text-micro font-black tracking-wider transition-all
           ${voted?'bg-neonPink/15 border border-neonPink/50 text-neonPink/70 cursor-not-allowed'
             :userId?'btn-neon':'border border-white/20 text-white/40 hover:border-neonCyan hover:text-neonCyan cursor-pointer'}`}>
         <span>{voted?'✓':'▲'}</span>
@@ -113,20 +113,20 @@ export default function ModsTab() {
       {topMod&&(
         <div className="glass-card-static rounded-xl p-4 mb-6 border border-neonPink/30">
           <div className="flex items-center gap-2 mb-1"><span className="text-yellow-400">👑</span>
-            <span className="text-[9px] font-orbitron font-black tracking-widest text-yellow-400">MOST WANTED MOD</span></div>
+            <span className="text-micro font-orbitron font-black tracking-widest text-yellow-400">MOST WANTED MOD</span></div>
           <div className="flex items-center justify-between">
             <div><h3 className="text-base font-black text-white">{topMod.title}</h3>
-              <p className="text-[10px] text-white/40">{topMod.votes} upvotes - {topMod.progress_pct}% GTA6 ready</p></div>
+              <p className="text-micro text-white/40">{topMod.votes} upvotes - {topMod.progress_pct}% GTA6 ready</p></div>
             <span className="text-3xl">{CATS[topMod.category]?.icon}</span>
           </div>
         </div>
       )}
       <div className="glass-card-static rounded-lg p-4 mb-5 flex flex-col sm:flex-row gap-3 border border-white/[0.05]">
         <div className="flex flex-wrap gap-1.5 flex-1">
-          <button onClick={()=>setCatF('ALL')} className={`text-[9px] px-3 py-1 rounded font-orbitron font-black tracking-wider border transition-all ${catF==='ALL'?'border-neonPink/60 bg-neonPink/15 text-neonPink':'border-white/10 text-white/30 hover:border-white/25'}`}>ALL</button>
+          <button onClick={()=>setCatF('ALL')} className={`text-micro px-3 py-1 rounded font-orbitron font-black tracking-wider border transition-all ${catF==='ALL'?'border-neonPink/60 bg-neonPink/15 text-neonPink':'border-white/10 text-white/30 hover:border-white/25'}`}>ALL</button>
           {Object.entries(CATS).map(([k,v])=>(
             <button key={k} onClick={()=>setCatF(k as Cat)}
-              className={`text-[9px] px-3 py-1 rounded font-orbitron font-black tracking-wider border transition-all ${catF===k?'border text-white':'border-white/10 text-white/30 hover:border-white/25'}`}
+              className={`text-micro px-3 py-1 rounded font-orbitron font-black tracking-wider border transition-all ${catF===k?'border text-white':'border-white/10 text-white/30 hover:border-white/25'}`}
               style={catF===k?{borderColor:v.color,background:`${v.color}22`,color:v.color}:{}}>
               {v.icon} {v.label}
             </button>
@@ -135,7 +135,7 @@ export default function ModsTab() {
         <div className="flex gap-1.5">
           {[{id:'votes',l:'▲ TOP'},{id:'progress',l:'⚡ PROGRESS'},{id:'newest',l:'🕑 NEWEST'}].map(s=>(
             <button key={s.id} onClick={()=>setSort(s.id as any)}
-              className={`text-[9px] px-3 py-1 rounded font-orbitron font-black tracking-wider border transition-all ${sort===s.id?'border-neonPurple/60 bg-neonPurple/20 text-neonPurple':'border-white/10 text-white/30'}`}>{s.l}</button>
+              className={`text-micro px-3 py-1 rounded font-orbitron font-black tracking-wider border transition-all ${sort===s.id?'border-neonPurple/60 bg-neonPurple/20 text-neonPurple':'border-white/10 text-white/30'}`}>{s.l}</button>
           ))}
         </div>
       </div>

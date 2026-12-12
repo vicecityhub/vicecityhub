@@ -9,7 +9,7 @@ export const TAB_TITLE_CLASS = 'font-orbitron font-extrabold text-2xl uppercase 
 export function FormField({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-[10px] text-gray-500 uppercase tracking-widest">{label}</label>
+      <label className="text-micro text-gray-500 uppercase tracking-widest">{label}</label>
       {children}
     </div>
   );

@@ -16,9 +16,9 @@ export function YouTubeBanner() {
       </div>
       <div className="flex-1 min-w-0">
         <div className="font-orbitron font-black text-xs text-white tracking-widest group-hover:text-red-400 transition-colors">VICE CITY HUB — YOUTUBE COMMUNITY</div>
-        <p className="text-[10px] text-white/40 mt-0.5">Posts, polls, drops and drama. Join the community tab — we post what doesn't fit in a video.</p>
+        <p className="text-micro text-white/40 mt-0.5">Posts, polls, drops and drama. Join the community tab — we post what doesn't fit in a video.</p>
       </div>
-      <div className="font-orbitron font-black text-[9px] text-red-400/70 flex-shrink-0">JOIN ›</div>
+      <div className="font-orbitron font-black text-micro text-red-400/70 flex-shrink-0">JOIN ›</div>
     </a>
   );
 }

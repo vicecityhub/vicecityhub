@@ -50,7 +50,7 @@ function StreamerCard({ card }: { card: MediaCard }) {
         )}
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 rounded-full bg-neonCyan animate-pulse" />
-          <span className="text-[10px] text-neonCyan font-bold uppercase tracking-widest font-orbitron">Content Creator</span>
+          <span className="text-micro text-neonCyan font-bold uppercase tracking-widest font-orbitron">Content Creator</span>
         </div>
       </div>
       <div className="p-4 flex-grow flex flex-col justify-between gap-3">
@@ -62,7 +62,7 @@ function StreamerCard({ card }: { card: MediaCard }) {
               href={card.external_url}
               target="_blank" rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="w-full text-center border border-neonCyan/30 text-neonCyan text-[10px] uppercase font-bold tracking-wider px-3 py-2 rounded hover:bg-neonCyan hover:text-black transition-all flex items-center justify-center gap-1.5"
+              className="w-full text-center border border-neonCyan/30 text-neonCyan text-micro uppercase font-bold tracking-wider px-3 py-2 rounded hover:bg-neonCyan hover:text-black transition-all flex items-center justify-center gap-1.5"
             >
               <ExternalLink size={11} /> YouTube ↗
             </a>
@@ -72,7 +72,7 @@ function StreamerCard({ card }: { card: MediaCard }) {
               href={card.twitch_url}
               target="_blank" rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="w-full text-center border border-[#9146FF]/30 text-[#9146FF] text-[10px] uppercase font-bold tracking-wider px-3 py-2 rounded hover:bg-[#9146FF] hover:text-white transition-all flex items-center justify-center gap-1.5"
+              className="w-full text-center border border-[#9146FF]/30 text-[#9146FF] text-micro uppercase font-bold tracking-wider px-3 py-2 rounded hover:bg-[#9146FF] hover:text-white transition-all flex items-center justify-center gap-1.5"
             >
               <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
               Twitch ↗
@@ -106,7 +106,7 @@ function StandardCard({ card }: { card: MediaCard }) {
             href={card.external_url}
             target="_blank" rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="w-full text-center border border-neonCyan/30 text-neonCyan text-[10px] uppercase font-bold tracking-wider px-3 py-2 rounded hover:bg-neonCyan hover:text-black transition-all flex items-center justify-center gap-1.5 mt-auto"
+            className="w-full text-center border border-neonCyan/30 text-neonCyan text-micro uppercase font-bold tracking-wider px-3 py-2 rounded hover:bg-neonCyan hover:text-black transition-all flex items-center justify-center gap-1.5 mt-auto"
           >
             <ExternalLink size={11} /> YouTube ↗
           </a>

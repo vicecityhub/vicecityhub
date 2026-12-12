@@ -15,7 +15,7 @@ export default function RpHero() {
       </div>
       <div className="gradient-line" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
-        <div className="font-orbitron text-[9px] tracking-[0.4em] text-white/20 mb-2 uppercase">
+        <div className="font-orbitron text-micro tracking-[0.4em] text-white/20 mb-2 uppercase">
           Leonida State - San Andreas - Est. 2025
         </div>
         <h1 className="font-orbitron font-extrabold tracking-widest leading-none">
@@ -35,7 +35,7 @@ export default function RpHero() {
             { label: '* GTA 6 Ready',     c: 'rgba(0,255,255' },
             { label: '* v11 Build',        c: 'rgba(255,225,53' },
           ].map(b => (
-            <span key={b.label} className="font-orbitron text-[9px] font-bold px-2 py-1 rounded"
+            <span key={b.label} className="font-orbitron text-micro font-bold px-2 py-1 rounded"
               style={{ background: `${b.c},0.08)`, border: `1px solid ${b.c},0.25)`, color: `${b.c},0.85)` }}>
               {b.label}
             </span>

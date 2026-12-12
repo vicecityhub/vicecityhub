@@ -85,7 +85,7 @@ function GenericLinkPreview({ url }: { url: string }) {
       )}
       <div className="p-2.5 min-w-0 flex flex-col gap-0.5">
         {preview.site_name && (
-          <span className="text-[9px] text-gray-500 uppercase tracking-widest font-bold truncate">
+          <span className="text-micro text-gray-500 uppercase tracking-widest font-bold truncate">
             {preview.site_name}
           </span>
         )}
@@ -93,7 +93,7 @@ function GenericLinkPreview({ url }: { url: string }) {
           <span className="text-xs text-gray-200 font-bold leading-snug line-clamp-2">{preview.title}</span>
         )}
         {preview.description && (
-          <span className="text-[10px] text-gray-500 leading-snug line-clamp-2">{preview.description}</span>
+          <span className="text-micro text-gray-500 leading-snug line-clamp-2">{preview.description}</span>
         )}
       </div>
     </a>

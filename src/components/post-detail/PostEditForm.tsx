@@ -44,10 +44,10 @@ export function PostEditForm({ post, editor }: { post: FullPost; editor: PostEdi
         maxLength={10000}
         className={FIELD_CLASS}
       />
-      <span className="text-[10px] text-gray-600 self-end -mt-2">{editor.body.length}/10000</span>
+      <span className="text-micro text-gray-600 self-end -mt-2">{editor.body.length}/10000</span>
 
       <CurrentMedia post={post} editor={editor} />
-      {editor.mediaFile && <p className="text-[10px] text-gray-400">Selected: {editor.mediaFile.name}</p>}
+      {editor.mediaFile && <p className="text-micro text-gray-400">Selected: {editor.mediaFile.name}</p>}
 
       <label className="flex items-center gap-2 border border-dashed border-white/15 rounded p-3 text-xs text-gray-400 hover:border-neonCyan cursor-pointer transition-colors">
         <Upload size={14} />

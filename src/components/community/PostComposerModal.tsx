@@ -5,7 +5,7 @@ import type { Subhub } from '../../lib/community';
 import type { PostComposer } from './usePostComposer';
 
 const FIELD_CLASS = 'w-full bg-[#050508] border border-white/10 focus:border-neonCyan outline-none rounded p-3 text-sm text-white';
-const LABEL_CLASS = 'text-[10px] text-gray-500 uppercase tracking-widest font-bold';
+const LABEL_CLASS = 'text-micro text-gray-500 uppercase tracking-widest font-bold';
 
 function MediaPicker({ composer }: { composer: PostComposer }) {
   const { existingMediaUrl, removeMedia, mediaFile, setRemoveMedia, pickFile } = composer;
@@ -31,7 +31,7 @@ function MediaPicker({ composer }: { composer: PostComposer }) {
         </div>
       )}
 
-      {mediaFile && <p className="text-[10px] text-gray-400">Selected: {mediaFile.name}</p>}
+      {mediaFile && <p className="text-micro text-gray-400">Selected: {mediaFile.name}</p>}
 
       <label className="flex items-center gap-2 border border-dashed border-white/15 rounded p-3 text-xs text-gray-400 hover:border-neonCyan cursor-pointer transition-colors">
         <Upload size={14} />
@@ -99,7 +99,7 @@ export function PostComposerModal({ composer, subhubs }: { composer: PostCompose
               className={FIELD_CLASS}
               placeholder="Lay out the details..."
             />
-            <span className="text-[10px] text-gray-600 self-end">{body.length}/10000</span>
+            <span className="text-micro text-gray-600 self-end">{body.length}/10000</span>
           </div>
 
           <MediaPicker composer={composer} />

@@ -13,7 +13,7 @@ interface Props {
 /** "pin · r/slug · avatar author · 3h ago" line above the post. */
 export function PostMetaLine({ post, authorName, authorAvatar, subhubSlug }: Props) {
   return (
-    <div className="flex items-center gap-2 mb-2 text-[10px] text-gray-500 font-bold uppercase tracking-wider">
+    <div className="flex items-center gap-2 mb-2 text-micro text-gray-500 font-bold uppercase tracking-wider">
       {post.is_pinned && <Pin size={11} className="text-neonOrange" />}
       {subhubSlug && <span className="text-neonCyan">r/{subhubSlug}</span>}
       <span>•</span>
@@ -21,7 +21,7 @@ export function PostMetaLine({ post, authorName, authorAvatar, subhubSlug }: Pro
         <img src={authorAvatar} alt={authorName} className="w-7 h-7 rounded-full object-cover border border-white/10 flex-shrink-0" />
       ) : (
         <div className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-          <span className="text-[9px] font-bold text-gray-400">{authorName.slice(0,1).toUpperCase()}</span>
+          <span className="text-micro font-bold text-gray-400">{authorName.slice(0,1).toUpperCase()}</span>
         </div>
       )}
       <span>{authorName}</span>

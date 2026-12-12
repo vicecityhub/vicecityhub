@@ -20,7 +20,7 @@ function Icon({ s }: { s: IRpServer }) {
 
 function Players({ s }: { s: IRpServer }) {
   if (!isOnline(s)) {
-    return <div className="text-[10px] font-orbitron font-black tracking-widest text-white/30 flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-red-500/70" />OFFLINE RIGHT NOW</div>;
+    return <div className="text-micro font-orbitron font-black tracking-widest text-white/30 flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-red-500/70" />OFFLINE RIGHT NOW</div>;
   }
   const online = s.online_count as number;
   const max = s.max_players || 0;
@@ -28,7 +28,7 @@ function Players({ s }: { s: IRpServer }) {
   const color = pct > 85 ? '#ef4444' : pct > 60 ? '#f59e0b' : '#22D65A';
   return (
     <div>
-      <div className="flex items-center justify-between text-[10px] mb-1">
+      <div className="flex items-center justify-between text-micro mb-1">
         <span className="flex items-center gap-1.5 font-orbitron font-black tracking-widest text-[#22D65A]"><span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />LIVE</span>
         <span className="font-black tabular-nums" style={{ color }}>{fmt(online)}{max ? ` / ${fmt(max)}` : ''} players</span>
       </div>
@@ -50,14 +50,14 @@ export default function ServerCard({ server: s, onOpen }: { server: IRpServer; o
       style={promo ? { boxShadow: '0 0 0 1px #FF2D78, 0 0 22px rgba(255,45,120,0.3)' } : undefined}>
       <div className="h-0.5 w-full bg-gradient-to-r from-neonPink to-transparent" />
       {promo > 0 && (
-        <span className="absolute top-0 right-3 text-[8px] px-2 py-0.5 rounded-b font-orbitron font-black tracking-widest bg-[#FF2D78] text-white" title="Paid placement">AD · {PROMO_LABEL[promo]}</span>
+        <span className="absolute top-0 right-3 text-micro px-2 py-0.5 rounded-b font-orbitron font-black tracking-widest bg-[#FF2D78] text-white" title="Paid placement">AD · {PROMO_LABEL[promo]}</span>
       )}
       <div className="p-4 flex flex-col flex-1 gap-3">
         <div className="flex items-start gap-3 min-w-0">
           <Icon s={s} />
           <div className="min-w-0 flex-1">
             <h3 className="font-black text-sm text-white leading-tight truncate" title={s.name}>{s.name}</h3>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-[10px] text-white/50 font-bold">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-micro text-white/50 font-bold">
               <span title={langName(s.locale)}>{flag(s.locale)} {langName(s.locale)}</span>
               {s.framework && <span className="text-white/35">· {FRAMEWORKS[s.framework] || s.framework}</span>}
             </div>
@@ -67,14 +67,14 @@ export default function ServerCard({ server: s, onOpen }: { server: IRpServer; o
         <Players s={s} />
 
         <div className="flex flex-wrap gap-1">
-          <span className={`text-[9px] px-1.5 py-0.5 rounded font-black tracking-wider border ${s.access === 'allowlist' ? 'bg-purple-500/10 border-purple-400/30 text-purple-300' : 'bg-green-500/10 border-green-400/30 text-green-300'}`}>
+          <span className={`text-micro px-1.5 py-0.5 rounded font-black tracking-wider border ${s.access === 'allowlist' ? 'bg-purple-500/10 border-purple-400/30 text-purple-300' : 'bg-green-500/10 border-green-400/30 text-green-300'}`}>
             {s.access === 'allowlist' ? '🔒 ALLOWLIST' : 'OPEN JOIN'}
           </span>
           {s.rp_style && s.rp_style !== 'mixed' && (
-            <span className="text-[9px] px-1.5 py-0.5 rounded font-black tracking-wider border border-white/10 text-white/60 bg-white/[0.03]">{STYLES[s.rp_style].toUpperCase()}</span>
+            <span className="text-micro px-1.5 py-0.5 rounded font-black tracking-wider border border-white/10 text-white/60 bg-white/[0.03]">{STYLES[s.rp_style].toUpperCase()}</span>
           )}
           {feats.map((k) => (
-            <span key={k} className="text-[9px] px-1.5 py-0.5 rounded font-bold tracking-wider border border-neonCyan/20 text-neonCyan/70 bg-neonCyan/5">{FEATURES[k]}</span>
+            <span key={k} className="text-micro px-1.5 py-0.5 rounded font-bold tracking-wider border border-neonCyan/20 text-neonCyan/70 bg-neonCyan/5">{FEATURES[k]}</span>
           ))}
         </div>
 

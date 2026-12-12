@@ -57,9 +57,9 @@ function Header({ s, closeRef, onClose }: { s: IRpServer; closeRef: React.RefObj
   return (
     <div className="flex items-start justify-between gap-3 mb-4">
       <div className="min-w-0">
-        <div className="font-orbitron font-black text-neonPink text-[11px] tracking-widest mb-1">CONNECT TO SERVER</div>
+        <div className="font-orbitron font-black text-neonPink text-mini tracking-widest mb-1">CONNECT TO SERVER</div>
         <h2 className="text-white font-black text-lg leading-tight break-words">{s.name}</h2>
-        {s.last_checked_at && <div className="text-[10px] text-white/30 mt-1">Checked against the Cfx.re list {ago(s.last_checked_at)}</div>}
+        {s.last_checked_at && <div className="text-micro text-white/30 mt-1">Checked against the Cfx.re list {ago(s.last_checked_at)}</div>}
       </div>
       <button ref={closeRef} type="button" onClick={onClose} aria-label="Close" className="text-white/40 hover:text-white text-xl font-black leading-none p-1">✕</button>
     </div>
@@ -75,9 +75,9 @@ const ALLOWLIST_NOTICE = (
 function OneClickOption({ code }: { code: string }) {
   return (
     <div className="mb-4 p-4 rounded-lg bg-neonPink/[0.06] border border-neonPink/20">
-      <div className="font-orbitron font-black text-[10px] text-neonPink tracking-widest mb-3">OPTION 1 · ONE CLICK</div>
+      <div className="font-orbitron font-black text-micro text-neonPink tracking-widest mb-3">OPTION 1 · ONE CLICK</div>
       <a href={fivemJoinUri(code)} className="btn-neon justify-center w-full text-center mb-2">▶ LAUNCH FIVEM AND JOIN</a>
-      <p className="text-[10px] text-white/40 leading-relaxed">Needs FiveM installed on this device. If nothing opens, your browser blocked it, so use option 2.</p>
+      <p className="text-micro text-white/40 leading-relaxed">Needs FiveM installed on this device. If nothing opens, your browser blocked it, so use option 2.</p>
     </div>
   );
 }
@@ -86,12 +86,12 @@ function ConsoleOption({ cmd }: { cmd: string }) {
   const [copied, copy] = useCopyCommand(cmd);
   return (
     <div className="mb-4 p-4 rounded-lg bg-neonCyan/[0.05] border border-neonCyan/20">
-      <div className="font-orbitron font-black text-[10px] text-neonCyan tracking-widest mb-3">OPTION 2 · F8 CONSOLE</div>
+      <div className="font-orbitron font-black text-micro text-neonCyan tracking-widest mb-3">OPTION 2 · F8 CONSOLE</div>
       <div className="flex items-center gap-2 mb-2">
         <code className="flex-1 font-mono text-xs text-white bg-black/50 rounded px-3 py-2 border border-white/10 truncate select-all">{cmd}</code>
         <button type="button" onClick={copy} className={`btn-neon btn-neon-sm ${copied ? 'btn-neon-cyan' : ''}`}>{copied ? '✓ COPIED' : 'COPY'}</button>
       </div>
-      <p className="text-[10px] text-white/40">Open FiveM, press F8, paste, hit Enter.</p>
+      <p className="text-micro text-white/40">Open FiveM, press F8, paste, hit Enter.</p>
     </div>
   );
 }
@@ -125,7 +125,7 @@ function FeatureChips({ features }: { features: string[] | null }) {
   return (
     <div className="flex flex-wrap gap-1 mb-1">
       {features!.filter((k) => FEATURES[k]).map((k) => (
-        <span key={k} className="text-[9px] px-1.5 py-0.5 rounded font-bold tracking-wider border border-neonCyan/20 text-neonCyan/70 bg-neonCyan/5">{FEATURES[k]}</span>
+        <span key={k} className="text-micro px-1.5 py-0.5 rounded font-bold tracking-wider border border-neonCyan/20 text-neonCyan/70 bg-neonCyan/5">{FEATURES[k]}</span>
       ))}
     </div>
   );
@@ -149,7 +149,7 @@ export default function ConnectModal({ server: s, onClose }: { server: IRpServer
         <LinkRow s={s} />
         <Stats s={s} />
         <FeatureChips features={s.features} />
-        <p className="text-[9px] text-white/25 mt-3">Player counts come straight from the public Cfx.re server list. We do not run, host or endorse these servers; join at your own risk and rules-read.</p>
+        <p className="text-micro text-white/25 mt-3">Player counts come straight from the public Cfx.re server list. We do not run, host or endorse these servers; join at your own risk and rules-read.</p>
       </div>
     </div>
   );

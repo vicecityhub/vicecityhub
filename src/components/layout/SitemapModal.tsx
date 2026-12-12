@@ -25,7 +25,7 @@ export function SitemapModal({ onClose, onOpenSettings }: { onClose: () => void;
           <X size={20} />
         </button>
         <div className="font-orbitron font-extrabold text-3xl text-neonCyan neon-text-cyan mb-1 tracking-widest uppercase">SITE MAP</div>
-        <div className="text-[10px] text-gray-500 tracking-widest uppercase mb-8 font-bold">Direct Navigation Panel</div>
+        <div className="text-micro text-gray-500 tracking-widest uppercase mb-8 font-bold">Direct Navigation Panel</div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {SITEMAP_LINKS.map(l => (
@@ -35,7 +35,7 @@ export function SitemapModal({ onClose, onOpenSettings }: { onClose: () => void;
             </a>
           ))}
           <a href="./rp.html" className="glass-card p-6 text-center hover:border-neonPink flex flex-col items-center gap-3 relative border border-neonPink/20">
-            <span className="absolute -top-2 -right-2 text-[8px] px-1.5 py-0.5 rounded border border-neonPink/70 bg-neonPink/15 text-neonPink font-orbitron font-black">NEW</span>
+            <span className="absolute -top-2 -right-2 text-micro px-1.5 py-0.5 rounded border border-neonPink/70 bg-neonPink/15 text-neonPink font-orbitron font-black">NEW</span>
             <span className="text-3xl">🎮</span>
             <span className="text-xs uppercase font-orbitron tracking-widest text-neonPink">RP Hub</span>
           </a>
