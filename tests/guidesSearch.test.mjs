@@ -12,7 +12,7 @@ export * from './supabase/functions/ai-support/guides-search.ts';
 export { buildGuidesSearchIndex } from './vite-plugins/guides-search-index.ts';
 export { default as agentSurface } from './vite-plugins/agent-surface.ts';
 `);
-const { searchGuides, detectGuideIntent, guideTopicCluster, guideMatches, guideMeta, mergeGuideMatches, isGuideQuestion, buildGuidesSearchIndex, agentSurface, GUIDE_STRONG_SCORE } = mod;
+const { searchGuides, detectGuideIntent, guideTopicCluster, guideMatches, guideMeta, mergeGuideMatches, isGuideQuestion, buildGuidesSearchIndex, agentSurface, GUIDE_STRONG_SCORE, GUIDE_WEAK_SCORE } = mod;
 
 const data = JSON.parse(read('src/data/guides.json'));
 const index = buildGuidesSearchIndex(data);
@@ -164,6 +164,15 @@ test('merge: guide questions keep their entries, other questions are not crowded
   assert.equal(strong[0].type, 'guide');
   const loose = mergeGuideMatches(feed(8, 30), items, 'GTA 6 release date', base, 8);
   assert.equal(loose.filter((m) => m.type === 'guide').length, 0, 'a word that only happens to appear in a guide does not push feed results out');
+  // the live feed scores for "GTA 6 release date" were 19, 10.6, 8.8, 7.8, 7.6 ...: low enough that a mission called "Day Release" (9.4) slipped in
+  const liveLike = [19, 10.6, 8.8, 7.8, 7.6, 7.6, 7.2, 6].map((score, i) => ({ type: 'news', id: `news:${i}`, title: `n${i}`, subtitle: '', url: '', meta: '', score }));
+  const releaseHit = guideMatches(items, 'GTA 6 release date', base)[0];
+  assert.ok(releaseHit && releaseHit.score < GUIDE_WEAK_SCORE, 'the loose hit stays below the weak-hit line');
+  const noisy = mergeGuideMatches(liveLike, items, 'GTA 6 release date', base, 8);
+  assert.equal(noisy.filter((m) => m.type === 'guide').length, 0, 'a loose guide hit does not take a slot beside a solid news hit');
+  assert.deepEqual(noisy.map((m) => m.id), liveLike.map((m) => m.id), 'the feed results stay exactly as they were');
+  const thin = mergeGuideMatches(feed(3, 5), items, 'GTA 6 release date', base, 8);
+  assert.ok(thin.some((m) => m.type === 'guide'), 'when the feeds found nothing solid, the loose guide hit fills in');
   const quiet = mergeGuideMatches([], items, 'parachute', base, 8);
   assert.ok(quiet.some((m) => m.type === 'guide'), 'with nothing else to show, a loose guide hit is shown');
   assert.deepEqual(mergeGuideMatches(feed(3, 5), [], 'cheats', base, 8).map((m) => m.id), ['news:0', 'news:1', 'news:2']);
@@ -187,7 +196,9 @@ test('wiring: Edge Function, client types and both widgets know about guides', (
   assert.match(fn, /mergeGuideMatches\(matches, cache\.guides/);
   assert.match(fn, /shouldUseWebSearch\(query, matches\.length, webMode, guideFirst\)/);
   assert.match(fn, /"Pages: [^"]*guides\.html|guides\.html\)\./, 'the model is told the Guides page exists');
-  assert.match(fn, /GUIDES_PROMPT;/, 'the system prompt carries the guide rules');
+  assert.match(fn, /GUIDES_PROMPT \+\s*languageHint\(query\);/, 'the system prompt carries the guide rules and the answer language');
+  assert.match(fn, /function languageHint\(query: string\)[\s\S]*?\\p\{Script=Cyrillic\}[\s\S]*?Russian/, 'a Cyrillic question gets a Russian answer, not English or Spanish');
+  assert.match(fn, /analysis && guideFirst[\s\S]*?guideTopicCluster\(query\) \?\? "Game Guides"/, 'guide questions are filed under one canonical topic name');
   assert.match(fn, /context: _context/, 'the model-only lines are stripped from the response');
   assert.match(fn, /guides\.html \(game guides/, 'the classifier may file a question under the Guides page');
   const prompt = fn.match(/const GUIDES_PROMPT =([\s\S]*?);\n\ninterface WebSource/)[1];

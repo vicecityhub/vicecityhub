@@ -56,6 +56,8 @@ export const GUIDES_PAGE = 'guides.html';
 export const GUIDES_INDEX_PATH = 'data/guides-search.json';
 /** a guide hit at or above this score means the question is really about a guide: answer from the Hub, not from the web */
 export const GUIDE_STRONG_SCORE = 16;
+/** below this a guide hit may be just a word that happens to appear in a guide ("Day Release" for "release date"): shown only when the feeds found nothing solid */
+export const GUIDE_WEAK_SCORE = 12;
 
 const CATEGORY_INFO: Record<GuideCategory, { singular: string; words: string; cluster: string }> = {
   walkthrough: { singular: 'Walkthrough', words: 'walkthrough walkthroughs mission missions', cluster: 'Walkthroughs & Missions' },
@@ -646,7 +648,10 @@ export function mergeGuideMatches<T extends { score: number }>(
   if (found.length === 0) return sortedOthers.slice(0, limit);
   const strong = detectGuideIntent(query).strong || found[0].score >= GUIDE_STRONG_SCORE;
   const keep = strong ? Math.min(found.length, 4) : 0;
-  const rest = [...sortedOthers, ...found.slice(keep)].sort((a, b) => b.score - a.score).slice(0, Math.max(0, limit - keep));
+  // a loose guide hit beside solid feed results is noise (the news already answer "release date"): it fills in only when the feeds found nothing solid
+  const feedsAnswer = (sortedOthers[0]?.score ?? 0) >= GUIDE_WEAK_SCORE;
+  const tail = found.slice(keep).filter((g) => strong || g.score >= GUIDE_WEAK_SCORE || !feedsAnswer);
+  const rest = [...sortedOthers, ...tail].sort((a, b) => b.score - a.score).slice(0, Math.max(0, limit - keep));
   return [...found.slice(0, keep), ...rest].sort((a, b) => b.score - a.score);
 }
 

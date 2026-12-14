@@ -349,6 +349,16 @@ function searchEntities(
   return matches.sort((a, b) => b.score - a.score).slice(0, limit);
 }
 
+/**
+ * A one-line Russian question next to an English Hub context has been answered in English, and once in Spanish: when the question is
+ * written in Cyrillic, say outright which language the answer must be in.
+ */
+function languageHint(query: string): string {
+  return /\p{Script=Cyrillic}/u.test(query)
+    ? " The user's question is written in Russian: write the whole answer in Russian, never in English or any other language, and keep button names, cheat inputs, codes and guide titles exactly as the Hub gives them."
+    : "";
+}
+
 /** How the assistant treats entries of type GUIDE (the Hub's own Guides & Easter Eggs page: cheats, safe codes, glitches, tips, walkthroughs). */
 const GUIDES_PROMPT =
   "Matches of type GUIDE come from the Hub's own Guides & Easter Eggs page and are the authority on GTA VI cheats, safe and keypad codes, glitches, tips, Easter eggs, collectibles and mission walkthroughs. " +
@@ -1037,7 +1047,8 @@ ${matchedBlock}`;
 
     const systemPrompt =
       "You are the official AI customer support and neural search assistant for Vice City Hub (https://vicecityhub.github.io/vicecityhub/). Respond in American English by default, or automatically reply in the user's language if they write in another language (e.g., Russian, Spanish). Prioritize the provided Hub context with exact URLs and numbers. When live web results or Google Search grounding are provided, synthesize accurate, up-to-date answers and cite key sources clearly. " +
-      GUIDES_PROMPT;
+      GUIDES_PROMPT +
+      languageHint(query);
 
     let handledGrounded = false;
     if (useWebSearch) {
@@ -1109,6 +1120,13 @@ ${matchedBlock}`;
     const analysis = usedFallback
       ? localClassifyQuery(query, matches)
       : await classifyQuery(geminiKey, query).catch(() => localClassifyQuery(query, matches));
+
+    // Questions the Hub's guides answer get one canonical topic name ("Cheats & Codes", "Safe Codes", "Glitches & Patches"...), so the
+    // analytics panel groups "cheats", "game cheats" and "cheat codes" together instead of listing every wording the model comes up with.
+    if (analysis && guideFirst) {
+      analysis.hubSection = "guides.html";
+      analysis.topicCluster = guideTopicCluster(query) ?? "Game Guides";
+    }
 
     const latencyMs = Date.now() - started;
 
