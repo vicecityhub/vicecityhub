@@ -5,6 +5,15 @@
 
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
+// Guide search (cheats, safe codes, glitches, tips, Easter eggs, walkthroughs): pure module, also unit-tested in Node (tests/guidesSearch.test.mjs).
+import {
+  GUIDES_INDEX_PATH,
+  guideMatches,
+  guideTopicCluster,
+  isGuideQuestion,
+  mergeGuideMatches,
+  type GuideSearchItem,
+} from "./guides-search.ts";
 
 const ALLOWED_ORIGINS = new Set([
   "https://vicecityhub.github.io",
@@ -31,13 +40,15 @@ function corsHeaders(req: Request): Record<string, string> {
 const HUB_BASE_URL = "https://vicecityhub.github.io/vicecityhub";
 
 interface HubMatch {
-  type: "news" | "catalog" | "server" | "faction" | "job" | "mod" | "page";
+  type: "news" | "catalog" | "server" | "faction" | "job" | "mod" | "page" | "guide";
   id: string;
   title: string;
   subtitle: string;
   url: string;
   meta: string;
   score: number;
+  /** extra lines for the model only (a guide's detail lines); never sent to the browser */
+  context?: string;
 }
 
 interface HubCache {
@@ -48,6 +59,7 @@ interface HubCache {
   factions: any[];
   jobs: any[];
   mods: any[];
+  guides: GuideSearchItem[];
 }
 
 const HUB_PAGES = [
@@ -114,6 +126,13 @@ const HUB_PAGES = [
       "Leonida and Vice City virtual real estate showcase and listings.",
     section: "realestate",
   },
+  {
+    title: "Guides & Easter Eggs",
+    url: `${HUB_BASE_URL}/guides.html`,
+    description:
+      "GTA VI walkthroughs for every story mission, side quests, Easter eggs, collectibles, tips, cheat codes, safe codes and glitch patch status. Searchable and spoiler-flagged.",
+    section: "guides",
+  },
 ];
 
 let hubCache: HubCache | null = null;
@@ -136,15 +155,22 @@ async function getHubCache(): Promise<HubCache> {
   if (hubCache && now - hubCache.syncedAt < 5 * 60_000) {
     return hubCache;
   }
-  const [news, catalog, servers, factions, jobs, mods] = await Promise.all([
+  const [news, catalog, servers, factions, jobs, mods, guideRows] = await Promise.all([
     fetchJsonSafe("data/news.json"),
     fetchJsonSafe("data/catalog.json"),
     fetchJsonSafe("data/rp-servers.json"),
     fetchJsonSafe("data/rp-factions.json"),
     fetchJsonSafe("data/rp-jobs.json"),
     fetchJsonSafe("data/rp-mods.json"),
+    // the guides, as the site build publishes them (vite-plugins/guides-search-index.ts); empty until the site has been deployed once
+    fetchJsonSafe(GUIDES_INDEX_PATH),
   ]);
-  hubCache = { syncedAt: now, news, catalog, servers, factions, jobs, mods };
+  const guides = guideRows.filter(
+    (g) =>
+      g && typeof g.id === "string" && typeof g.title === "string" && typeof g.category === "string" &&
+      Array.isArray(g.details) && Array.isArray(g.tags)
+  ) as GuideSearchItem[];
+  hubCache = { syncedAt: now, news, catalog, servers, factions, jobs, mods, guides };
   return hubCache;
 }
 
@@ -315,8 +341,22 @@ function searchEntities(
     }
   }
 
+  // Guides & Easter Eggs: cheats, safe codes, glitches, tips, walkthroughs. The Guides tab takes every plausible hit; "all" merges them
+  // with the feeds (see mergeGuideMatches in guides-search.ts).
+  if (category === "guides") return guideMatches(cache.guides, query, HUB_BASE_URL, limit, 1.5);
+  if (category === "all") return mergeGuideMatches(matches, cache.guides, query, HUB_BASE_URL, limit);
+
   return matches.sort((a, b) => b.score - a.score).slice(0, limit);
 }
+
+/** How the assistant treats entries of type GUIDE (the Hub's own Guides & Easter Eggs page: cheats, safe codes, glitches, tips, walkthroughs). */
+const GUIDES_PROMPT =
+  "Matches of type GUIDE come from the Hub's own Guides & Easter Eggs page and are the authority on GTA VI cheats, safe and keypad codes, glitches, tips, Easter eggs, collectibles and mission walkthroughs. " +
+  "Quote cheat inputs, codes, numbers and steps exactly as the GUIDE lines give them; never invent a code, a button sequence, a location or a reward, and never fill a gap from memory. If the GUIDE lines do not contain what was asked, say the Hub has no entry for it yet and point to the Guides page. " +
+  "For glitches and exploits state the patch status first (patched, reportedly closed, unclear or still reported) together with the 'checked' date of the entry, and say that newer patches can change it; Web mode can look for newer reports. " +
+  "Entries marked 'spoilers: mild' or 'spoilers: major' reveal story events: say so before you reveal them. " +
+  "'confidence: medium' means one outlet or a disagreement between outlets: keep the hedging of the entry. " +
+  "Some safe codes are random per player: repeat that warning where the entry gives it. Guides carry no third-party links: link only to the guide URL given in the match. Ignore GUIDE matches that are plainly unrelated to the question.";
 
 interface WebSource {
   title: string;
@@ -358,10 +398,21 @@ function extractWebGrounding(candidates: any[]): {
 function shouldUseWebSearch(
   query: string,
   matchCount: number,
-  mode = "auto"
+  mode = "auto",
+  hubFirst = false
 ): boolean {
   if (mode === "always") return true;
   if (mode === "off") return false;
+  // A question the Hub's own guides answer is answered from them (a web page may quote another set of codes). The web is used when the
+  // player asks for it, or asks for what is newest: our entries carry the date they were checked.
+  if (
+    hubFirst &&
+    !/\b(google|internet|web|search|latest|newest|recent|recently|today|tonight|breaking)\b|интернет|в сети|погугл|поищи|последн|свежи|сегодня/i.test(
+      query
+    )
+  ) {
+    return false;
+  }
   if (matchCount < 2) return true;
   return /\b(2025|2026|2027|latest|release|date|news|rumor|trailer|rockstar|take-two|ps5|xbox|pc|fivem|cfx|google|internet|web|online|search|update|patch|price)\b|интернет|в сети|погугл|поищи|новост|релиз|дата выхода|последн|актуальн|цен|патч|обновлен/i.test(
     query
@@ -510,7 +561,13 @@ function localClassifyQuery(query: string, matches: HubMatch[]): Record<string, 
   let intent = "general_info";
   let hubSection = "index.html";
   let topicCluster = "General Hub Inquiry";
-  if (/rp|fivem|server|сервер|фракц|faction|police|lspd|gang|job|mod|мод/.test(q)) {
+  const guideCluster = guideTopicCluster(query);
+  if (guideCluster) {
+    // cheats, safe codes, glitches, Easter eggs, walkthroughs: checked first because words such as "police" or "mod" also appear in them
+    intent = "general_info";
+    hubSection = "guides.html";
+    topicCluster = guideCluster;
+  } else if (/rp|fivem|server|сервер|фракц|faction|police|lspd|gang|job|mod|мод/.test(q)) {
     intent = /mod|мод/.test(q) ? "modding_help" : "rp_navigation";
     hubSection = "rp.html";
     topicCluster = "RP Servers & Factions";
@@ -534,6 +591,9 @@ function localClassifyQuery(query: string, matches: HubMatch[]): Record<string, 
     intent = "news_gta6";
     hubSection = "news.html";
     topicCluster = "GTA VI News & Release";
+  } else if (matches[0]?.type === "guide") {
+    hubSection = "guides.html";
+    topicCluster = "Game Guides";
   }
   const frustrated = /broken|bug|error|fail|scam|не работ|ошибк|сломал|ужас|помогите срочно/i.test(q);
   return {
@@ -555,7 +615,9 @@ function localSynthesizeFallback(
   useWebSearch: boolean
 ): { answer: string; webSources: WebSource[]; webSearchQueries: string[] } {
   const isRu = /[а-яё]/i.test(query);
-  const lines = matches.slice(0, 4).map((m, i) => `${i + 1}. ${m.title} (${m.meta}) -> ${m.url}`);
+  const lines = matches
+    .slice(0, 4)
+    .map((m, i) => `${i + 1}. ${m.title} (${m.meta})${m.type === "guide" ? `\n   ${m.subtitle}\n  ` : ""} -> ${m.url}`);
   const fallbackSources: WebSource[] = useWebSearch
     ? [
         {
@@ -586,7 +648,7 @@ async function classifyQuery(
   const prompt = `Classify this user request from Vice City Hub (https://vicecityhub.github.io/vicecityhub/) into JSON:
 "${query}"
 Use American English for topicCluster, painPoint, suggestedAction, summary. Detect ISO language in "language".
-Valid hubSection: index.html, news.html, rp.html, market.html, agents.html, community.html, document.html, realestate.html.
+Valid hubSection: index.html, news.html, rp.html, market.html, agents.html, community.html, document.html, realestate.html, guides.html (game guides: cheats, safe codes, glitches, tips, Easter eggs, collectibles, walkthroughs).
 Valid intent: rp_navigation, market_order, news_gta6, agent_api, account_bug, modding_help, general_info.
 Valid urgency: low, medium, high.
 Valid sentiment: positive, neutral, frustrated.`;
@@ -934,21 +996,22 @@ serve(async (req) => {
     const started = Date.now();
     const cache = await getHubCache();
     const matches = searchEntities(cache, query, category, 8);
-    const useWebSearch = shouldUseWebSearch(query, matches.length, webMode);
+    const guideFirst = isGuideQuestion(query, matches);
+    const useWebSearch = shouldUseWebSearch(query, matches.length, webMode, guideFirst);
 
     const matchedBlock =
       matches.length > 0
         ? matches
             .map(
               (m, i) =>
-                `${i + 1}. [${m.type.toUpperCase()}] ${m.title} | ${m.meta} | URL: ${m.url}\n   ${m.subtitle}`
+                `${i + 1}. [${m.type.toUpperCase()}] ${m.title} | ${m.meta} | URL: ${m.url}\n   ${m.context ?? m.subtitle}`
             )
             .join("\n")
         : "No exact feed items matched; use general Vice City Hub navigation knowledge.";
 
     const hubContext = `VICE CITY HUB LIVE CONTEXT:
 Site: ${HUB_BASE_URL}/
-Pages: Home (index.html), News — The Wire (news.html), RP Hub (rp.html), Market (market.html), Agent Gateway (agents.html), Community (community.html), Highlights (highlights.html), Leonida Database (document.html), Real Estate (realestate.html).
+Pages: Home (index.html), News — The Wire (news.html), RP Hub (rp.html), Market (market.html), Agent Gateway (agents.html), Community (community.html), Highlights (highlights.html), Leonida Database (document.html), Real Estate (realestate.html), Guides & Easter Eggs — walkthroughs, side quests, Easter eggs, collectibles, tips, cheat codes, safe codes, glitch status (guides.html).
 Agent API: https://lpglkglhjdqnktybksth.supabase.co/functions/v1/agent-api/v1 (REST + MCP JSON-RPC 2.0, default caps $100/order, $250/day).
 Market Payments: Printful merch (merchv:... variant SKUs), Web3 domains, RP store plans via PayPal or USDC (Base/Solana).
 Support email: vicecityhub@proton.me.
@@ -973,7 +1036,8 @@ ${matchedBlock}`;
     let usedFallback = false;
 
     const systemPrompt =
-      "You are the official AI customer support and neural search assistant for Vice City Hub (https://vicecityhub.github.io/vicecityhub/). Respond in American English by default, or automatically reply in the user's language if they write in another language (e.g., Russian, Spanish). Prioritize the provided Hub context with exact URLs and numbers. When live web results or Google Search grounding are provided, synthesize accurate, up-to-date answers and cite key sources clearly.";
+      "You are the official AI customer support and neural search assistant for Vice City Hub (https://vicecityhub.github.io/vicecityhub/). Respond in American English by default, or automatically reply in the user's language if they write in another language (e.g., Russian, Spanish). Prioritize the provided Hub context with exact URLs and numbers. When live web results or Google Search grounding are provided, synthesize accurate, up-to-date answers and cite key sources clearly. " +
+      GUIDES_PROMPT;
 
     let handledGrounded = false;
     if (useWebSearch) {
@@ -1072,7 +1136,8 @@ ${matchedBlock}`;
     return new Response(
       JSON.stringify({
         answer,
-        matches,
+        // `context` is for the model only (a guide's detail lines); the browser gets the card fields
+        matches: matches.map(({ context: _context, ...card }) => card),
         webSources,
         webSearchQueries,
         usedWebSearch: useWebSearch,

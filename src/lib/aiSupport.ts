@@ -3,7 +3,7 @@ import { SUPABASE_URL } from './SupabaseClient';
 export const AI_SUPPORT_ENDPOINT = `${SUPABASE_URL}/functions/v1/ai-support`;
 
 export interface HubSearchMatch {
-  type: 'news' | 'catalog' | 'server' | 'faction' | 'job' | 'mod' | 'page';
+  type: 'news' | 'catalog' | 'server' | 'faction' | 'job' | 'mod' | 'page' | 'guide';
   id: string;
   title: string;
   subtitle: string;

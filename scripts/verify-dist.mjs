@@ -117,6 +117,16 @@ check('guides.html: H1 + canonical', read('guides.html').includes('<h1') && read
   const leaks = [];
   for (const f of files) { const t = read(f); for (const u of urls) if (t.includes(u)) { leaks.push(`${f}: ${u}`); break; } }
   check(`guides: none of the ${urls.length} source addresses is in the deployed files`, leaks.length === 0, leaks.slice(0, 3).join(' | '));
+  // "Ask Hub AI" (Edge Function ai-support) searches the guides from this compact copy on the live site: it must exist, mirror the page
+  // entry for entry, and carry no address at all (the guides link to nothing outside the Hub)
+  let idx = null;
+  let idxRaw = '';
+  try { idxRaw = read('data/guides-search.json'); idx = JSON.parse(idxRaw); } catch { /* reported below */ }
+  const ids = new Set(guides.entries.map((e) => e.id));
+  check('data/guides-search.json: built, one item per guide, same ids as the page',
+    !!idx && idx.count === guides.entries.length && Array.isArray(idx.items) && idx.items.length === guides.entries.length && idx.items.every((i) => ids.has(i.id)),
+    idx ? `${idx.items?.length} items` : 'missing or not valid JSON');
+  check('data/guides-search.json: no sources, evidence or addresses', !!idx && !/https?:\/\//i.test(idxRaw) && !/"sources"|"evidence"/.test(idxRaw));
 }
 check('sitemap has no noindex pages', !/post\.html|profile\.html|reset-password\.html/.test(sm));
 const rb = read('robots.txt');

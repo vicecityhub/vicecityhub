@@ -13,6 +13,7 @@
 import { readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import type { Plugin } from 'vite';
+import { buildGuidesSearchIndex } from './guides-search-index';
 
 interface Page { file: string; title: string; kind: string; priority: string; freq: string; index: boolean; description: string; feed?: string }
 interface Cfg { version: string; name: string; tagline: string; site: string; api: string; contact: string; twitter: string; logo: string; language: string; pages: Page[] }
@@ -37,7 +38,7 @@ export default function agentSurface(): Plugin {
   const { site: SITE, api: API } = cfg;
   const feed = (name: string): Record<string, any>[] => readJson<Feed>(join(root, 'public', 'data', `${name}.json`))?.items || [];
   // Guides & Easter Eggs: the page is a JavaScript app with tabs, so crawlers that do not run it (and never click a tab) get the index here.
-  const GUIDE_SECTIONS: [string, string][] = [['walkthrough', 'Walkthroughs'], ['side-quest', 'Side quests'], ['easter-egg', 'Easter eggs'], ['collectible', 'Collectibles'], ['tip', 'Tips'], ['cheat', 'Cheats']];
+  const GUIDE_SECTIONS: [string, string][] = [['walkthrough', 'Walkthroughs'], ['side-quest', 'Side quests'], ['easter-egg', 'Easter eggs'], ['collectible', 'Collectibles'], ['tip', 'Tips'], ['cheat', 'Cheats'], ['code', 'Codes'], ['glitch', 'Glitches']];
   const guides = (): { id: string; category: string; title: string; summary: string }[] =>
     readJson<{ entries: { id: string; category: string; title: string; summary: string }[] }>(join(root, 'src', 'data', 'guides.json'))?.entries || [];
 
@@ -200,6 +201,13 @@ export default function agentSurface(): Plugin {
         out = out.replace(/<body([^>]*)>/i, `<body$1>\n${noscript(page)}`);
         return out;
       },
+    },
+    // "Ask Hub AI" (Edge Function ai-support) searches the guides from this compact copy on the live site: cheats, safe codes, glitches, tips.
+    // Built from src/data/guides.json on every build, so it is never committed and never out of step with the page.
+    generateBundle() {
+      const data = readJson<{ updated?: string; entries?: unknown[] }>(join(root, 'src', 'data', 'guides.json'));
+      if (!data) return;
+      this.emitFile({ type: 'asset', fileName: 'data/guides-search.json', source: JSON.stringify(buildGuidesSearchIndex(data)) });
     },
   };
 }

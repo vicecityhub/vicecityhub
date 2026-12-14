@@ -204,7 +204,7 @@ export default function Guides() {
             GUIDES &amp; EASTER EGGS
           </h1>
           <p className="mb-5 max-w-3xl text-sm leading-relaxed text-white/60">
-            Rockstar hid it, the internet found it, we wrote it down. Story missions, side quests, Easter eggs, collectibles, tips and cheats for GTA VI,
+            Rockstar hid it, the internet found it, we wrote it down. Story missions, side quests, Easter eggs, collectibles, tips, cheats, safe codes and glitches for GTA VI,
             in our own words, behind a spoiler shield, and{' '}
             {gap > 0
               ? <span className="font-bold text-neonCyan">honest about the {gap} missions we haven't covered yet</span>
@@ -242,7 +242,7 @@ export default function Guides() {
               ref={searchRef} type="text" inputMode="search" enterKeyHint="search" autoComplete="off" spellCheck={false}
               value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search guides"
               onKeyDown={(e) => { if (e.key === 'Escape') { if (query) setQuery(''); else (e.target as HTMLInputElement).blur(); } }}
-              placeholder={`SEARCH ${total} GUIDES: "ALIEN", "MONEY", "RAUL"`}
+              placeholder={`SEARCH ${total} GUIDES: "ALIEN", "SAFE", "GLITCH"`}
               className="w-full min-w-0 truncate bg-transparent text-xs font-bold tracking-wider text-white outline-none placeholder:text-white/25 sm:text-sm"
             />
             {query ? (
@@ -409,7 +409,7 @@ export default function Guides() {
           <p className="mb-3 text-xs leading-relaxed text-white/50">
             Every entry is compiled by hand from public reporting, fan wikis and community finds, then rewritten in our own words, so nothing here is a copy of anybody's page.
             An entry that is not cross-checked yet says so in its window, and <span className="text-white/75">CROSS-CHECKED ONLY</span> hides those. GTA VI is out and the internet is still digging:
-            walkthrough entries for the remaining missions, and more collectible locations, land as they are checked. Last update: {fmtDate(DATA.updated)}.
+            new codes, glitch statuses after every patch and more collectible locations land as they are checked. Last update: {fmtDate(DATA.updated)}.
           </p>
           <p className="mb-3 text-xs leading-relaxed text-white/50">
             What you tick off is stored in this browser only: no account, no cookies, no tracking. Spoiler shield: <span className="text-white/75">HIDE MAJOR</span> blurs the text of

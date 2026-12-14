@@ -39,12 +39,14 @@ const SEARCH_CATEGORIES = [
   { id: 'news', label: 'News' },
   { id: 'market', label: 'Market' },
   { id: 'pages', label: 'Pages' },
+  { id: 'guides', label: 'Guides' },
 ] as const;
 
 const STARTER_QUESTIONS = [
   'Which FiveM RP servers are busiest right now?',
   'How do I buy merch or pay with USDC in Market?',
   'Latest GTA 6 news & confirmed release updates?',
+  'GTA 6 cheat codes, safe codes or glitches: what works?',
 ];
 
 export function HubAIWidget({ activePage }: HubAIWidgetProps) {
@@ -60,7 +62,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
     {
       id: 'welcome',
       role: 'assistant',
-      text: 'Welcome to Vice City Hub Support. Ask about FiveM RP servers, faction slots, Market orders (PayPal/USDC), GTA VI news, Agent API, or search the web via Google Search in any language.',
+      text: 'Welcome to Vice City Hub Support. Ask about FiveM RP servers, faction slots, Market orders (PayPal/USDC), GTA VI news, cheats, safe codes and glitches, Agent API, or search the web via Google Search in any language.',
     },
   ]);
 
@@ -349,7 +351,7 @@ export function HubAIWidget({ activePage }: HubAIWidgetProps) {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search Hub feeds or the web..."
+                    placeholder="Search Hub feeds, guides or the web..."
                     className="flex-1 rounded-lg bg-black/50 border border-white/15 px-3 py-1.5 text-sm text-white placeholder:text-gray-500 focus:border-neonCyan focus:outline-none"
                   />
                   <button

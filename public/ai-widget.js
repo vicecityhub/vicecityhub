@@ -14,7 +14,7 @@
     messages: [
       {
         role: 'assistant',
-        text: 'Welcome to Vice City Hub Support. Ask about FiveM RP servers, faction slots, Market orders, GTA VI news, or search the live web via Google Search in any language.',
+        text: 'Welcome to Vice City Hub Support. Ask about FiveM RP servers, faction slots, Market orders, GTA VI news, cheats, safe codes and glitches, or search the live web via Google Search in any language.',
         matches: [],
         webSources: []
       }
@@ -268,7 +268,7 @@
         row.style.gap = '6px';
         var sInp = el('input', 'vch-ai-inp');
         sInp.type = 'text';
-        sInp.placeholder = 'Search Hub feeds or the web...';
+        sInp.placeholder = 'Search Hub feeds, guides or the web...';
         var sBtn = el('button', 'vch-ai-go cyan', state.loading ? '...' : 'Go');
         sBtn.type = 'submit';
         sBtn.disabled = state.loading;
@@ -277,7 +277,7 @@
         sForm.appendChild(row);
 
         var cats = el('div', 'vch-ai-cats');
-        [['all', 'All'], ['rp', 'RP'], ['news', 'News'], ['market', 'Market'], ['pages', 'Pages']].forEach(function (pair) {
+        [['all', 'All'], ['rp', 'RP'], ['news', 'News'], ['market', 'Market'], ['pages', 'Pages'], ['guides', 'Guides']].forEach(function (pair) {
           var cb = el('button', 'vch-ai-cat' + (state.searchCategory === pair[0] ? ' on' : ''), pair[1]);
           cb.type = 'button';
           cb.addEventListener('click', function () { state.searchCategory = pair[0]; render(); });

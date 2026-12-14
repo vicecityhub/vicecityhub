@@ -18,11 +18,11 @@
  *  - `spoiler` is about the STORY (plot events, who lives, endings), not about secrets in general.
  */
 
-export const CATEGORIES = ['walkthrough', 'side-quest', 'easter-egg', 'collectible', 'tip', 'cheat'];
+export const CATEGORIES = ['walkthrough', 'side-quest', 'easter-egg', 'collectible', 'tip', 'cheat', 'code', 'glitch'];
 export const SPOILERS = ['none', 'mild', 'major'];
 export const CONFIDENCE = ['high', 'medium'];
 /** id prefix per category: keeps ids (= deep-link addresses) unique and readable */
-export const ID_PREFIX = { walkthrough: 'mission', 'side-quest': 'side', 'easter-egg': 'egg', collectible: 'collect', tip: 'tip', cheat: 'cheat' };
+export const ID_PREFIX = { walkthrough: 'mission', 'side-quest': 'side', 'easter-egg': 'egg', collectible: 'collect', tip: 'tip', cheat: 'cheat', code: 'code', glitch: 'glitch' };
 
 export const LIMITS = { title: 90, summary: 280, summaryMin: 20, detail: 260, details: 10, tags: 8, tag: 32, sources: 6, sourceName: 40, area: 80, evidence: 3, evidenceLen: 220, id: 80, mission: 60, chapters: 9 };
 

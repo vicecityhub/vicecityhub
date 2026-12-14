@@ -6,7 +6,7 @@
  * the page has no outbound links, the audit trail is docs/guides-provenance.json.
  */
 
-export type Category = 'walkthrough' | 'side-quest' | 'easter-egg' | 'collectible' | 'tip' | 'cheat';
+export type Category = 'walkthrough' | 'side-quest' | 'easter-egg' | 'collectible' | 'tip' | 'cheat' | 'code' | 'glitch';
 export type Spoiler = 'none' | 'mild' | 'major';
 /** How much the spoiler shield hides: nothing, only major plot spoilers, or everything that touches the story. */
 export type ShieldLevel = 'off' | 'major' | 'all';
@@ -30,7 +30,7 @@ export interface GuideEntry {
 export interface MissionChapter { chapter: number; missions: string[] }
 export interface GuidesData { updated: string; missionIndex: MissionChapter[]; entries: GuideEntry[] }
 
-export const CATEGORIES: Category[] = ['walkthrough', 'side-quest', 'easter-egg', 'collectible', 'tip', 'cheat'];
+export const CATEGORIES: Category[] = ['walkthrough', 'side-quest', 'easter-egg', 'collectible', 'tip', 'cheat', 'code', 'glitch'];
 export const DEFAULT_CATEGORY: Category = 'walkthrough';
 
 export interface CategoryMeta {
@@ -56,6 +56,10 @@ export const CATEGORY_META: Record<Category, CategoryMeta> = {
     blurb: 'Money, driving, survival. Advice with a 0% chance of fixing your aim.' },
   cheat: { label: 'Cheats', singular: 'Cheat', color: '#FF6B35', icon: '⌘',
     blurb: "Codes, unlock conditions and what they cost you. Yes, there's a catch. There's always a catch." },
+  code: { label: 'Codes', singular: 'Code', color: '#4da3ff', icon: '▣',
+    blurb: "Safe combos, garage keypads and how to crack the random ones. Four digits stand between you and a stranger's savings." },
+  glitch: { label: 'Glitches', singular: 'Glitch', color: '#ff3b3b', icon: '⌁',
+    blurb: 'Exploits, bugs and the patch that killed each one. We track what still works. Spoiler: less than you hoped.' },
 };
 
 export const isCategory = (v: unknown): v is Category => typeof v === 'string' && (CATEGORIES as string[]).includes(v);

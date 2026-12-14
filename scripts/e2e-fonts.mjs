@@ -189,6 +189,17 @@ for (const pg of PAGES) {
           await page.waitForTimeout(500);
           push('ai-widget', await measure());
           if (pg === 'index.html' || pg === 'supporters/') await snap(page, `${slug}-${w}-ai`);
+          // Neural Search with the Guides category selected: all six category buttons (All, RP, News, Market, Pages, Guides) must fit the panel
+          const search = page.locator('button:text-is("Neural Search")').first();
+          if (await search.count()) {
+            await search.click({ timeout: 2000 }).catch(() => {});
+            await page.waitForTimeout(300);
+            const guidesTab = page.locator('button:text-is("Guides")').first();
+            if (await guidesTab.count()) await guidesTab.click({ timeout: 2000 }).catch(() => {});
+            await page.waitForTimeout(300);
+            push('ai-widget-search', await measure());
+            if ((pg === 'index.html' || pg === 'supporters/') && (w === 390 || w === 1280)) await snap(page, `${slug}-${w}-ai-search`);
+          }
           await handle.click({ timeout: 2000 }).catch(() => {});
           await page.waitForTimeout(200);
         } catch { /* widget not clickable on this page */ }
