@@ -22,6 +22,8 @@ export interface RouterDeps {
   search: Handler;
   newsList: Handler;
   newsItem: Handler;
+  investigationsList: Handler;
+  investigationBoard: Handler;
   rpList: Handler;
   whoAmI: Handler;
   orderStatus: Handler;
@@ -75,6 +77,8 @@ export function createRouter(d: RouterDeps) {
     { method: "GET", path: exact("/v1/search"), run: (c) => d.search(c.p) },
     { method: "GET", path: exact("/v1/news"), run: (c) => d.newsList(c.p) },
     { method: "GET", path: /^\/v1\/news\/(\d+)$/, run: (_c, g) => d.newsItem(g[1]) },
+    { method: "GET", path: exact("/v1/investigations"), run: (c) => d.investigationsList(c.p) },
+    { method: "GET", path: /^\/v1\/investigations\/([a-z0-9]+(?:-[a-z0-9]+)*)$/, run: (_c, g) => d.investigationBoard(g[1]) },
     { method: "GET", path: /^\/v1\/rp\/(servers|factions|jobs|mods)$/, run: (c, g) => d.rpList(g[1], c.p) },
     { method: "GET", path: exact("/v1/agents/me"), run: (c) => keyed(c, d.whoAmI, c.key) },
     {

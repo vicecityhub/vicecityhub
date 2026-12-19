@@ -1,6 +1,6 @@
 // Vice City Hub â€” Agent API Â· MCP server (stateless streamable-HTTP / JSON-RPC 2.0)
 import { CORS, fail, Key, R, rate } from "./lib.ts";
-import { catalogItem, catalogList, newsItem, newsList, rpList, search } from "./handlers.ts";
+import { catalogItem, catalogList, investigationBoard, investigationsList, newsItem, newsList, rpList, search } from "./handlers.ts";
 import { donationInfo } from "./donate.ts";
 import { alleyInfo, alleyList, alleyPost, alleyPricing, alleyReport, alleyThread } from "./alley.ts";
 import { cancelOrder, captureOrder, createDonation, createIntent, createOrder, createQuote, getOrder, orderStatus, registerAgent, submitProof, verifyOrder, whoAmI } from "./orders.ts";
@@ -19,6 +19,8 @@ export const TOOLS: Tool[] = [
     inputSchema: obj({ q: { type: "string" }, kind: { type: "string", enum: ["merch", "plan", "domain", "product", "server"] }, max_price: { type: "number" }, min_price: { type: "number" }, orderable: { type: "boolean", description: "only items with on-site checkout" }, sort: { type: "string", enum: ["price_asc", "price_desc"] }, limit: { type: "integer", maximum: 50 } }),
     run: (a) => catalogList(sp(a)) },
   { name: "get_item", title: "Get catalog item", description: "Full details for one SKU including variants (merch) and purchase instructions.", inputSchema: obj({ sku: { type: "string" } }, ["sku"]), run: (a) => catalogItem(String(a.sku)) },
+  { name: "list_investigations", title: "GTA VI cold cases", description: "Unsolved GTA VI mysteries on the Hub's Investigations board: title, region, status (open, in_progress, confirmed, debunked), summary and the analyst verdict. spoiler_level \"ending\" marks cases that reveal ending details.", inputSchema: obj({ q: { type: "string" }, status: { type: "string", enum: ["open", "in_progress", "confirmed", "debunked"] }, region: { type: "string" }, limit: { type: "integer", maximum: 50 } }), run: (a) => investigationsList(sp(a)) },
+  { name: "get_investigation_board", title: "Investigation board", description: "One cold case with its full evidence board: every clue (tagged CONFIRMED IN-GAME, DEV WORD or THEORY, with source link and vote counts) and the red strings between clues. Read-only.", inputSchema: obj({ slug: { type: "string", pattern: "^[a-z0-9]+(-[a-z0-9]+)*$" } }, ["slug"]), run: (a) => investigationBoard(String(a.slug || "")) },
   { name: "list_news", title: "GTA VI news", description: "Latest curated GTA VI / Rockstar news from The Wire, newest first.", inputSchema: obj({ q: { type: "string" }, category: { type: "string" }, featured: { type: "boolean" }, limit: { type: "integer", maximum: 50 } }), run: (a) => newsList(sp(a)) },
   { name: "get_news", title: "Get news article", description: "Full article body by numeric id.", inputSchema: obj({ id: { type: "integer" } }, ["id"]), run: (a) => newsItem(String(a.id)) },
   { name: "list_rp", title: "RP Hub data", description: "GTA RP data: servers, open faction slots, jobs, or mods.", inputSchema: obj({ collection: { type: "string", enum: ["servers", "factions", "jobs", "mods"] }, limit: { type: "integer", maximum: 100 } }, ["collection"]), run: (a) => rpList(String(a.collection), sp({ limit: a.limit })) },

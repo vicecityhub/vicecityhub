@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import DetectiveCard from '../components/investigations/DetectiveCard';
 import { supa } from '../lib/SupabaseClient';
 import { refreshPage } from '../lib/shellBridge';
 import { buildStorageUploadPath } from '../lib/fileUpload';
@@ -230,6 +231,8 @@ export default function Profile({ onOpenModal, session }: ProfileProps) {
           </button>
         )}
       </div>
+
+      <DetectiveCard userId={profile.user_id} />
 
       {/* Media gallery */}
       <div className="flex items-center gap-2 mb-4">

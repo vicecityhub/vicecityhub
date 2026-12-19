@@ -17,6 +17,7 @@
       "items": [
         { "href": "document.html", "label": "Vehicles", "key": "document" },
         { "href": "guides.html", "label": "Guides & Easter Eggs", "key": "guides", "badge": "NEW" },
+        { "href": "investigations.html", "label": "Investigations", "key": "investigations", "badge": "NEW" },
         { "href": "realestate.html", "label": "Dynasty 8", "key": "realestate" }
       ]
     },

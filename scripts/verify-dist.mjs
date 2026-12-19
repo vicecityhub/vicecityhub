@@ -98,6 +98,8 @@ check('highlights.html: H1 + canonical', read('highlights.html').includes('<h1')
 
 // Guides & Easter Eggs: one page, data validated, every entry reachable for crawlers, and no source address leaks into the build
 check('sitemap lists guides.html', sm.includes('/guides.html'));
+check('sitemap lists investigations.html', sm.includes('/investigations.html'));
+check('investigations.html: H1 + canonical', read('investigations.html').includes('<h1') && read('investigations.html').includes('rel=\"canonical\"'));
 check('guides.html: H1 + canonical', read('guides.html').includes('<h1') && read('guides.html').includes('rel=\"canonical\"'));
 {
   const guides = JSON.parse(readFileSync('src/data/guides.json', 'utf8'));

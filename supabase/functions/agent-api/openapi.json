@@ -164,6 +164,86 @@
         }
       }
     },
+    "/v1/investigations": {
+      "get": {
+        "tags": [
+          "Content"
+        ],
+        "operationId": "listInvestigations",
+        "summary": "GTA VI cold cases (Investigations board), newest activity first",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "open",
+                "in_progress",
+                "confirmed",
+                "debunked"
+              ]
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "maximum": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cases with summary, status, region, spoiler_level and agent_verdict"
+          }
+        }
+      }
+    },
+    "/v1/investigations/{slug}": {
+      "get": {
+        "tags": [
+          "Content"
+        ],
+        "operationId": "getInvestigationBoard",
+        "summary": "One case with its evidence board: clues, verification tags, sources and red strings",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Case, clues[] and strings[]"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
     "/v1/rp/{collection}": {
       "get": {
         "tags": [
@@ -932,7 +1012,7 @@
         ],
         "operationId": "mcp",
         "summary": "Model Context Protocol endpoint (stateless streamable HTTP, JSON-RPC 2.0)",
-        "description": "Add this URL as a remote MCP server. Tools: search_catalog, get_item, list_news, get_news, list_rp, search_site, register_agent, whoami, create_quote, create_order, get_order, get_order_status, capture_paypal_order, submit_crypto_payment_proof, verify_crypto_payment, cancel_order, create_purchase_intent.",
+        "description": "Add this URL as a remote MCP server. Tools: search_catalog, get_item, list_news, get_news, list_investigations, get_investigation_board, list_rp, search_site, register_agent, whoami, create_quote, create_order, get_order, get_order_status, capture_paypal_order, submit_crypto_payment_proof, verify_crypto_payment, cancel_order, create_purchase_intent.",
         "responses": {
           "200": {
             "description": "JSON-RPC response"

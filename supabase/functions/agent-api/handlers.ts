@@ -22,6 +22,7 @@ export function indexDoc(): R {
     endpoints: {
       catalog: `${API}/v1/catalog`, catalog_item: `${API}/v1/catalog/{sku}`, search: `${API}/v1/search?q=`,
       news: `${API}/v1/news`, rp_servers: `${API}/v1/rp/servers`, rp_factions: `${API}/v1/rp/factions`, rp_jobs: `${API}/v1/rp/jobs`, rp_mods: `${API}/v1/rp/mods`,
+      investigations: `${API}/v1/investigations`, investigation: `${API}/v1/investigations/{slug}`,
       register: `${API}/v1/agents/register`, me: `${API}/v1/agents/me`,
       quotes: `${API}/v1/quotes`, orders: `${API}/v1/orders`, intents: `${API}/v1/intents`,
       verify_payment: `${API}/v1/orders/{id}/verify`,
@@ -100,6 +101,34 @@ export async function newsList(p: URLSearchParams): Promise<R> {
   const { data, error } = await qb;
   if (error) return fail(500, "db_error", "Could not load news.");
   return ok({ items: (data || []).map((n) => shapeNews(n)), count: data?.length || 0 }, 200, cache(120));
+}
+
+const INV_COLS = "slug,title,region,status,spoiler_level,summary,agent_verdict,created_at,updated_at";
+
+/** Cold-case index: every Investigations case, newest activity first. Read-only; spoiler_level tells a client which cases reveal ending details. */
+export async function investigationsList(p: URLSearchParams): Promise<R> {
+  let qb = db.from("investigations").select(INV_COLS).order("updated_at", { ascending: false }).limit(lim(p.get("limit")));
+  if (p.get("status")) qb = qb.eq("status", p.get("status")!);
+  if (p.get("region")) qb = qb.eq("region", p.get("region")!);
+  const q = p.get("q") ? clean(p.get("q")!) : "";
+  if (q) qb = qb.or(`title.ilike.%${q}%,summary.ilike.%${q}%`);
+  const { data, error } = await qb;
+  if (error) return fail(500, "db_error", "Could not load investigations.");
+  const items = (data || []).map((c) => ({ ...c, url: `${SITE}/investigations.html#${c.slug}` }));
+  return ok({ items, count: items.length }, 200, cache(300));
+}
+
+/** One case with its whole board: clues (with verification tags, sources and vote counts) and the red strings between them. */
+export async function investigationBoard(slug: string): Promise<R> {
+  const { data: inv } = await db.from("investigations").select("id," + INV_COLS).eq("slug", slug).maybeSingle();
+  if (!inv) return fail(404, "not_found", "No such investigation.");
+  const [items, links] = await Promise.all([
+    db.from("evidence_items").select("id,title,description,item_type,verification_tag,source_type,author_name,source_url,map_coords,coords_x,coords_y,upvotes_count,disputes_count,created_at").eq("investigation_id", inv.id).order("created_at"),
+    db.from("board_links").select("id,from_item_id,to_item_id,label").eq("investigation_id", inv.id),
+  ]);
+  if (items.error || links.error) return fail(500, "db_error", "Could not load the board.");
+  const { id: _id, ...c } = inv as any;
+  return ok({ ...c, url: `${SITE}/investigations.html#${slug}`, clues: items.data || [], strings: links.data || [] }, 200, cache(300));
 }
 
 export async function newsItem(id: string): Promise<R> {

@@ -1,7 +1,7 @@
 // Vice City Hub — Agent API v12 · wiring
 // Connects the real helpers (Supabase, handlers, MCP, owner console) to the request pipeline in app.ts.
 import { authenticate, CORS, clientIpHash, db, fail, rate, toResponse } from "./lib.ts";
-import { catalogItem, catalogList, indexDoc, newsItem, newsList, rpList, search } from "./handlers.ts";
+import { catalogItem, catalogList, indexDoc, investigationBoard, investigationsList, newsItem, newsList, rpList, search } from "./handlers.ts";
 import { donationInfo } from "./donate.ts";
 import { x402Donate } from "./x402.ts";
 import { cancelOrder, captureOrder, createDonation, createIntent, createOrder, createQuote, getOrder, orderStatus, registerAgent, submitProof, verifyOrder, whoAmI } from "./orders.ts";
@@ -24,7 +24,7 @@ function nudgeReconcile() {
 export function createHandler(spec: unknown) {
   const route = createRouter({
     fail, spec, nudgeReconcile,
-    indexDoc, catalogList, catalogItem, reconcile, donationInfo, x402Donate, search, newsList, newsItem, rpList,
+    indexDoc, catalogList, catalogItem, reconcile, donationInfo, x402Donate, search, newsList, newsItem, investigationsList, investigationBoard, rpList,
     whoAmI, orderStatus, getOrder, registerAgent, createQuote, createOrder, createIntent, createDonation,
     captureOrder, submitProof, verifyOrder, cancelOrder,
   });

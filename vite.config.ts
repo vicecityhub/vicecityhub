@@ -24,6 +24,7 @@ export default defineConfig({
         realestate:    path.resolve(__dirname, 'realestate.html'),
         document:      path.resolve(__dirname, 'document.html'),
         guides:        path.resolve(__dirname, 'guides.html'),
+        investigations: path.resolve(__dirname, 'investigations.html'),
         community:     path.resolve(__dirname, 'community.html'),
         profile:       path.resolve(__dirname, 'profile.html'),
         post:          path.resolve(__dirname, 'post.html'),

@@ -280,6 +280,7 @@ ${ag.length ? `<ul class="list">${ag.map((a) => `<li class="card"><b style="colo
     isout: 'The one-word answer.',
     document: 'Every car, bike and boat in one searchable database.',
     guides: 'Walkthroughs, Easter eggs, collectibles, tips, cheats, safe codes and glitches. Spoiler-shielded.',
+    investigations: 'Unsolved GTA VI mysteries on a shared evidence board with red strings, annotations and verification tags.',
     realestate: 'Properties in Dynasty 8.',
     community: 'Forum, streams, podcasts and listings by the community.',
     rp: 'GTA RP servers, jobs, factions and mods.',

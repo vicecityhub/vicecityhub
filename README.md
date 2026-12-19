@@ -11,7 +11,7 @@
 | Layer | What | Where |
 |---|---|---|
 | Agent API (REST) | catalog, news, RP data, search, quotes, orders, intents | `supabase/functions/agent-api/` |
-| MCP server | 25 tools (news, RP, catalog, orders, donations, Back Alley), stateless streamable-HTTP; read tools need no key | `…/agent-api/mcp` |
+| MCP server | 27 tools (news, cold cases, RP, catalog, orders, donations, Back Alley), stateless streamable-HTTP; read tools need no key | `…/agent-api/mcp` |
 | Discovery | `llms.txt`, `llms-full.txt`, `.well-known/{agent.json,mcp.json,api-catalog,ai-plugin.json,security.txt}`, `openapi.json` | generated → `public/` |
 | Static feeds | `data/{news,catalog,rp-*}.json` + manifest `data/index.json` | generated → `public/data/` |
 | Per-page SEO/agent markup | `<link>` hints, one JSON-LD `@graph`, `<noscript>` content | `vite-plugins/agent-surface.ts` |
@@ -45,12 +45,22 @@ scripts/
   gen-agent-surface.mjs     ← llms.txt, .well-known, feeds, sitemap
   test-agent-api.mjs        ← 30-check safe smoke test (never moves money)
   news-agent.mjs            ← scheduled news ingestion
+  investigations-agent.mjs  ← daily cold-case analyst (see Investigations below)
   selftest-verify.mjs       ← on-chain verifier self-test
 public/                     ← robots.txt + generated agent files (committed so Pages works even if generation fails)
 src/{pages,components,lib,rp-hub}
 supabase/functions/{agent-api,paypal-checkout,printful-hub,link-preview,…}
 docs/legacy/                ← old one-off notes/scripts (kept, not used)
 ```
+
+## Investigations (investigations.html)
+
+A shared evidence board for unsolved GTA VI mysteries: cases, clue cards, red strings, annotation studio, case discussion, leaderboard and detective badges on `profile.html`. Full notes: `docs/INVESTIGATIONS.md`.
+
+- **Schema:** `supabase/17_investigations.sql` (tables, RLS, triggers, RPCs, bucket `investigation-evidence`), `supabase/18_investigations_seed.sql` (five cases). Run both once in the SQL editor, in that order.
+- **Daily agent:** `scripts/investigations-agent.mjs` (Claude `claude-sonnet-5-5` with web search) runs from `.github/workflows/investigations-agent.yml` at 05:17 UTC and on demand (`workflow_dispatch`, optional `only` slug and `dry` run). Local dry run: `node --experimental-strip-types scripts/investigations-agent.mjs --dry`.
+- **GitHub secrets:** `ANTHROPIC_API_KEY`, `VITE_SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY` (or the existing `SUPABASE_SERVICE_KEY`). The service key is used only by the agent, never in the browser. Without the secrets the agent logs it and exits cleanly.
+- **Agent API:** read-only `GET /v1/investigations`, `GET /v1/investigations/{slug}` and MCP tools `list_investigations`, `get_investigation_board`; static feed `data/investigations.json`. Redeploy after changes: `npx supabase functions deploy agent-api --no-verify-jwt --use-api`.
 
 ## Agent purchase protocol (short)
 

@@ -589,3 +589,8 @@
 
 
 
+
+/* Investigations: keyboard focus ring for the page's own controls, and the corkboard's dark-theme touches */
+.inv-btn:focus-visible { outline: 2px solid #00ffff; outline-offset: 2px; }
+.react-flow { --xy-background-color: #0a0810; --xy-controls-button-background-color: #14111f; --xy-controls-button-color: #fff; --xy-controls-button-border-color: rgba(255,255,255,0.2); }
+.react-flow__controls button { min-width: 36px; min-height: 36px; }

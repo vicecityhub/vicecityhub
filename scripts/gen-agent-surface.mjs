@@ -77,6 +77,11 @@ async function loadNews() {
   // v13: news live on static, indexable pages (/n/<id>-<slug>/); keep the SPA link as app_url
   return full.map((n) => ({ ...n, app_url: n.app_url || n.url, url: newsUrl(n) }));
 }
+async function loadInvestigations() {
+  const list = await api('/v1/investigations?limit=50');
+  if (!list?.items) { degraded++; return prev('data/investigations.json')?.items || []; }
+  return pool(list.items, 4, async (c) => (await api(`/v1/investigations/${encodeURIComponent(c.slug)}`)) || c);
+}
 async function loadCatalog() {
   const items = [];
   let cursor = '0';
@@ -105,8 +110,8 @@ async function loadTools() {
   return tools.map((t) => ({ name: t.name, title: t.title, description: t.description, inputSchema: t.inputSchema }));
 }
 
-const [news, catalog, servers, factions, jobs, mods, tools, openapi] = await Promise.all([
-  loadNews(), loadCatalog(), loadRp('servers'), loadRp('factions'), loadRp('jobs'), loadRp('mods'), loadTools(), api('/v1/openapi.json'),
+const [news, catalog, investigations, servers, factions, jobs, mods, tools, openapi] = await Promise.all([
+  loadNews(), loadCatalog(), loadInvestigations(), loadRp('servers'), loadRp('factions'), loadRp('jobs'), loadRp('mods'), loadTools(), api('/v1/openapi.json'),
 ]);
 
 // ───────────── 2. static JSON feeds ─────────────
@@ -126,6 +131,7 @@ const donationsCard = {
 
 out('data/news.json', feed(`${API}/v1/news`, news));
 out('data/catalog.json', feed(`${API}/v1/catalog`, catalog));
+out('data/investigations.json', feed(`${API}/v1/investigations`, investigations));
 out('data/rp-servers.json', feed(`${API}/v1/rp/servers`, servers));
 out('data/rp-factions.json', feed(`${API}/v1/rp/factions`, factions));
 out('data/rp-jobs.json', feed(`${API}/v1/rp/jobs`, jobs));
@@ -135,6 +141,7 @@ if (openapi?.openapi) out('openapi.json', openapi);
 const feeds = {
   news: { url: `${SITE}/data/news.json`, count: news.length, live: `${API}/v1/news` },
   catalog: { url: `${SITE}/data/catalog.json`, count: catalog.length, live: `${API}/v1/catalog` },
+  investigations: { url: `${SITE}/data/investigations.json`, count: investigations.length, live: `${API}/v1/investigations` },
   rp_servers: { url: `${SITE}/data/rp-servers.json`, count: servers.length, live: `${API}/v1/rp/servers` },
   rp_factions: { url: `${SITE}/data/rp-factions.json`, count: factions.length, live: `${API}/v1/rp/factions` },
   rp_jobs: { url: `${SITE}/data/rp-jobs.json`, count: jobs.length, live: `${API}/v1/rp/jobs` },

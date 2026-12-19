@@ -4,7 +4,7 @@ import { createRouter } from '../supabase/functions/agent-api/router.ts';
 
 const BASE = 'https://x.test/functions/v1/agent-api';
 const HANDLERS = [
-  'indexDoc', 'catalogList', 'catalogItem', 'reconcile', 'donationInfo', 'x402Donate', 'search', 'newsList', 'newsItem',
+  'indexDoc', 'catalogList', 'catalogItem', 'reconcile', 'donationInfo', 'x402Donate', 'search', 'newsList', 'newsItem', 'investigationsList', 'investigationBoard',
   'rpList', 'whoAmI', 'orderStatus', 'getOrder', 'registerAgent', 'createQuote', 'createOrder', 'createIntent',
   'createDonation', 'captureOrder', 'submitProof', 'verifyOrder', 'cancelOrder',
 ];
@@ -47,6 +47,8 @@ test('open GET routes reach their handler with the right arguments', async () =>
   assert.deepEqual([x[1].get('amount'), x[2], x[3]], ['1', {}, 'iphash']);
   assert.equal((await named('GET', '/v1/search', 'search', { query: '?q=gta' }))[0].get('q'), 'gta');
   await named('GET', '/v1/news', 'newsList');
+  assert.equal((await named('GET', '/v1/investigations', 'investigationsList', { query: '?status=open' }))[0].get('status'), 'open');
+  assert.deepEqual(await named('GET', '/v1/investigations/mount-kalaga-secret-fireworks', 'investigationBoard'), ['mount-kalaga-secret-fireworks']);
   assert.deepEqual(await named('GET', '/v1/news/42', 'newsItem'), ['42']);
   for (const kind of ['servers', 'factions', 'jobs', 'mods']) {
     assert.equal((await named('GET', `/v1/rp/${kind}`, 'rpList'))[0], kind);
@@ -142,6 +144,8 @@ test('unknown paths, wrong methods and near misses give 404 not_found', async ()
     ['GET', '/v2'],
     ['GET', '/v1/'],           // trailing slash is trimmed by index.ts before routing, so the router never sees it
     ['GET', '/v1/news/abc'],   // id must be numeric
+    ['GET', '/v1/investigations/Bad_Slug'], // lowercase slug only
+    ['POST', '/v1/investigations'],         // GET-only
     ['GET', '/v1/rp/other'],
     ['GET', '/v1/orders/a-b'], // \w+ only
     ['GET', '/v1/orders/abc/capture'],
