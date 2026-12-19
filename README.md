@@ -58,7 +58,8 @@ docs/legacy/                ← old one-off notes/scripts (kept, not used)
 A shared evidence board for unsolved GTA VI mysteries: cases, clue cards, red strings, annotation studio, case discussion, leaderboard and detective badges on `profile.html`. Full notes: `docs/INVESTIGATIONS.md`.
 
 - **Schema:** `supabase/17_investigations.sql` (tables, RLS, triggers, RPCs, bucket `investigation-evidence`), `supabase/18_investigations_seed.sql` (five cases). Run both once in the SQL editor, in that order.
-- **Daily agent:** `scripts/investigations-agent.mjs` (Claude `claude-sonnet-5-5` with web search) runs from `.github/workflows/investigations-agent.yml` at 05:17 UTC and on demand (`workflow_dispatch`, optional `only` slug and `dry` run). Local dry run: `node --experimental-strip-types scripts/investigations-agent.mjs --dry`.
+- **Chat run (default, free):** with every news refresh Claude runs the same pass in chat and writes through the Supabase connector; steps in `docs/INVESTIGATIONS-CHAT-RUN.md`.
+- **API agent (optional, needs prepaid Anthropic credit):** `scripts/investigations-agent.mjs` (Claude `claude-sonnet-5-5` with web search) runs from `.github/workflows/investigations-agent.yml`, manual only (`workflow_dispatch`, optional `only` slug and `dry` run). Local dry run: `node --experimental-strip-types scripts/investigations-agent.mjs --dry`.
 - **GitHub secrets:** `ANTHROPIC_API_KEY`, `VITE_SUPABASE_URL`, and `SUPABASE_SERVICE_ROLE_KEY` (or the existing `SUPABASE_SERVICE_KEY`). The service key is used only by the agent, never in the browser. Without the secrets the agent logs it and exits cleanly.
 - **Agent API:** read-only `GET /v1/investigations`, `GET /v1/investigations/{slug}` and MCP tools `list_investigations`, `get_investigation_board`; static feed `data/investigations.json`. Redeploy after changes: `npx supabase functions deploy agent-api --no-verify-jwt --use-api`.
 

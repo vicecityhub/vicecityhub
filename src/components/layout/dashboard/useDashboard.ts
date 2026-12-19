@@ -38,7 +38,7 @@ export function useDashboard({ session, username, showToast, openLogin, userPost
     if (nextTab) setTab(nextTab);
   };
 
-  return { open, tab, setTab, openDashboard, close: () => setOpen(false), userPosts, posts, submits, player };
+  return { open, userId: (session?.user?.id as string | undefined) || null, tab, setTab, openDashboard, close: () => setOpen(false), userPosts, posts, submits, player };
 }
 
 export type DashboardController = ReturnType<typeof useDashboard>;

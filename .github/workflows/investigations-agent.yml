@@ -1,10 +1,9 @@
 name: Investigations Agent
 
-# Daily: the Hub Analyst Desk re-reads every open case, searches the web, cross-checks THEORY clues,
+# Manual only (needs prepaid Anthropic API credit). The routine run happens in chat with every news refresh, see docs/INVESTIGATIONS-CHAT-RUN.md.
+# The Hub Analyst Desk re-reads every open case, searches the web, cross-checks THEORY clues,
 # pins new sourced clues and refreshes the verdicts. Then the static agent feeds are rebuilt.
 on:
-  schedule:
-    - cron: '17 5 * * *'
   workflow_dispatch:
     inputs:
       only:

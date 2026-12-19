@@ -27,7 +27,9 @@ Rules enforced in the database, not only in the UI: public read; signed-in users
 
 Cases with `spoiler_level = 'ending'` are blurred (case card, verdict, clue cards) while the "Hide Ending Spoilers" switch is on. The choice lives in `localStorage` key `vch_inv_spoilers` (default hide). Clicking a blurred item reveals it.
 
-## The daily agent
+## The agent
+
+Default: the chat run, with every news refresh (`docs/INVESTIGATIONS-CHAT-RUN.md`, no API bill). Optional: the API agent below, manual workflow only.
 
 For each open or in-progress case (oldest update first, `INVESTIGATIONS_MAX_CASES`, default 5): reads the board and the last 48 hours of player clues, asks Claude (`claude-sonnet-5-5`, tool `web_search_20260209` max 5 uses, optionally `code_execution_20250825`, falling back to search alone) to trace lore and run visual-structural forensics, cross-check THEORY clues, and answer with JSON. A bounded loop continues `pause_turn` replies (4 continuations at most).
 

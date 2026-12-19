@@ -31,10 +31,10 @@ function SidebarButtons({ items, active, onSelect }: { items: typeof SIDEBAR_ACC
 }
 
 function DashboardPanel({ dashboard }: { dashboard: DashboardController }) {
-  const { tab, userPosts, posts, submits, player } = dashboard;
+  const { tab, userPosts, posts, submits, player, userId } = dashboard;
   const { forms, updateForm, submit } = submits;
   switch (tab) {
-    case 'overview': return <OverviewTab userPosts={userPosts} profile={player.profile} />;
+    case 'overview': return <OverviewTab userPosts={userPosts} userId={userId} profile={player.profile} onOpenProfileTab={() => dashboard.setTab('myprofile')} />;
     case 'myposts': return <MyPostsTab userPosts={userPosts} manager={posts} />;
     case 'myprofile': return <MyProfileTab player={player} />;
     case 'news': return <SubmitNewsTab form={forms.news} onChange={p => updateForm('news', p)} onSubmit={() => submit('news')} />;

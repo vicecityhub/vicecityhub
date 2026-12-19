@@ -42,6 +42,7 @@ export function MyProfileTab({ player }: { player: Player }) {
     <div className="flex flex-col gap-5 max-w-[650px]">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className={TAB_TITLE_CLASS}>My Agent Profile</div>
+        {!profile && <span className="text-xs text-gray-400">Save the form below to get your public page.</span>}
         {profile && (
           <a href={`./profile.html?u=${encodeURIComponent(profile.display_name)}`} target="_blank" rel="noreferrer" className="text-xs text-neonCyan hover:underline flex items-center gap-1">
             <ExternalLink size={13} /> View public page
