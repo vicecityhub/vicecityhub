@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState } from 'react';
 import { deleteClue, setVote } from '../../lib/investigationsApi';
 import { hostOf, isEvidenceUrl, isHttp, netVotes } from '../../lib/investigations';
@@ -56,15 +57,16 @@ export default function Inspector({ item, caseId, userId, myVote, comments, onCo
   const hasDrawing = !!item.drawing_json;
   const flat = isEvidenceUrl(item.media_url) ? item.media_url : null;
 
-  return (
-    <div className="fixed inset-0 z-[300] flex justify-end" role="dialog" aria-modal="true" aria-label={`Clue: ${item.title}`}>
+  return createPortal(
+    <div className="fixed inset-x-0 bottom-0 top-[68px] z-[300] flex justify-end" role="dialog" aria-modal="true" aria-label={`Clue: ${item.title}`}>
       <button type="button" aria-label="Close the inspector" className="absolute inset-0 bg-black/60" onClick={onClose} tabIndex={-1} />
-      <aside className="relative w-full sm:w-[min(34rem,100vw)] h-full overflow-y-auto bg-[#0a0a12] border-l-2 border-neonPink/60 p-5 pb-24">
-        <div className="flex items-start justify-between gap-3 mb-3">
+      <aside className="relative w-full sm:w-[min(34rem,100vw)] h-full flex flex-col bg-[#0a0a12] border-l-2 border-neonPink/60">
+        <div className="shrink-0 flex items-start justify-between gap-3 px-5 py-3 border-b border-white/10 bg-[#0a0a12]">
           <div className="flex flex-wrap gap-2"><TagChip tag={item.verification_tag} /><TypeChip type={item.item_type} />
             <span className="px-2 py-0.5 rounded border border-white/20 text-gray-300 font-rajdhani font-bold uppercase text-micro">{item.source_type === 'agent' ? 'Hub Analyst Desk' : 'Player clue'}</span></div>
           <button ref={closeRef} type="button" onClick={onClose} className="inv-btn min-h-[44px] min-w-[44px] rounded-lg border-2 border-white/30 text-white font-orbitron font-bold" aria-label="Close">×</button>
         </div>
+        <div className="flex-1 min-h-0 overflow-y-auto px-5 pt-4 pb-6">
         <h3 className="font-orbitron text-xl text-white leading-snug mb-2">{item.title}</h3>
         <p className="font-rajdhani text-xs text-gray-400 mb-4">By {item.author_name || 'Hub Analyst Desk'} · filed {timeAgo(item.created_at)}</p>
 
@@ -90,13 +92,15 @@ export default function Inspector({ item, caseId, userId, myVote, comments, onCo
         <h4 className="font-orbitron text-sm text-neonYellow uppercase tracking-wider mb-2">Clue thread</h4>
         <Comments caseId={caseId} itemId={item.id} userId={userId} comments={comments} onChange={onComments} notify={notify} emptyText="Nobody has weighed in on this clue yet." />
 
+        </div>
         {own && item.source_type === 'user' && (
-          <div className="mt-8 pt-4 border-t border-white/10 flex gap-2">
+          <div className="shrink-0 px-5 py-3 border-t border-white/10 bg-[#0a0a12] flex gap-2">
             <button type="button" className={btnDanger} onClick={remove} disabled={busy}>Delete my clue</button>
             <button type="button" className={btnGhost} onClick={onClose}>Close</button>
           </div>
         )}
       </aside>
-    </div>
+    </div>,
+    document.body,
   );
 }

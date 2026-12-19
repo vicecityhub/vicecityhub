@@ -62,6 +62,7 @@ async function ask(prompt, retrieved) {
       throw new Error('the model kept pausing; gave up after ' + MAX_CONTINUATIONS + ' continuations');
     } catch (e) {
       lastErr = e;
+      if (/credit balance|billing|api[_ ]key|authentication|permission/i.test(String(e?.message))) throw new Error(`${e.message} (fix the Anthropic account, not the code: console.anthropic.com > Plans & Billing)`);
       if (tools.length > 1 && e?.status === 400) { log('code execution not accepted, retrying with search only'); continue; }
       throw e;
     }

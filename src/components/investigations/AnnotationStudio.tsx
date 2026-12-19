@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createClue, removeImages, uploadImage } from '../../lib/investigationsApi';
 import {
@@ -48,8 +49,21 @@ export default function AnnotationStudio({ caseId, userId, existing, onCreated, 
   const pts = useRef<[number, number][]>([]);
   const start = useRef<{ x: number; y: number } | null>(null);
   const textRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const firstRef = useRef<HTMLButtonElement>(null);
 
   const doc: DrawingDoc = useMemo(() => ({ ...emptyDrawing(mode === 'grid' ? 'grid' : 'image', size.w, size.h), shapes }), [mode, size, shapes]);
+
+  // on open, pull the eye and the keyboard to the studio: scroll it into view and focus its first control
+  useEffect(() => {
+    const prev = document.activeElement as HTMLElement | null;
+    panelRef.current?.scrollIntoView({ block: 'center' });
+    firstRef.current?.focus({ preventScroll: true });
+    return () => { prev?.focus?.({ preventScroll: true }); };
+  }, []);
+  useEffect(() => {
+    if (mode) panelRef.current?.querySelector<HTMLInputElement>('input[type="text"],input:not([type])')?.focus({ preventScroll: true });
+  }, [mode]);
 
   useEffect(() => () => { if (objectUrl.current) URL.revokeObjectURL(objectUrl.current); }, []);
 
@@ -180,17 +194,17 @@ export default function AnnotationStudio({ caseId, userId, existing, onCreated, 
 
   const set = <K extends keyof ClueDraft>(k: K, v: ClueDraft[K]) => setForm((f) => ({ ...f, [k]: v }));
 
-  return (
-    <div className="fixed inset-0 z-[320] bg-black/80 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Annotation studio" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy && !shapes.length && !form.title) onClose(); }}>
-      <div className="mx-auto my-4 w-[min(96vw,76rem)] rounded-xl border-2 border-neonPink/70 bg-[#0e0b18] shadow-[0_0_40px_rgba(255,16,240,0.25)]">
-        <header className="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10">
+  return createPortal(
+    <div className="fixed inset-0 z-[320] bg-black/80 flex items-center justify-center px-2 pb-2 pt-[76px] sm:px-4 sm:pb-4" role="dialog" aria-modal="true" aria-label="Annotation studio" onMouseDown={(e) => { if (e.target === e.currentTarget && !busy && !shapes.length && !form.title) onClose(); }}>
+      <div ref={panelRef} tabIndex={-1} className="w-[min(96vw,76rem)] max-h-[calc(100dvh-92px)] sm:max-h-[calc(100dvh-100px)] flex flex-col rounded-xl border-2 border-neonPink/70 bg-[#0e0b18] shadow-[0_0_40px_rgba(255,16,240,0.25)] outline-none">
+        <header className="shrink-0 flex items-center justify-between gap-3 px-4 py-2 border-b border-white/10">
           <h2 className="font-orbitron font-bold uppercase tracking-wider text-base text-white">Annotation Studio</h2>
           <button type="button" className={btnGhost} onClick={onClose} disabled={busy} aria-label="Close the studio">Close</button>
         </header>
 
         {!mode ? (
-          <div className="p-6 grid gap-4 md:grid-cols-2">
-            <button type="button" onClick={() => fileRef.current?.click()} className="inv-btn text-left rounded-xl border-2 border-neonCyan/60 hover:border-neonCyan bg-black/40 p-5 flex flex-col gap-2">
+          <div className="p-6 grid gap-4 md:grid-cols-2 overflow-y-auto">
+            <button ref={firstRef} type="button" onClick={() => fileRef.current?.click()} className="inv-btn text-left rounded-xl border-2 border-neonCyan/60 hover:border-neonCyan bg-black/40 p-5 flex flex-col gap-2">
               <span className="font-orbitron font-bold uppercase tracking-wider text-sm text-neonCyan">▣ Upload a screenshot</span>
               <span className="font-rajdhani text-sm text-gray-300">PNG, JPG or WebP up to 10 MB. Circle the thing everyone scrolled past.</span>
             </button>
@@ -202,7 +216,7 @@ export default function AnnotationStudio({ caseId, userId, existing, onCreated, 
             {error && <p role="alert" className="md:col-span-2 font-rajdhani text-sm text-red-300">{error}</p>}
           </div>
         ) : (
-          <form onSubmit={submit} className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
+          <form onSubmit={submit} className="grid gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_21rem] overflow-y-auto min-h-0">
             <div className="flex flex-col gap-3 min-w-0">
               <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="Drawing tools">
                 {TOOLS.map((t) => (
@@ -225,7 +239,7 @@ export default function AnnotationStudio({ caseId, userId, existing, onCreated, 
                 <button type="button" className={btnGhost} onClick={undo} disabled={!shapes.length || busy}>Undo</button>
                 <button type="button" className={btnGhost} onClick={clear} disabled={!shapes.length || busy}>Clear</button>
               </div>
-              <div className="relative rounded-lg border-2 border-white/15 overflow-hidden bg-black" style={{ aspectRatio: `${size.w} / ${size.h}` }}>
+              <div className="relative rounded-lg border-2 border-white/15 overflow-hidden bg-black mx-auto" style={{ aspectRatio: `${size.w} / ${size.h}`, width: `min(100%, calc((100dvh - 300px) * ${size.w / size.h}))` }}>
                 <canvas ref={canvasRef} width={size.w} height={size.h} className="block w-full h-full touch-none" style={{ cursor: tool === 'text' ? 'text' : 'crosshair' }}
                   onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { start.current = null; setDraft(null); }} aria-label="Drawing canvas" />
                 {textAt && (
@@ -274,6 +288,7 @@ export default function AnnotationStudio({ caseId, userId, existing, onCreated, 
           </form>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

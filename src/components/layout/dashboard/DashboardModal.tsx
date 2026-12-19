@@ -34,7 +34,7 @@ function DashboardPanel({ dashboard }: { dashboard: DashboardController }) {
   const { tab, userPosts, posts, submits, player } = dashboard;
   const { forms, updateForm, submit } = submits;
   switch (tab) {
-    case 'overview': return <OverviewTab userPosts={userPosts} />;
+    case 'overview': return <OverviewTab userPosts={userPosts} profile={player.profile} />;
     case 'myposts': return <MyPostsTab userPosts={userPosts} manager={posts} />;
     case 'myprofile': return <MyProfileTab player={player} />;
     case 'news': return <SubmitNewsTab form={forms.news} onChange={p => updateForm('news', p)} onSubmit={() => submit('news')} />;

@@ -5,22 +5,35 @@ import type { Detective } from '../../lib/investigations';
 import { DetectiveBadge } from './Leaderboard';
 
 /** Detective stats and rank badge for profile.html. Renders nothing until the player has filed a clue or a comment. */
-export default function DetectiveCard({ userId }: { userId: string }) {
+export default function DetectiveCard({ userId, alwaysShow = false, publicName }: { userId: string; alwaysShow?: boolean; publicName?: string }) {
   const [d, setD] = useState<Detective | null>(null);
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     let alive = true;
-    fetchDetective(userId).then((r) => { if (alive) setD(r); }).catch(() => { if (alive) setD(null); });
+    fetchDetective(userId).then((r) => { if (alive) { setD(r); setLoaded(true); } }).catch(() => { if (alive) { setD(null); setLoaded(true); } });
     return () => { alive = false; };
   }, [userId]);
-  if (!d) return null;
+  if (!d) {
+    if (!alwaysShow || !loaded) return null;
+    return (
+      <section className="glass-card border-white/5 p-5" aria-label="Detective record">
+        <h2 className="font-orbitron font-bold text-sm uppercase tracking-widest text-white mb-2">Detective record</h2>
+        <p className="font-rajdhani text-sm text-gray-300 mb-3">No clues filed yet. Pin one screenshot to an open case and you are officially a Rookie.</p>
+        <a href="investigations.html" className="text-xs font-bold uppercase tracking-wider text-neonCyan hover:underline">Open the Investigations board</a>
+      </section>
+    );
+  }
   const b = badgeFor(d.points);
   const stats: [string, number][] = [['Points', d.points], ['Clues', d.clues], ['Confirmed', d.confirmed_clues], ['Blueprints', d.blueprints], ['Comments', d.comments]];
   return (
-    <section className="glass-card border-white/5 p-5 mb-8" aria-label="Detective record">
+    <section className={`glass-card border-white/5 p-5 ${alwaysShow ? "" : "mb-8"}`} aria-label="Detective record">
       <div className="flex flex-wrap items-center gap-3 mb-3">
         <h2 className="font-orbitron font-bold text-sm uppercase tracking-widest text-white">Detective record</h2>
         <DetectiveBadge points={d.points} size="lg" />
-        <a href="investigations.html" className="ml-auto text-xs font-bold uppercase tracking-wider text-neonCyan hover:underline">Open the board</a>
+        <span className="ml-auto flex gap-4">
+          {publicName && <a href={`profile.html?u=${encodeURIComponent(publicName)}`} className="text-xs font-bold uppercase tracking-wider text-neonCyan hover:underline">Public profile</a>}
+          <a href="investigations.html" className="text-xs font-bold uppercase tracking-wider text-neonCyan hover:underline">Open the board</a>
+        </span>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-3">
         {stats.map(([k, v]) => (

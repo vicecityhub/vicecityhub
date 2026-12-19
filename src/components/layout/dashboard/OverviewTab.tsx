@@ -1,5 +1,7 @@
 import React from 'react';
+import { ExternalLink } from 'lucide-react';
 import { TAB_TITLE_CLASS } from './fields';
+import DetectiveCard from '../../investigations/DetectiveCard';
 
 interface Stat {
   label: string;
@@ -17,7 +19,7 @@ const STATS: Stat[] = [
   { label: 'Total Activity', card: 'border-white/10', value: 'text-white', count: posts => posts.length },
 ];
 
-export function OverviewTab({ userPosts }: { userPosts: any[] }) {
+export function OverviewTab({ userPosts, profile }: { userPosts: any[]; profile?: { user_id?: string; display_name?: string } | null }) {
   return (
     <div className="flex flex-col gap-6">
       <div className={TAB_TITLE_CLASS}>Agent Dashboard Overview</div>
@@ -29,6 +31,12 @@ export function OverviewTab({ userPosts }: { userPosts: any[] }) {
           </div>
         ))}
       </div>
+      {profile?.user_id && <DetectiveCard userId={profile.user_id} alwaysShow publicName={profile.display_name} />}
+      {profile?.display_name && (
+        <a href={`./profile.html?u=${encodeURIComponent(profile.display_name)}`} className="w-fit inline-flex items-center gap-2 border border-neonCyan/40 text-neonCyan px-4 py-2.5 rounded hover:bg-neonCyan hover:text-black font-orbitron text-micro font-bold uppercase tracking-wider transition-all">
+          <ExternalLink size={13} /> Open my public profile
+        </a>
+      )}
       <div className="glass-card p-6 border-white/5 text-sm text-gray-400 font-bold max-w-[650px] leading-relaxed">
         Use the dashboard tabs on the left navigation panel to write, edit, and delete forum guides, list Web3 domains for crypto sale, or upload streamers/podcasts. All content is saved directly to Supabase and synced in real-time across Vice City Hub!
       </div>
