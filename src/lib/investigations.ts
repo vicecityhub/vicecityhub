@@ -92,7 +92,8 @@ export function hostOf(u: string): string {
 }
 
 /** Only pictures that live in our own evidence bucket are ever drawn, so a clue can never make a viewer's browser call a stranger's server. */
-export const isEvidenceUrl = (u: unknown): u is string => typeof u === 'string' && /^https:\/\/[^/]+\/storage\/v1\/object\/public\/investigation-evidence\/[\w./-]+$/.test(u);
+/** Evidence pictures live in the Supabase bucket, or (editor-curated frames) in this site's own /evidence/ folder. */
+export const isEvidenceUrl = (u: unknown): u is string => typeof u === 'string' && (/^https:\/\/[^/]+\/storage\/v1\/object\/public\/investigation-evidence\/[\w./-]+$/.test(u) || /^https:\/\/vicecityhub\.github\.io\/vicecityhub\/evidence\/[\w-]+\.(webp|jpg|png)$/.test(u));
 
 // ───────────────────────── spoiler shield ─────────────────────────
 

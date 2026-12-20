@@ -103,6 +103,9 @@ test('database errors become Hub copy; unknown ones pass through', () => {
 test('evidence addresses must be this project bucket over https', () => {
   assert.equal(L.isEvidenceUrl('https://x.supabase.co/storage/v1/object/public/investigation-evidence/u/a.webp'), true);
   assert.equal(L.isEvidenceUrl('https://evil.test/a.webp'), false);
+  assert.equal(L.isEvidenceUrl('https://vicecityhub.github.io/vicecityhub/evidence/yacht-otaria-flag.webp'), true);
+  assert.equal(L.isEvidenceUrl('https://vicecityhub.github.io/vicecityhub/evidence/../x.webp'), false);
+  assert.equal(L.isEvidenceUrl('https://vicecityhub.github.io/other/evidence/a.webp'), false);
   assert.equal(L.isEvidenceUrl('http://x.supabase.co/storage/v1/object/public/investigation-evidence/a.webp'), false);
   assert.equal(L.isEvidenceUrl(null), false);
 });
