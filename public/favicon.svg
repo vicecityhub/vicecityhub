@@ -1,10 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vice City Hub">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vice City Hub (VCH)">
+  <!-- VCH monogram. The letters are outlines, not <text>, so the icon looks the same on every device and needs no installed font.
+       One pink > lilac > cyan sweep runs over the frame and the letters (same as the share cards). The soft glow is a blurred
+       copy of the letters; it scales with the icon, so it is invisible at 16 px and shows as neon at large sizes. -->
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="3.75" y1="0" x2="60.25" y2="0">
       <stop offset="0" stop-color="#FF00FF"/>
+      <stop offset=".5" stop-color="#8080FF"/>
       <stop offset="1" stop-color="#00FFFF"/>
     </linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B0838"/>
+      <stop offset="1" stop-color="#07070F"/>
+    </linearGradient>
+    <filter id="n" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <g id="vch">
+      <path d="M3.75 11L8.55 11L12.25 35.28L15.95 11L20.75 11L14.35 53L10.15 53Z"/>
+      <path d="M27.5 11L40.5 11L40.5 22.5L35.3 22.5L35.3 16.2L29.7 16.2L29.7 47.8L35.3 47.8L35.3 41.5L40.5 41.5L40.5 53L27.5 53L24.5 50L24.5 14Z"/>
+      <path d="M44.25 11L49.45 11L49.45 29.4L55.05 29.4L55.05 11L60.25 11L60.25 53L55.05 53L55.05 34.6L49.45 34.6L49.45 53L44.25 53Z"/>
+    </g>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#07070f" stroke="url(#g)" stroke-width="3"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="28" letter-spacing="-1" fill="url(#g)">VC</text>
+  <rect x=".7" y=".7" width="62.6" height="62.6" rx="14" fill="url(#b)" stroke="url(#g)" stroke-width="1.4"/>
+  <use href="#vch" fill="url(#g)" filter="url(#n)" opacity=".55"/>
+  <use href="#vch" fill="url(#g)"/>
 </svg>

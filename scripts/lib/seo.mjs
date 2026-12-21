@@ -262,7 +262,7 @@ export function shell({ title, description, path, ogImage, type = 'website', ld 
 ${art}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="${esc(cfg.twitter)}"><meta name="twitter:title" content="${t}"><meta name="twitter:description" content="${d}"><meta name="twitter:image" content="${esc(img)}">
 <link rel="alternate" type="application/rss+xml" title="${esc(cfg.name)} - The Wire" href="${SITE}/feed.xml">
-<link rel="icon" type="image/svg+xml" href="${SITE}/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="${SITE}/favicon.svg?v=2">
 <link rel="preload" href="${SITE}/fonts/orbitron-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${SITE}/fonts/rajdhani-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${SITE}/fonts/rajdhani-500-latin.woff2" as="font" type="font/woff2" crossorigin>
