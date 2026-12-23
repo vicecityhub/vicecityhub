@@ -24,3 +24,7 @@
 -- Owner: both frames (pentagram floor, SACRIFICE wall) are inside the abandoned hotel, NOT the Capri warehouse.
 -- Card ...060100000005 (warehouse) is back to text-only; ...14 = hotel SACRIFICE wall, new ...15 = hotel pentagram;
 -- files renamed to abandoned-hotel-*.webp; links ...31-33 (07->14, 07->15, 14->15); link ...30 deleted.
+
+-- investigations_drop_warehouse_card_v1 (applied via MCP, 2026-12-23): owner says VGC's warehouse is not a separate place
+-- and the video is the basis. Card ...060100000005 (warehouse, VGC) deleted with its links; links ...34 (03->07), ...35 (07->08) added;
+-- hotel card ...07, ...08, ...15, case 6 summary and verdict reworded to the hotel. Case 4 (Capri warehouse) NOT touched yet.
