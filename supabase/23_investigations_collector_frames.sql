@@ -12,3 +12,5 @@
 -- 2026-12-23 (sixth batch), migration `investigations_collector_frames_v3`: Cal's official page (card ...19, now DEV WORD), Abe's subtitle (...16), the bench frame (...06),
 -- new card 070100000025 ("Downloading To Server: CalZOne") with links 070200000028..29, and verdict updates. Images: public/evidence/{cal-official-page,
 -- abe-backing-from-the-top,bench-hooded-figure,calzone-download}.webp. Full statements are in the migration history.
+-- 2026-12-23 (seventh batch), migration `investigations_bench_handover_v1`: the bench frame is the handover (Jason leaves the drive in his backpack, the man in the blazer takes it).
+-- Cards ...06, ...07, ...17 and the verdict were rewritten. Full statements are in the migration history.
