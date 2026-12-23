@@ -1,0 +1,3 @@
+-- Applied as migration `investigations_collector_frames_v1` (2026-12-23): owner-supplied frames for The Collector.
+-- Card 070100000014 (Oval Office set): public/evidence/shelf-comparison.webp. Card 070100000015 (Fuentes clip): public/evidence/fuentes-clip-laptop.webp.
+-- The full statements are in the migration history; both updates only set media_url, item_type and extend the descriptions.
