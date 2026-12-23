@@ -14,3 +14,8 @@
 -- abe-backing-from-the-top,bench-hooded-figure,calzone-download}.webp. Full statements are in the migration history.
 -- 2026-12-23 (seventh batch), migration `investigations_bench_handover_v1`: the bench frame is the handover (Jason leaves the drive in his backpack, the man in the blazer takes it).
 -- Cards ...06, ...07, ...17 and the verdict were rewritten. Full statements are in the migration history.
+
+-- investigations_capri_warehouse_frames_v1 (applied via MCP, 2026-12-23)
+-- case 6: card ...060100000005 (Capri warehouse pentagram) gets capri-warehouse-pentagram.webp + frame description;
+-- new card ...060100000014 '"SACRIFICE" painted on the wall' (capri-warehouse-sacrifice.webp, board x=0 y=680),
+-- link ...060200000030 05 -> 14 'same room?'. Location of frame 14 is NOT confirmed to be the same building.
