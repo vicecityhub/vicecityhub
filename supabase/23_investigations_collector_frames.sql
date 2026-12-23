@@ -19,3 +19,8 @@
 -- case 6: card ...060100000005 (Capri warehouse pentagram) gets capri-warehouse-pentagram.webp + frame description;
 -- new card ...060100000014 '"SACRIFICE" painted on the wall' (capri-warehouse-sacrifice.webp, board x=0 y=680),
 -- link ...060200000030 05 -> 14 'same room?'. Location of frame 14 is NOT confirmed to be the same building.
+
+-- investigations_hotel_interior_fix_v1 (applied via MCP, 2026-12-23): correction.
+-- Owner: both frames (pentagram floor, SACRIFICE wall) are inside the abandoned hotel, NOT the Capri warehouse.
+-- Card ...060100000005 (warehouse) is back to text-only; ...14 = hotel SACRIFICE wall, new ...15 = hotel pentagram;
+-- files renamed to abandoned-hotel-*.webp; links ...31-33 (07->14, 07->15, 14->15); link ...30 deleted.
