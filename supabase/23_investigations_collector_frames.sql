@@ -7,3 +7,5 @@
 -- links 070200000025..27 and a verdict line. Full statements are in the migration history.
 -- 2026-12-23 (fourth batch), migration `investigations_counters_frame_v1`: card 070100000018 now carries public/evidence/decrypt-transfer-counters.webp
 -- (Decrypting 68 / 7470, Data Transfer 7215 / 7470) and a verdict line. Full statements are in the migration history.
+-- 2026-12-23 (fifth batch), migration `investigations_counters_frame_v2`: card 070100000018 now uses the sharper public/evidence/counters-gallo-cal.webp
+-- (Cal 21 / 7476, Gallo 4215 / 7476). The softer earlier frame (read as 7470) was removed and the verdict line corrected.
