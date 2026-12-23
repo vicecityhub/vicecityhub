@@ -28,3 +28,8 @@
 -- investigations_drop_warehouse_card_v1 (applied via MCP, 2026-12-23): owner says VGC's warehouse is not a separate place
 -- and the video is the basis. Card ...060100000005 (warehouse, VGC) deleted with its links; links ...34 (03->07), ...35 (07->08) added;
 -- hotel card ...07, ...08, ...15, case 6 summary and verdict reworded to the hotel. Case 4 (Capri warehouse) NOT touched yet.
+
+-- investigations_case4_hotel_rewrite_v1 (applied via MCP, 2026-12-23): case 4 rewritten from the warehouse (VGC/EZG/cut.pro) to the abandoned hotel.
+-- Title "The Abandoned Hotel Ritual in Capri & The Friends of Freedom / IAA Bunker" (slug capri-occult-warehouse-iaa-bunker kept, links stay valid);
+-- cards ...01 (hotel, owner's map frame), ...02 (pentagram frame), ...07 (theory) rewritten, new card ...08 (SACRIFICE wall) + link ...0402000000 07 (02 -> 08).
+-- Cards 03-06 (Friends of Freedom, Sharktooth, IAA black site, alien photo) untouched.
