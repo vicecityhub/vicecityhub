@@ -3,3 +3,5 @@
 -- The full statements are in the migration history; both updates only set media_url, item_type and extend the descriptions.
 -- 2026-12-23 (second batch), migration `investigations_oval_office_frames_v1`: cards 070100000020..23 (desk, carpet seal, pyramid, bookcase) with
 -- public/evidence/oval-office-{desk,seal,pyramid,shelf}.webp, links 070200000020..24, a note on card ...14 and a verdict update. Full statements are in the migration history.
+-- 2026-12-23 (third batch), migration `investigations_red_tie_frame_v1`: card 070100000024 (red tie comparison, public/evidence/red-tie-comparison.webp),
+-- links 070200000025..27 and a verdict line. Full statements are in the migration history.
