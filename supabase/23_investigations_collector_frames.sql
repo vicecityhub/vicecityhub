@@ -9,3 +9,6 @@
 -- (Decrypting 68 / 7470, Data Transfer 7215 / 7470) and a verdict line. Full statements are in the migration history.
 -- 2026-12-23 (fifth batch), migration `investigations_counters_frame_v2`: card 070100000018 now uses the sharper public/evidence/counters-gallo-cal.webp
 -- (Cal 21 / 7476, Gallo 4215 / 7476). The softer earlier frame (read as 7470) was removed and the verdict line corrected.
+-- 2026-12-23 (sixth batch), migration `investigations_collector_frames_v3`: Cal's official page (card ...19, now DEV WORD), Abe's subtitle (...16), the bench frame (...06),
+-- new card 070100000025 ("Downloading To Server: CalZOne") with links 070200000028..29, and verdict updates. Images: public/evidence/{cal-official-page,
+-- abe-backing-from-the-top,bench-hooded-figure,calzone-download}.webp. Full statements are in the migration history.
