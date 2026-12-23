@@ -5,3 +5,5 @@
 -- public/evidence/oval-office-{desk,seal,pyramid,shelf}.webp, links 070200000020..24, a note on card ...14 and a verdict update. Full statements are in the migration history.
 -- 2026-12-23 (third batch), migration `investigations_red_tie_frame_v1`: card 070100000024 (red tie comparison, public/evidence/red-tie-comparison.webp),
 -- links 070200000025..27 and a verdict line. Full statements are in the migration history.
+-- 2026-12-23 (fourth batch), migration `investigations_counters_frame_v1`: card 070100000018 now carries public/evidence/decrypt-transfer-counters.webp
+-- (Decrypting 68 / 7470, Data Transfer 7215 / 7470) and a verdict line. Full statements are in the migration history.
