@@ -13,3 +13,8 @@
 -- card ...06 retitled 'The TV broadcast: "Grassrivers Flows With Blood"' (CONFIRMED IN-GAME, screenshot, weazel-grassrivers-broadcast.webp; the man is Mendez per the owner);
 -- card ...14 gets stf-officer-truck-shoot-prompt.webp (R2 SHOOT prompt) and owner's note that the truck and the warehouse are one scene;
 -- case 8 verdict: both video-vs-source differences removed, TV promise no longer listed as unconfirmed (words still unknown).
+
+-- investigations_case8_subtitle_frames_v1 (applied via MCP, 2026-12-24): five owner frames with on-screen subtitles.
+-- ...03 visitor-center-safe-here ("Galaki: It's safe here."); ...08 retitled, CONFIRMED, mendes-shoot-to-kill-radio ("Mendes: Former military; possibly drug-induced psychosis. Shoot to kill.");
+-- ...10 camila-deliver-material ("Camila: Okay, okay. Just deliver the material. Right now."); ...12 hamlet-cannot-be-transported ("Officer: ... He cannot be transported.");
+-- ...15 ending-skulls-swamp. Subtitles spell the names Mendes and Galaki (gta.wiki: Mendez/Méndez, Galecki). Verdict updated.
