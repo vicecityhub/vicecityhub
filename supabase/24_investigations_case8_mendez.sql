@@ -1,0 +1,7 @@
+-- Case 8 "Captain Méndez: Who Framed Jason and Lucia?" (slug captain-mendez-who-framed-jason-and-lucia).
+-- Applied via MCP as migration investigations_case8_mendez_v1 on 2026-12-24 (full statements are in the migration history).
+-- Source: owner's video https://www.youtube.com/watch?v=URpElQa4bvI (transcript supplied by the owner; auto-captions garble names).
+-- Written cross-checks: gta.wiki (Aldo Méndez, Tourist Trap), games.gg (Valentina / Raul / Abe), Beebom (drive contents), PowerPyx (Protective Custody).
+-- 18 cards (8 CONFIRMED IN-GAME, 10 THEORY), 19 links, ids 00000000-0000-4000-8000-0801000000KK / 0802000000KK, board grid x 0/380/760/1140, y -40..920.
+-- No images yet: frames wanted (TV promise, radio line, Gallo+Fuentes cutscene, visitor center, Raul's houseboat, Hamlet station, truck deal, ending).
+-- Case 7 verdict got a "See also" pointer to this case.
