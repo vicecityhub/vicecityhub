@@ -18,3 +18,6 @@
 -- ...03 visitor-center-safe-here ("Galaki: It's safe here."); ...08 retitled, CONFIRMED, mendes-shoot-to-kill-radio ("Mendes: Former military; possibly drug-induced psychosis. Shoot to kill.");
 -- ...10 camila-deliver-material ("Camila: Okay, okay. Just deliver the material. Right now."); ...12 hamlet-cannot-be-transported ("Officer: ... He cannot be transported.");
 -- ...15 ending-skulls-swamp. Subtitles spell the names Mendes and Galaki (gta.wiki: Mendez/Méndez, Galecki). Verdict updated.
+
+-- investigations_case8_pardon_card_note_v1 (applied via MCP, 2026-12-24): owner has no other frame of the Gallo/Fuentes talk;
+-- card ...10 stays THEORY (frame shows the scene and line, not the pardon), note on the video's garbled captions; verdict next-step sentence replaced.
