@@ -21,3 +21,7 @@
 
 -- investigations_case8_pardon_card_note_v1 (applied via MCP, 2026-12-24): owner has no other frame of the Gallo/Fuentes talk;
 -- card ...10 stays THEORY (frame shows the scene and line, not the pardon), note on the video's garbled captions; verdict next-step sentence replaced.
+
+-- investigations_case8_pardon_discussed_v1 (applied via MCP, 2026-12-24): owner says the pardon IS discussed in the Gallo/Fuentes scene (the video says it is not).
+-- Card ...10 retitled and rewritten to follow the owner (still THEORY: no frame or recorded wording), link ...0802000000 09 relabeled 'promise and deal',
+-- verdict: removed the "leaves the pardon out" claim from the video-only list, replaced the open-point sentence with the owner-vs-video disagreement.
