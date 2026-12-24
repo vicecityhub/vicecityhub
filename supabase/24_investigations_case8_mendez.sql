@@ -8,3 +8,8 @@
 
 -- investigations_case8_raul_yacht_frame_v1 (applied via MCP, 2026-12-24): card ...080100000007 gets raul-yacht-sunset.webp (owner's frame);
 -- owner: the yacht and the "houseboat" are one boat Raul lived on, so the yacht-vs-houseboat discrepancy is removed from the card and the case verdict.
+
+-- investigations_case8_tv_truck_frames_v1 + investigations_case8_truck_card_polish_v1 (applied via MCP, 2026-12-24):
+-- card ...06 retitled 'The TV broadcast: "Grassrivers Flows With Blood"' (CONFIRMED IN-GAME, screenshot, weazel-grassrivers-broadcast.webp; the man is Mendez per the owner);
+-- card ...14 gets stf-officer-truck-shoot-prompt.webp (R2 SHOOT prompt) and owner's note that the truck and the warehouse are one scene;
+-- case 8 verdict: both video-vs-source differences removed, TV promise no longer listed as unconfirmed (words still unknown).
