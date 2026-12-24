@@ -5,3 +5,6 @@
 -- 18 cards (8 CONFIRMED IN-GAME, 10 THEORY), 19 links, ids 00000000-0000-4000-8000-0801000000KK / 0802000000KK, board grid x 0/380/760/1140, y -40..920.
 -- No images yet: frames wanted (TV promise, radio line, Gallo+Fuentes cutscene, visitor center, Raul's houseboat, Hamlet station, truck deal, ending).
 -- Case 7 verdict got a "See also" pointer to this case.
+
+-- investigations_case8_raul_yacht_frame_v1 (applied via MCP, 2026-12-24): card ...080100000007 gets raul-yacht-sunset.webp (owner's frame);
+-- owner: the yacht and the "houseboat" are one boat Raul lived on, so the yacht-vs-houseboat discrepancy is removed from the card and the case verdict.
