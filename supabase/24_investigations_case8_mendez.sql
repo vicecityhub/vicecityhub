@@ -25,3 +25,8 @@
 -- investigations_case8_pardon_discussed_v1 (applied via MCP, 2026-12-24): owner says the pardon IS discussed in the Gallo/Fuentes scene (the video says it is not).
 -- Card ...10 retitled and rewritten to follow the owner (still THEORY: no frame or recorded wording), link ...0802000000 09 relabeled 'promise and deal',
 -- verdict: removed the "leaves the pardon out" claim from the video-only list, replaced the open-point sentence with the owner-vs-video disagreement.
+
+-- investigations_case8_game_audio_transcript_v1 (applied via MCP, 2026-12-24): the owner supplied an auto-captioned transcript of the game audio (about six hours of play, 2240 lines).
+-- Confirmed from it: Mendes "Captain Aldo ... Serious Crime Task Force" (card 02), the Hamlet scene with "Prosecutor's orders" and "I should have let Mendes take you" (12),
+-- "You still got copies, right?" then the penthouse (13, now CONFIRMED IN-GAME), Abe: "It was ready to go on our end. The State Department just stopped taking my call" (11, retitled, CONFIRMED, Fuentes not named).
+-- Not in the transcript: visitor center, Raul's boat, the Gallo/Fuentes call, the truck deal. Card 10 stays THEORY (owner says the pardon is discussed; no wording recorded).
