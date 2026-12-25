@@ -89,6 +89,11 @@
 
 ## 3. Журнал сессий (дописывай сверху, новая запись первой)
 
+### 2026-12-25: no timecodes, no cited videos in investigations
+- Owner's rule: his fan videos are a **knowledge base, not a source to cite**. Card text must not contain timecodes, "the video says", or YouTube `source_url`s. Use "the theory", "fan reading", or state the claim directly with its tag.
+- Migration `investigations_remove_video_refs_and_timecodes_v1` cleaned cases 1, 4, 6, 7, 8 (items, summaries, verdicts); all YouTube `source_url` set to NULL. In-game "video" (Fuentes clip, Video Player) is kept.
+- Not checked visually on the live board.
+
 ### 2026-12-24: Claude Sonnet 5.5 (дело 8 «Captain Méndez» по третьему видео владельца)
 - Видео `URpElQa4bvI` (разбор: кто и зачем подставил Джейсона и Люсию через капитана Мендеса и диск). Из песочницы YouTube не открывается (капча Google), текст видео владелец прислал файлом.
 - Новое дело 8, slug `captain-mendez-who-framed-jason-and-lucia`: 18 карточек (8 CONFIRMED IN-GAME, 10 THEORY), 19 нитей, миграция `investigations_case8_mendez_v1`, лог `supabase/24_investigations_case8_mendez.sql`. В деле 7 («The Collector») в вердикт добавлена отсылка к делу 8.

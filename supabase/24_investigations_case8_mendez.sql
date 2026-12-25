@@ -30,3 +30,11 @@
 -- Confirmed from it: Mendes "Captain Aldo ... Serious Crime Task Force" (card 02), the Hamlet scene with "Prosecutor's orders" and "I should have let Mendes take you" (12),
 -- "You still got copies, right?" then the penthouse (13, now CONFIRMED IN-GAME), Abe: "It was ready to go on our end. The State Department just stopped taking my call" (11, retitled, CONFIRMED, Fuentes not named).
 -- Not in the transcript: visitor center, Raul's boat, the Gallo/Fuentes call, the truck deal. Card 10 stays THEORY (owner says the pardon is discussed; no wording recorded).
+
+-- Migration: investigations_remove_video_refs_and_timecodes_v1 (2026-12-25)
+-- Owner's rule: his fan videos are a knowledge base, never a cited source.
+-- * all timecodes removed from card text (case 8)
+-- * "the video says / the video's reading" reworded to "the theory / fan reading" (cases 1, 4, 6, 7, 8 + summaries/verdicts)
+-- * every YouTube source_url set to NULL (cases 4, 6, 7, 8)
+-- In-game uses of "video" (Fuentes clip, Video Player window, vertical video) are untouched.
+-- Verified after: 0 timecode matches, 0 youtu links, 0 summary/verdict mentions of video.
