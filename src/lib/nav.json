@@ -6,9 +6,7 @@
       "label": "News",
       "items": [
         { "href": "news.html", "label": "The Wire", "key": "news" },
-        { "href": "n/", "label": "News Archive", "key": "archive" },
-        { "href": "gta-6-release-date/", "label": "GTA 6 Date", "key": "date" },
-        { "href": "is-gta-6-out-yet/", "label": "Is It Out Yet?", "key": "isout" }
+        { "href": "n/", "label": "News Archive", "key": "archive" }
       ]
     },
     {
@@ -17,8 +15,7 @@
       "items": [
         { "href": "document.html", "label": "Vehicles", "key": "document" },
         { "href": "guides.html", "label": "Guides & Easter Eggs", "key": "guides", "badge": "NEW" },
-        { "href": "investigations.html", "label": "Investigations", "key": "investigations", "badge": "NEW" },
-        { "href": "realestate.html", "label": "Dynasty 8", "key": "realestate" }
+        { "href": "investigations.html", "label": "Investigations", "key": "investigations", "badge": "NEW" }
       ]
     },
     {
@@ -26,7 +23,6 @@
       "label": "Play",
       "items": [
         { "href": "community.html", "label": "Community", "key": "community" },
-          { "href": "highlights.html", "label": "Highlights", "key": "highlights", "badge": "NEW" },
         { "href": "rp.html", "label": "RP Hub", "key": "rp", "badge": "NEW" }
       ]
     },

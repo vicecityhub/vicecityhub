@@ -1,5 +1,5 @@
 // Guard for the tab icon (owner's request, 2026-12-21: the mini icon shows the FULL logo "VCH", not just "VC").
-// public/favicon.svg is the single source. All 14 root pages and every generated static page (scripts/lib/seo.mjs) link to it.
+// public/favicon.svg is the single source. Every root page (12 since the section removal of 2026-12-23) and every generated static page (scripts/lib/seo.mjs) link to it.
 // If this fails you most likely put <text> back (it needs fonts installed on the visitor's device and falls apart at 16 px),
 // dropped a letter, or changed the icon without bumping the "?v=" in every page (browsers keep an old tab icon for days otherwise).
 import test from 'node:test';
@@ -53,9 +53,9 @@ test('favicon.svg: exactly three letters V, C, H, side by side left to right, in
   assert.equal([...svg.matchAll(/<use\b[^>]*href="#vch"/g)].length, 2, 'glow copy + sharp copy');
 });
 
-test('every page links the same versioned icon: 14 root pages and the static-page template', () => {
+test('every page links the same versioned icon: all root pages and the static-page template', () => {
   const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
-  assert.ok(pages.length >= 14, `expected the root pages, found ${pages.length}`);
+  assert.ok(pages.length >= 12, `expected the root pages, found ${pages.length}`);
   const versions = new Set();
   for (const page of pages) {
     const links = [...read(page).matchAll(/<link\b[^>]*rel="icon"[^>]*>/g)].map((m) => m[0]);

@@ -11,5 +11,6 @@
 - ИИ-поддержка и аналитика запросов: `HubAIWidget` (глобально в `Layout.tsx`, `RPHub.tsx`, `main-reset-password.tsx`) + `public/ai-widget.js` на всех статических страницах (`scripts/lib/seo.mjs`) с поддержкой поиска по интернету (`Web: Auto / Web: On / Hub Only`), `HubQueryAnalyticsPanel` (`agents.html#ai-analytics`), Edge Function `supabase/functions/ai-support/index.ts` (`--no-verify-jwt`, секрет `GEMINI_API_KEY`), таблица `public.ai_query_analytics`.
 
 - LIVE-плашки баннера стримов на главной: Edge Function `supabase/functions/stream-status` (`--no-verify-jwt`; секреты `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `YOUTUBE_API_KEY` только в Supabase, не в файлах), клиент `src/lib/streamStatus.ts`. Правила, квоты, проверка: `docs/STREAM-STATUS.md`. Правишь функцию: задеплой её (репозиторий и продакшен должны совпадать).
+- **Удалённые разделы (решение владельца 2026-12-23): «GTA 6 Date», «Is It Out Yet?», Dynasty 8 (`realestate.html`) и Highlights.** Не возвращать и не делать похожих без прямой просьбы владельца (причины и что сделано с базой: `docs/decisions/ADR-0007-remove-date-dynasty8-highlights.md`). Стерегут `tests/removedSections.test.mjs` и `scripts/verify-dist.mjs`.
 
 Память проекта и Repowise: `docs/REPOWISE.md`. Решения (ADR): `docs/decisions/`.

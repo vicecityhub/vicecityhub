@@ -7,7 +7,6 @@
  *
  *   public/n/<id>-<slug>/index.html   one page per news item (NewsArticle JSON-LD, share bar, newsletter, Ko-fi)
  *   public/n/index.html               news archive (CollectionPage + ItemList)
- *   public/gta-6-release-date/        countdown + facts + FAQPage (facts live in site.config.json -> release)
  *   public/supporters/                Wall of Legends (Ko-fi supporters) + Agent Hall of Fame (from the growth edge function)
  *   public/404.html                   branded 404 (GitHub Pages serves it for every missing address; old /vehicles/... addresses are sent on)
  *   public/feed.xml                   RSS 2.0
@@ -19,7 +18,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { NAVDATA,
-  ROOT, SITE, GROWTH, KOFI, RELEASE, cfg, esc, one, trunc, newsPath, newsUrl, longDate, day, stars,
+  ROOT, SITE, GROWTH, KOFI, cfg, esc, one, trunc, newsPath, newsUrl, longDate, day, stars,
   shell, nlBlock, kofiBlock, shareBar, org, crumbs,
 } from './lib/seo.mjs';
 import { ARCHIVE_FILE, mergeNews, readArchive, writeArchive } from './lib/news-archive.mjs';
@@ -127,99 +126,6 @@ if (news.length) {
   out('n/index.html', shell({ title: 'GTA 6 News Archive: Leaks, Rumors & Official Updates | Vice City Hub', description: 'Every GTA 6 story from Vice City Hub: official Rockstar updates, leaks, rumors and community news, rated by heat and linked to the source.', path: 'n/', ld, body }));
 }
 
-// ---------------------------------------------------------------- "Is GTA 6 out yet?" page (one-word answer, high-intent query)
-{
-  const [Y, M, D] = String(RELEASE.date).split('-').map(Number);
-  const pretty = longDate(`${RELEASE.date}T12:00:00Z`);
-  const target = Date.UTC(Y, M - 1, D);
-  const isOut = Date.now() >= target;
-  const daysLeft = Math.max(0, Math.ceil((target - Date.now()) / 86400000));
-  const plural = daysLeft === 1 ? '' : 's';
-  const faq = [
-    ['Is GTA 6 out yet?', isOut
-      ? `Yes. Grand Theft Auto VI was scheduled to launch on ${pretty}.`
-      : `No. Grand Theft Auto VI is scheduled for ${pretty}, which is ${daysLeft} day${plural} from the last update of this page.`],
-    ['Can I play GTA 6 right now?', isOut
-      ? 'If you own it on PlayStation 5 or Xbox Series X|S, yes. Go outside afterwards. Or do not.'
-      : 'Not legitimately. Rockstar has not announced a public beta or early access. Anyone offering you a download today is offering you malware.'],
-    ['Which platforms is GTA 6 coming to?', 'PlayStation 5 and Xbox Series X|S. Rockstar has not announced a PC version.'],
-    ['What time does GTA 6 unlock?', 'Rockstar has not announced an exact unlock time. We update this page the moment it does.'],
-    ['Has the GTA 6 release date moved before?', `Yes, it has been rescheduled before. This page follows the current date from Rockstar and Take-Two announcements and shows when we last verified it (${RELEASE.verified}).`],
-  ];
-  const ld = [
-    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-    crumbs([['Home', SITE + '/'], ['Is GTA 6 Out Yet?', SITE + '/is-gta-6-out-yet/']]),
-  ];
-  const latest = news.slice(0, 4);
-  const body = `<p class="crumbs"><a href="${SITE}/">Home</a> / Is GTA 6 out yet?</p>
-<h1>Is GTA 6 out yet?</h1>
-<p id="yn" class="yn ${isOut ? 'yes' : 'no'}" role="status">${isOut ? 'YES' : 'NO'}</p>
-<p class="lead" style="text-align:center">${isOut ? 'It is out. Your free time is not.' : `Launch is ${esc(pretty)}. Check back in ${daysLeft} day${plural}, or keep refreshing, we will not judge.`}</p>
-<div id="count" class="count" data-y="${Y}" data-m="${M}" data-d="${D}" aria-live="off">
-<div><b data-k="d">--</b><span>Days</span></div><div><b data-k="h">--</b><span>Hours</span></div><div><b data-k="m">--</b><span>Min</span></div><div><b data-k="s">--</b><span>Sec</span></div></div>
-<script>(function(){var e=document.getElementById('yn');if(!e)return;var t=Date.UTC(${Y},${M - 1},${D});function u(){var o=Date.now()>=t;e.textContent=o?'YES':'NO';e.className='yn '+(o?'yes':'no')}u();setInterval(u,30000)})();</script>
-<p class="mut small" style="text-align:center">Date last verified ${esc(RELEASE.verified)}. Details, platforms and the full FAQ: <a href="${SITE}/gta-6-release-date/">GTA 6 release date</a>.</p>
-<h2>Quick answers</h2>
-${faq.map(([q, a]) => `<details open><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
-${shareBar(`${SITE}/is-gta-6-out-yet/`, 'Is GTA 6 out yet? Short answer inside.')}
-${latest.length ? `<h2>Latest from the Wire</h2><ul class="list">${latest.map(newsCard).join('')}</ul>` : ''}
-<div style="margin-top:22px">${kofiBlock()}</div>`;
-  out('is-gta-6-out-yet/index.html', shell({
-  ogImage: existsSync(join(ROOT, 'public', 'og', 'is-out.png')) ? `${SITE}/og/is-out.png` : undefined,
-    title: `Is GTA 6 Out Yet? ${isOut ? 'Yes' : 'Not Yet'} - Live Answer & Countdown | Vice City Hub`,
-    description: isOut ? 'Yes, GTA 6 is out. Platforms, PC status and the quick answers.' : `Is GTA 6 out yet? No. It launches ${pretty} on PS5 and Xbox Series X|S. Live countdown and quick answers, updated when Rockstar moves the date.`,
-    path: 'is-gta-6-out-yet/', ld, body,
-  }));
-}
-
-// ---------------------------------------------------------------- release date page
-{
-  const [Y, M, D] = String(RELEASE.date).split('-').map(Number);
-  const pretty = longDate(`${RELEASE.date}T12:00:00Z`);
-  const faq = [
-    ['When is the GTA 6 release date?', `Grand Theft Auto VI is scheduled for ${pretty}, according to Rockstar Games and Take-Two Interactive.`],
-    ['What platforms is GTA 6 coming to?', 'PlayStation 5 and Xbox Series X|S.'],
-    ['Is GTA 6 coming to PC?', 'Rockstar has not announced a PC version. Anyone quoting a PC date is guessing.'],
-    ['What time does GTA 6 unlock on release day?', 'Rockstar has not announced an exact unlock time. We will update this page the moment it does.'],
-    ['Who are the main characters in GTA 6?', 'The leads are Jason and Lucia, a duo set in the state of Leonida and the neon-soaked Vice City.'],
-    ['Is Vice City Hub official?', 'No. Vice City Hub is an independent, fan-run site with a sarcasm problem. We are not affiliated with Rockstar Games or Take-Two.'],
-  ];
-  const ld = [
-    { '@context': 'https://schema.org', '@type': 'VideoGame', name: 'Grand Theft Auto VI', url: `${SITE}/gta-6-release-date/`, datePublished: RELEASE.date,
-      gamePlatform: ['PlayStation 5', 'Xbox Series X|S'], publisher: { '@type': 'Organization', name: 'Rockstar Games' }, genre: 'Action-adventure' },
-    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-    crumbs([['Home', SITE + '/'], ['GTA 6 Release Date', SITE + '/gta-6-release-date/']]),
-  ];
-  const latest = news.slice(0, 5);
-  const body = `<p class="crumbs"><a href="${SITE}/">Home</a> / GTA 6 release date</p>
-<h1>GTA 6 Release Date: ${esc(pretty)}</h1>
-<p class="lead">PlayStation 5 and Xbox Series X|S. No PC date. Your boss has not been told yet. Want the one-word version? <a href="${SITE}/is-gta-6-out-yet/">Is GTA 6 out yet?</a></p>
-<div id="count" class="count" data-y="${Y}" data-m="${M}" data-d="${D}" aria-live="off">
-<div><b data-k="d">--</b><span>Days</span></div><div><b data-k="h">--</b><span>Hours</span></div><div><b data-k="m">--</b><span>Min</span></div><div><b data-k="s">--</b><span>Sec</span></div></div>
-<noscript><p class="lead">Release day: ${esc(pretty)}.</p></noscript>
-<div class="card"><table class="spec"><tbody>
-<tr><td>Game</td><td>Grand Theft Auto VI</td></tr>
-<tr><td>Release date</td><td>${esc(pretty)}</td></tr>
-<tr><td>Platforms</td><td>PlayStation 5, Xbox Series X|S</td></tr>
-<tr><td>PC</td><td>Not announced</td></tr>
-<tr><td>Developer / publisher</td><td>Rockstar Games</td></tr>
-<tr><td>Setting</td><td>Leonida (Vice City)</td></tr>
-<tr><td>Leads</td><td>Jason and Lucia</td></tr>
-</tbody></table></div>
-<p class="mut small">Facts last verified on ${esc(RELEASE.verified)} against Rockstar and Take-Two announcements. Dates can move; we update this page when they do.</p>
-<h2>GTA 6 release date FAQ</h2>
-${faq.map(([q, a]) => `<details open><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
-${shareBar(`${SITE}/gta-6-release-date/`, `GTA 6 launches ${pretty}. Count the days with Vice City Hub.`)}
-${latest.length ? `<h2>Latest from the Wire</h2><ul class="list">${latest.map(newsCard).join('')}</ul>` : ''}
-<div style="margin-top:22px">${nlBlock('release-date')}${kofiBlock()}</div>`;
-  out('gta-6-release-date/index.html', shell({
-  ogImage: existsSync(join(ROOT, 'public', 'og', 'release.png')) ? `${SITE}/og/release.png` : undefined,
-    title: `GTA 6 Release Date: ${pretty} - Countdown, Platforms & FAQ | Vice City Hub`,
-    description: `GTA 6 launches ${pretty} on PS5 and Xbox Series X|S. Live countdown, platforms, PC status and answers to the questions everyone keeps asking.`,
-    path: 'gta-6-release-date/', ld, body,
-  }));
-}
-
 // ---------------------------------------------------------------- supporters / hall of fame
 async function wall() {
   try {
@@ -276,15 +182,11 @@ ${ag.length ? `<ul class="list">${ag.map((a) => `<li class="card"><b style="colo
   const blurbs = {
     news: 'Live feed of GTA VI news, rumors and leaks.',
     archive: 'Every story we have published, one page each.',
-    date: 'Countdown, platforms and the FAQ.',
-    isout: 'The one-word answer.',
     document: 'Every car, bike and boat in one searchable database.',
     guides: 'Walkthroughs, Easter eggs, collectibles, tips, cheats, safe codes and glitches. Spoiler-shielded.',
     investigations: 'Unsolved GTA VI mysteries on a shared evidence board with red strings, annotations and verification tags.',
-    realestate: 'Properties in Dynasty 8.',
     community: 'Forum, streams, podcasts and listings by the community.',
     rp: 'GTA RP servers, jobs, factions and mods.',
-  highlights: 'Screenshots and short clips posted by signed-in players, plus auto-drops from the Hub Restream.',
     market: 'Merch and the Hub store.',
     agents: 'Machine-readable API, MCP server and docs for AI agents.',
     wall: 'Supporters and the Agent Hall of Fame.',
@@ -400,8 +302,6 @@ ${items}
   const urls = [];
   const add = (loc, lastmod, freq, prio) => urls.push({ loc, lastmod, freq, prio });
   for (const p of cfg.pages.filter((p) => p.index)) add(`${SITE}/${p.file}`, day(ISO), p.freq, p.priority);
-  add(`${SITE}/gta-6-release-date/`, day(ISO), 'daily', '0.9');
-add(`${SITE}/is-gta-6-out-yet/`, day(ISO), 'daily', '0.9');
   add(`${SITE}/n/`, day(news[0]?.published_at || ISO), 'daily', '0.8');
   add(`${SITE}/supporters/`, day(ISO), 'daily', '0.4');
   add(`${SITE}/map/`, day(ISO), 'weekly', '0.4');
@@ -411,5 +311,5 @@ add(`${SITE}/is-gta-6-out-yet/`, day(ISO), 'daily', '0.9');
   out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url>\n    <loc>${xml(u.loc)}</loc>\n    <lastmod>${u.lastmod}</lastmod>\n    <changefreq>${u.freq}</changefreq>\n    <priority>${u.prio}</priority>\n  </url>`).join('\n')}\n</urlset>\n`);
   const liveIds = new Set(live.map((n) => String(n.id)));
   const fromArchive = news.filter((n) => !liveIds.has(String(n.id))).length;
-  console.log(`[seo] ${stats.news} news pages (${stats.news - fromArchive} live, ${fromArchive} from the archive) · release page · supporters · RSS · ${urls.length} sitemap URLs`);
+  console.log(`[seo] ${stats.news} news pages (${stats.news - fromArchive} live, ${fromArchive} from the archive) · supporters · RSS · ${urls.length} sitemap URLs`);
 }

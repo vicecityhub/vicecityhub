@@ -5,7 +5,6 @@ module.exports = {
 		'./index.html',
 		'./news.html',
 		'./market.html',
-		'./realestate.html',
 		'./document.html',
 		'./src/**/*.{js,ts,jsx,tsx}',
 	],

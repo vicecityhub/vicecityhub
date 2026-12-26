@@ -187,11 +187,10 @@ const STORY = fs.readdirSync(path.join(DIST, 'n')).filter((d) => /^\d+-/.test(d)
 
 const SECTIONS = [
   ['/vicecityhub/document.html', 'React'], ['/vicecityhub/guides.html', 'React'], ['/vicecityhub/community.html', 'React'], ['/vicecityhub/market.html', 'React'],
-  ['/vicecityhub/realestate.html', 'React'], ['/vicecityhub/rp.html', 'React'], ['/vicecityhub/agents.html', 'React'],
-  ['/vicecityhub/highlights.html', 'React'], ['/vicecityhub/index.html', 'React'], ['/vicecityhub/news.html', 'React'],
+  ['/vicecityhub/rp.html', 'React'], ['/vicecityhub/agents.html', 'React'],
+  ['/vicecityhub/index.html', 'React'], ['/vicecityhub/news.html', 'React'],
   ['/vicecityhub/n/', 'static'], ...(STORY ? [[`/vicecityhub/n/${STORY}/`, 'static']] : []),
-  ['/vicecityhub/gta-6-release-date/', 'static'],
-  ['/vicecityhub/supporters/', 'static'], ['/vicecityhub/alley/', 'static'], ['/vicecityhub/is-gta-6-out-yet/', 'static'],
+  ['/vicecityhub/supporters/', 'static'], ['/vicecityhub/alley/', 'static'],
   ['/vicecityhub/news.html', 'React'],
 ];
 
@@ -473,7 +472,7 @@ async function scenarioKillSwitch(browser) {
  * opened its neighbour, so two panels were drawn on top of each other. Whatever opens a menu, only one may be visible.
  */
 async function scenarioMenu(browser) {
-  const PAGES = [['React', 'document.html'], ['React', 'guides.html'], ['static', 'is-gta-6-out-yet/'], ['static', 'n/']];
+  const PAGES = [['React', 'document.html'], ['React', 'guides.html'], ['static', 'supporters/'], ['static', 'n/']];
   const shown = (page) => page.$$eval('button[aria-haspopup="true"]', (bs) => bs.filter((b) => {
     const panel = b.nextElementSibling;
     return panel && getComputedStyle(panel).display !== 'none' && panel.getBoundingClientRect().height > 0;
@@ -605,7 +604,7 @@ async function scenarioMenu(browser) {
 // The sitewide header used to wrap into two rows at 360 px (the logo is 237 px wide), the static pages scrolled sideways at
 // 340 px and below, and a few pages (home at 320 px, the agent API page everywhere) were wider than the screen.
 async function scenarioPhoneLayout(browser) {
-  const PAGES = [['React', 'index.html'], ['React', 'guides.html'], ['React', 'realestate.html'], ['static', 'is-gta-6-out-yet/'], ['static', 'alley/']];
+  const PAGES = [['React', 'index.html'], ['React', 'guides.html'], ['React', 'agents.html'], ['static', 'supporters/'], ['static', 'alley/']];
   for (const width of [320, 360, 375, 412]) {
     const ctx = await newContext(browser, { mobile: true, width });
     for (const [kind, p] of PAGES) {

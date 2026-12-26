@@ -70,8 +70,7 @@ const nDir = fs.existsSync(path.join(distDir, 'n'))
   : null;
 const PAGES = [
   'index.html', 'guides.html', 'rp.html', 'market.html', 'news.html', 'agents.html', 'community.html', 'document.html',
-  'realestate.html', 'highlights.html', 'post.html', 'profile.html', 'supporters/', 'map/', 'alley/', 'gta-6-release-date/',
-  'is-gta-6-out-yet/', nDir ? `n/${nDir}/` : null,
+  'post.html', 'profile.html', 'supporters/', 'map/', 'alley/', nDir ? `n/${nDir}/` : null,
 ].filter((p) => p && (p.endsWith('/') ? fs.existsSync(path.join(distDir, p, 'index.html')) : fs.existsSync(path.join(distDir, p))))
   .filter((p) => !only || only.some((o) => p.includes(o)));
 const WIDTHS = quick ? [390, 1280] : [390, 820, 1024, 1280];

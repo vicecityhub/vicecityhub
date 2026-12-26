@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { renderTsx } from './helpers/renderTsx.mjs';
 
-const PAGES = ['home', 'news', 'market', 'realestate', 'document', 'guides', 'community', 'profile', 'rp', 'agents', 'highlights'];
+const PAGES = ['home', 'news', 'market', 'document', 'guides', 'community', 'profile', 'rp', 'agents'];
 
 const shell = (page) => renderTsx('src/components/Layout.tsx', { activePage: page }, 'CHILD-MARKER');
 

@@ -7,7 +7,6 @@ const SITEMAP_LINKS: SitemapLink[] = [
   { href: './index.html', icon: '🎬', label: 'Home & Media' },
   { href: './news.html', icon: '📡', label: 'The Wire News' },
   { href: './market.html', icon: '💰', label: 'Web3 Market' },
-  { href: './realestate.html', icon: '🏢', label: 'Dynasty 8 ROI' },
   { href: './document.html', icon: '🚗', label: 'Vehicles' },
   { href: './guides.html', icon: '📖', label: 'Guides & Eggs' },
   { href: './agents.html', icon: '🤖', label: 'Agent Gateway' },

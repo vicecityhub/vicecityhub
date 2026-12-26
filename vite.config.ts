@@ -21,7 +21,6 @@ export default defineConfig({
         main:          path.resolve(__dirname, 'index.html'),
         news:          path.resolve(__dirname, 'news.html'),
         market:        path.resolve(__dirname, 'market.html'),
-        realestate:    path.resolve(__dirname, 'realestate.html'),
         document:      path.resolve(__dirname, 'document.html'),
         guides:        path.resolve(__dirname, 'guides.html'),
         investigations: path.resolve(__dirname, 'investigations.html'),
@@ -31,7 +30,6 @@ export default defineConfig({
         resetPassword: path.resolve(__dirname, 'reset-password.html'),
         rp:            path.resolve(__dirname, 'rp.html'),
         agents:        path.resolve(__dirname, 'agents.html'),
-        highlights:    path.resolve(__dirname, 'highlights.html'),
       },
       output: {
         // Chunk splitting для оптимизации загрузки

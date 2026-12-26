@@ -93,8 +93,11 @@ check('data/donate.json present', existsSync(join(DIST, 'data/donate.json')) && 
 // 4. sitemap & robots sanity
 const sm = read('sitemap.xml');
 check('sitemap lists agents.html', sm.includes('/agents.html'));
-check('sitemap lists highlights.html', sm.includes('/highlights.html'));
-check('highlights.html: H1 + canonical', read('highlights.html').includes('<h1') && read('highlights.html').includes('rel=\"canonical\"'));
+// Sections the owner removed on 2026-12-23 (GTA 6 Date, Is It Out Yet?, Dynasty 8, Highlights): they must not come back by accident
+for (const gone of ['highlights.html', 'realestate.html', 'gta-6-release-date/index.html', 'is-gta-6-out-yet/index.html'])
+  check(`removed page is not in dist: ${gone}`, !existsSync(join(DIST, gone)));
+check('sitemap has no removed pages', !/highlights\.html|realestate\.html|gta-6-release-date|is-gta-6-out-yet/.test(sm));
+check('llms.txt has no removed pages', !/highlights\.html|realestate\.html|gta-6-release-date|is-gta-6-out-yet/.test(read('llms.txt')));
 
 // Guides & Easter Eggs: one page, data validated, every entry reachable for crawlers, and no source address leaks into the build
 check('sitemap lists guides.html', sm.includes('/guides.html'));

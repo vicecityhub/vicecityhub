@@ -106,25 +106,11 @@ const HUB_PAGES = [
     section: "community",
   },
   {
-    title: "Highlights",
-    url: `${HUB_BASE_URL}/highlights.html`,
-    description:
-      "Screenshots and short GTA clips posted by Hub players plus live Restream drops.",
-    section: "highlights",
-  },
-  {
     title: "Leonida Database",
     url: `${HUB_BASE_URL}/document.html`,
     description:
       "Interactive database of confirmed GTA VI vehicles filterable by class, maker, and status.",
     section: "vehicles",
-  },
-  {
-    title: "Vice City Real Estate",
-    url: `${HUB_BASE_URL}/realestate.html`,
-    description:
-      "Leonida and Vice City virtual real estate showcase and listings.",
-    section: "realestate",
   },
   {
     title: "Guides & Easter Eggs",
@@ -595,7 +581,8 @@ function localClassifyQuery(query: string, matches: HubMatch[]): Record<string, 
     topicCluster = "GTA VI News & Release";
   } else if (/vehicle|car|leonida|real estate|house|машин|недвиж/.test(q)) {
     intent = "general_info";
-    hubSection = /real estate|house|недвиж/.test(q) ? "realestate.html" : "document.html";
+    // The Hub has no real-estate page any more (Dynasty 8 was removed); questions about property go to the guides.
+    hubSection = /real estate|house|недвиж/.test(q) ? "guides.html" : "document.html";
     topicCluster = "Leonida Vehicles & Property";
   } else if (matches[0]?.type === "news") {
     intent = "news_gta6";
@@ -658,7 +645,7 @@ async function classifyQuery(
   const prompt = `Classify this user request from Vice City Hub (https://vicecityhub.github.io/vicecityhub/) into JSON:
 "${query}"
 Use American English for topicCluster, painPoint, suggestedAction, summary. Detect ISO language in "language".
-Valid hubSection: index.html, news.html, rp.html, market.html, agents.html, community.html, document.html, realestate.html, guides.html (game guides: cheats, safe codes, glitches, tips, Easter eggs, collectibles, walkthroughs).
+Valid hubSection: index.html, news.html, rp.html, market.html, agents.html, community.html, document.html, guides.html (game guides: cheats, safe codes, glitches, tips, Easter eggs, collectibles, walkthroughs).
 Valid intent: rp_navigation, market_order, news_gta6, agent_api, account_bug, modding_help, general_info.
 Valid urgency: low, medium, high.
 Valid sentiment: positive, neutral, frustrated.`;
@@ -1021,7 +1008,7 @@ serve(async (req) => {
 
     const hubContext = `VICE CITY HUB LIVE CONTEXT:
 Site: ${HUB_BASE_URL}/
-Pages: Home (index.html), News — The Wire (news.html), RP Hub (rp.html), Market (market.html), Agent Gateway (agents.html), Community (community.html), Highlights (highlights.html), Leonida Database (document.html), Real Estate (realestate.html), Guides & Easter Eggs — walkthroughs, side quests, Easter eggs, collectibles, tips, cheat codes, safe codes, glitch status (guides.html).
+Pages: Home (index.html), News — The Wire (news.html), RP Hub (rp.html), Market (market.html), Agent Gateway (agents.html), Community (community.html), Leonida Database (document.html), Guides & Easter Eggs — walkthroughs, side quests, Easter eggs, collectibles, tips, cheat codes, safe codes, glitch status (guides.html).
 Agent API: https://lpglkglhjdqnktybksth.supabase.co/functions/v1/agent-api/v1 (REST + MCP JSON-RPC 2.0, default caps $100/order, $250/day).
 Market Payments: Printful merch (merchv:... variant SKUs), Web3 domains, RP store plans via PayPal or USDC (Base/Solana).
 Support email: vicecityhub@proton.me.

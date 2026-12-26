@@ -20,7 +20,7 @@ try {
     if (!m[1].startsWith(SITE + '/') || /\.(json|txt|xml)$/.test(m[1])) continue;
     if (new Date(m[2]).getTime() >= cutoff) fresh.push(m[1].replace(/&amp;/g, '&'));
   }
-  const urlList = [...new Set([`${SITE}/`, `${SITE}/n/`, `${SITE}/gta-6-release-date/`, ...fresh])].slice(0, 100);
+  const urlList = [...new Set([`${SITE}/`, `${SITE}/n/`, ...fresh])].slice(0, 100);
   const res = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },

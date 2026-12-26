@@ -1,10 +1,10 @@
-// Open Graph share cards (1200x630 PNG) in the Hub look: one per news item + release-date and "Is GTA 6 out yet?" cards.
-// Output: public/og/<news id>.png, public/og/release.png, public/og/is-out.png
+// Open Graph share cards (1200x630 PNG) in the Hub look: one per news item.
+// Output: public/og/<news id>.png
 // Run order: gen-agent-surface (writes public/data/news.json) -> gen-og -> gen-seo-pages (links the cards in og:image / twitter:image).
 // Needs @resvg/resvg-js and scripts/fonts/Rajdhani-Bold.ttf (SIL OFL). If either is missing the step is skipped and pages keep their old image.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, RELEASE, esc, longDate } from './lib/seo.mjs';
+import { ROOT, esc } from './lib/seo.mjs';
 
 let Resvg;
 try { ({ Resvg } = await import('@resvg/resvg-js')); } catch { console.log('[og] @resvg/resvg-js not installed - skipping share cards'); process.exit(0); }
@@ -112,7 +112,4 @@ for (const n of news) {
   if (!n.id || !n.title) continue;
   save(`${n.id}.png`, card({ kicker: n.category || 'News', title: n.title, heat: Number(n.stars) || 0, tint: TINT[n.category] || '#FF00FF', right: shortDate(n.published_at) }));
 }
-const pretty = longDate(`${RELEASE.date}T12:00:00Z`);
-save('release.png', card({ kicker: 'Release date', title: `GTA 6 launches ${pretty}`, sub: 'PlayStation 5 and Xbox Series X|S', tint: '#00FFFF', right: 'Countdown' }));
-save('is-out.png', card({ kicker: 'Live answer', title: 'Is GTA 6 out yet?', sub: `Short answer, countdown and the facts. Launch: ${pretty}`, tint: '#FF2D95', right: 'Updated daily' }));
-console.log(`[og] ${news.length + 2} share cards (${written} written, ${kept} unchanged)`);
+console.log(`[og] ${news.length} share cards (${written} written, ${kept} unchanged)`);
