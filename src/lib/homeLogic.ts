@@ -32,6 +32,15 @@ export function cardsForTab(cards: MediaCard[], tab: MediaType): MediaCard[] {
   return cards.filter(c => c.type === tab);
 }
 
+/**
+ * The streamer layout (avatar, "Content Creator", YouTube / Twitch buttons) is for channel cards of the
+ * Streamers tab. A card of that tab that carries a video (`youtube_id`) is a video card: it gets the
+ * same player layout as trailers, podcasts and fan videos.
+ */
+export function usesStreamerLayout(card: Pick<MediaCard, 'youtube_id'>, isStreamerTab: boolean): boolean {
+  return isStreamerTab && !card.youtube_id?.trim();
+}
+
 export function mediaFormFromCard(card: MediaCard): MediaForm {
   return {
     title: card.title,

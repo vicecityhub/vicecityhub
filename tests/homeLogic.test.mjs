@@ -5,6 +5,7 @@ import {
   EMPTY_MEDIA_FORM,
   mediaTabLabel,
   cardsForTab,
+  usesStreamerLayout,
   mediaFormFromCard,
   buildMediaPayload,
   isCardOwner,
@@ -26,6 +27,20 @@ test('cardsForTab keeps order and filters by type', () => {
   const cards = [card({ id: 1 }), card({ id: 2, type: 'podcast' }), card({ id: 3 })];
   assert.deepEqual(cardsForTab(cards, 'trailer').map(c => c.id), [1, 3]);
   assert.deepEqual(cardsForTab(cards, 'reel'), []);
+});
+
+test('usesStreamerLayout: channel cards keep the streamer layout, a Streamers card with a video is a video card', () => {
+  // channel card (no video) in the Streamers tab -> avatar layout
+  assert.equal(usesStreamerLayout(card({ type: 'streamer' }), true), true);
+  // blank / whitespace youtube_id is "no video"
+  assert.equal(usesStreamerLayout(card({ type: 'streamer', youtube_id: '' }), true), true);
+  assert.equal(usesStreamerLayout(card({ type: 'streamer', youtube_id: '   ' }), true), true);
+  // a video in the Streamers tab -> player layout
+  assert.equal(usesStreamerLayout(card({ type: 'streamer', youtube_id: 'jGT9JUswpoQ' }), true), false);
+  // other tabs never use the streamer layout, with or without a video
+  assert.equal(usesStreamerLayout(card({ type: 'trailer' }), false), false);
+  assert.equal(usesStreamerLayout(card({ type: 'trailer', youtube_id: 'QdBZY2fkU-0' }), false), false);
+  assert.equal(usesStreamerLayout(card({ type: 'reel' }), false), false);
 });
 
 test('mediaFormFromCard turns nulls into empty strings', () => {

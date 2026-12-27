@@ -1,6 +1,7 @@
 import React from 'react';
 import { ExternalLink, Pencil, Play, Trash2 } from 'lucide-react';
 import YouTubePlayer from '../YouTubePlayer';
+import { usesStreamerLayout } from '../../lib/homeLogic';
 import type { MediaCard } from '../../lib/homeLogic';
 
 const CARD_CLASS = 'snap-start [scroll-snap-stop:always] flex-shrink-0 w-[calc(100vw-48px)] sm:w-[360px] glass-card overflow-hidden group flex flex-col justify-between relative';
@@ -84,7 +85,7 @@ function StreamerCard({ card }: { card: MediaCard }) {
   );
 }
 
-/** Standard card for trailers, podcasts and reels: YouTube player, thumbnail or placeholder. */
+/** Standard card for trailers, podcasts, reels and videos in the Streamers tab: YouTube player, thumbnail or placeholder. */
 function StandardCard({ card }: { card: MediaCard }) {
   return (
     <>
@@ -118,7 +119,7 @@ function StandardCard({ card }: { card: MediaCard }) {
 
 interface MediaCardItemProps {
   card: MediaCard;
-  /** The streamer layout applies to every card of the active tab. */
+  /** The streamer layout applies to the cards of the active tab, except those that carry a video. */
   isStreamerTab: boolean;
   isOwner: boolean;
   onEdit: () => void;
@@ -130,8 +131,8 @@ export function MediaCardItem({ card, isStreamerTab, isOwner, onEdit, onDelete }
     <div className={CARD_CLASS}>
       {/* Owner controls */}
       {isOwner && <OwnerControls onEdit={onEdit} onDelete={onDelete} />}
-      {isStreamerTab ? <StreamerCard card={card} /> : (
-        /* Standard card — trailers, podcasts, reels */
+      {usesStreamerLayout(card, isStreamerTab) ? <StreamerCard card={card} /> : (
+        /* Standard card — trailers, podcasts, reels, and a video card in the Streamers tab */
         <StandardCard card={card} />
       )}
     </div>
