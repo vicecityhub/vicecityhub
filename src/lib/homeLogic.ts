@@ -2,9 +2,13 @@
 
 // ---------- community media cards
 
-export type MediaType = 'trailer' | 'podcast' | 'streamer' | 'reel';
+export type MediaType = 'streamer' | 'reel' | 'podcast';
 
-export const MEDIA_TABS: readonly MediaType[] = ['trailer', 'podcast', 'streamer', 'reel'];
+/**
+ * Tab order of "Community Media" (owner decision 2026-12-28): Streamers, Fan Videos, Podcasts; Streamers opens first.
+ * There is no Trailers tab any more: rows of any other type (a leftover 'trailer') are shown in no tab.
+ */
+export const MEDIA_TABS: readonly MediaType[] = ['streamer', 'reel', 'podcast'];
 
 export interface MediaCard {
   id: number;
@@ -25,7 +29,7 @@ export interface MediaForm { title: string; description: string; youtube_id: str
 export const EMPTY_MEDIA_FORM: MediaForm = { title: '', description: '', youtube_id: '', external_url: '' };
 
 export function mediaTabLabel(tab: MediaType): string {
-  return tab === 'trailer' ? 'Trailers' : tab === 'podcast' ? 'Podcasts' : tab === 'streamer' ? 'Streamers' : 'Fan Videos';
+  return tab === 'podcast' ? 'Podcasts' : tab === 'streamer' ? 'Streamers' : 'Fan Videos';
 }
 
 export function cardsForTab(cards: MediaCard[], tab: MediaType): MediaCard[] {
@@ -35,7 +39,7 @@ export function cardsForTab(cards: MediaCard[], tab: MediaType): MediaCard[] {
 /**
  * The streamer layout (avatar, "Content Creator", YouTube / Twitch buttons) is for channel cards of the
  * Streamers tab. A card of that tab that carries a video (`youtube_id`) is a video card: it gets the
- * same player layout as trailers, podcasts and fan videos.
+ * same player layout as podcasts and fan videos.
  */
 export function usesStreamerLayout(card: Pick<MediaCard, 'youtube_id'>, isStreamerTab: boolean): boolean {
   return isStreamerTab && !card.youtube_id?.trim();

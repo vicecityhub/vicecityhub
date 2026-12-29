@@ -54,7 +54,7 @@ export function CommunityMedia({ session }: { session: any }) {
           Community <span className="text-neonCyan">Media</span>
         </h2>
         <span className="text-micro font-bold text-gray-500 tracking-widest uppercase ml-auto hidden sm:inline">
-          Trailers &amp; Creators
+          Creators &amp; Fans
         </span>
         {isLoggedIn && (
           <button

@@ -85,7 +85,7 @@ function StreamerCard({ card }: { card: MediaCard }) {
   );
 }
 
-/** Standard card for trailers, podcasts, reels and videos in the Streamers tab: YouTube player, thumbnail or placeholder. */
+/** Standard card for podcasts, fan videos (reels) and videos in the Streamers tab: YouTube player, thumbnail or placeholder. */
 function StandardCard({ card }: { card: MediaCard }) {
   return (
     <>
@@ -132,7 +132,7 @@ export function MediaCardItem({ card, isStreamerTab, isOwner, onEdit, onDelete }
       {/* Owner controls */}
       {isOwner && <OwnerControls onEdit={onEdit} onDelete={onDelete} />}
       {usesStreamerLayout(card, isStreamerTab) ? <StreamerCard card={card} /> : (
-        /* Standard card — trailers, podcasts, reels, and a video card in the Streamers tab */
+        /* Standard card: podcasts, fan videos, and a video card in the Streamers tab */
         <StandardCard card={card} />
       )}
     </div>

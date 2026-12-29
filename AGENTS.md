@@ -12,5 +12,6 @@
 
 - LIVE-плашки баннера стримов на главной: Edge Function `supabase/functions/stream-status` (`--no-verify-jwt`; секреты `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `YOUTUBE_API_KEY` только в Supabase, не в файлах), клиент `src/lib/streamStatus.ts`. Правила, квоты, проверка: `docs/STREAM-STATUS.md`. Правишь функцию: задеплой её (репозиторий и продакшен должны совпадать).
 - **Удалённые разделы (решение владельца 2026-12-23): «GTA 6 Date», «Is It Out Yet?», Dynasty 8 (`realestate.html`) и Highlights.** Не возвращать и не делать похожих без прямой просьбы владельца (причины и что сделано с базой: `docs/decisions/ADR-0007-remove-date-dynasty8-highlights.md`). Стерегут `tests/removedSections.test.mjs` и `scripts/verify-dist.mjs`.
+- **Главная, Community Media (решение владельца 2026-12-28): вкладки «Trailers» нет.** Порядок вкладок: Streamers, Fan Videos, Podcasts; первой открывается Streamers. Не возвращать без прямой просьбы владельца; стережёт `tests/homeLogic.test.mjs`. Строки `media_cards` с `type='trailer'` удалены (откат: `supabase/27_media_cards_remove_trailers.sql`).
 
 Память проекта и Repowise: `docs/REPOWISE.md`. Решения (ADR): `docs/decisions/`.

@@ -37,7 +37,7 @@ export function MediaComposerModal({ composer, activeTab }: { composer: MediaCar
               onChange={e => updateForm({ title: e.target.value })}
               maxLength={120}
               className={INPUT_CLASS}
-              placeholder="GTA VI — Official Trailer 4"
+              placeholder="Your channel, video or podcast"
             />
           </div>
           <div>

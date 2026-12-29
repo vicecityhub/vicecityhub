@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { supa } from '../../lib/SupabaseClient';
-import { EMPTY_MEDIA_FORM, buildMediaPayload, mediaFormFromCard } from '../../lib/homeLogic';
+import { EMPTY_MEDIA_FORM, MEDIA_TABS, buildMediaPayload, mediaFormFromCard } from '../../lib/homeLogic';
 import type { MediaCard, MediaForm, MediaType } from '../../lib/homeLogic';
 
 /** Community media: the `media_cards` list, the active tab and the add/edit composer. */
 export function useMediaCards(session: any) {
-  const [activeTab, setActiveTab] = useState<MediaType>('trailer');
+  const [activeTab, setActiveTab] = useState<MediaType>(MEDIA_TABS[0]);
   const [cards, setCards] = useState<MediaCard[]>([]);
   const [loading, setLoading] = useState(true);
 
