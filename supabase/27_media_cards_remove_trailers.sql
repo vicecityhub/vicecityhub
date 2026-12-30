@@ -14,8 +14,9 @@ where type = 'trailer'
   and author_id is null
   and id in (20, 21, 22, 35);
 
--- REVERT (puts the four rows back exactly as they were on 2026-12-29; run only on the owner's request, together with a revert of the code):
--- insert into public.media_cards
+-- REVERT (puts the four rows back exactly as they were on 2026-12-29; run only on the owner's request, together with a revert of the code).
+-- The id column is GENERATED ALWAYS, so the explicit ids need OVERRIDING SYSTEM VALUE (corrected 2026-12-30; the first version of this block lacked it):
+-- insert into public.media_cards overriding system value
 -- select * from jsonb_populate_recordset(null::public.media_cards, '[
 --   {"id":20,"type":"trailer","title":"GTA VI — Official Trailer 1","status":"approved","author_id":null,"is_pinned":true,"created_at":"2026-06-20T19:38:53.454536+00:00","sort_order":0,"twitch_url":null,"youtube_id":"QdBZY2fkU-0","description":"The first official trailer from Rockstar Games. 93M+ views in 24 hours.","external_url":"https://www.youtube.com/watch?v=QdBZY2fkU-0","thumbnail_url":null},
 --   {"id":21,"type":"trailer","title":"GTA VI — Official Trailer 2","status":"approved","author_id":null,"is_pinned":true,"created_at":"2026-06-20T19:38:53.454536+00:00","sort_order":1,"twitch_url":null,"youtube_id":"VQRLujxTm3c","description":"Vice City, USA. Jason and Lucia have always known the deck is stacked against them.","external_url":"https://www.youtube.com/watch?v=VQRLujxTm3c","thumbnail_url":null},
