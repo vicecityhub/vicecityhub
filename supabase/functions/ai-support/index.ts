@@ -119,6 +119,13 @@ const HUB_PAGES = [
       "GTA VI walkthroughs for every story mission, side quests, Easter eggs, collectibles, tips, cheat codes, safe codes and glitch patch status. Searchable and spoiler-flagged.",
     section: "guides",
   },
+  {
+    title: "Factions",
+    url: `${HUB_BASE_URL}/factions.html`,
+    description:
+      "Dossiers on the GTA VI gangs and crews: La Polilla Negra, Kingfishers, Kolt & Associates, M7, Final Chapter MC, San4San and more. Who they are, history, hideouts and secrets, behind a spoiler shield. Not the RP Hub's player factions.",
+    section: "factions",
+  },
 ];
 
 let hubCache: HubCache | null = null;
@@ -550,6 +557,20 @@ async function callGemini(
   return res.text;
 }
 
+/**
+ * GTA VI's own gangs and crews live on the Factions page; the RP Hub's player factions stay in the RP Hub, so a question that is plainly about
+ * roleplay servers or mods is left to the RP classifier below.
+ */
+const FACTION_NAME_RE =
+  /polilla|black moth|kingfisher|kolt (?:&|and) associates|\bm7\b|final chapter|san4san|sound4sound|ptt youngin|guardia brothers|brian heder|raul bautista|boobie ike|bautista crew|heder crew/;
+const STORY_GANG_RE = /gang|faction|cartel|crew|hideout|банд|картел|группиров|фракц/;
+function factionTopicCluster(q: string): string | null {
+  if (/\brp\b|fivem|roleplay|server|сервер|\bmods?\b|мод/.test(q)) return null;
+  if (FACTION_NAME_RE.test(q)) return "GTA VI Factions";
+  if (/gta|гта|leonida|леонид|vice city/.test(q) && STORY_GANG_RE.test(q)) return "GTA VI Factions";
+  return null;
+}
+
 function localClassifyQuery(query: string, matches: HubMatch[]): Record<string, unknown> {
   const q = query.toLowerCase();
   const hasCyrillic = /[а-яё]/i.test(query);
@@ -558,11 +579,17 @@ function localClassifyQuery(query: string, matches: HubMatch[]): Record<string, 
   let hubSection = "index.html";
   let topicCluster = "General Hub Inquiry";
   const guideCluster = guideTopicCluster(query);
+  const factionCluster = factionTopicCluster(q);
   if (guideCluster) {
     // cheats, safe codes, glitches, Easter eggs, walkthroughs: checked first because words such as "police" or "mod" also appear in them
     intent = "general_info";
     hubSection = "guides.html";
     topicCluster = guideCluster;
+  } else if (factionCluster) {
+    // the game's gangs and crews: checked before the RP branch, which would take every "gang" or "faction" for a FiveM server question
+    intent = "general_info";
+    hubSection = "factions.html";
+    topicCluster = factionCluster;
   } else if (/rp|fivem|server|сервер|фракц|faction|police|lspd|gang|job|mod|мод/.test(q)) {
     intent = /mod|мод/.test(q) ? "modding_help" : "rp_navigation";
     hubSection = "rp.html";
@@ -645,7 +672,7 @@ async function classifyQuery(
   const prompt = `Classify this user request from Vice City Hub (https://vicecityhub.github.io/vicecityhub/) into JSON:
 "${query}"
 Use American English for topicCluster, painPoint, suggestedAction, summary. Detect ISO language in "language".
-Valid hubSection: index.html, news.html, rp.html, market.html, agents.html, community.html, document.html, guides.html (game guides: cheats, safe codes, glitches, tips, Easter eggs, collectibles, walkthroughs).
+Valid hubSection: index.html, news.html, rp.html, market.html, agents.html, community.html, document.html, guides.html (game guides: cheats, safe codes, glitches, tips, Easter eggs, collectibles, walkthroughs), factions.html (the GTA VI gangs and crews: who they are, history, hideouts, secrets; not the RP Hub's player factions).
 Valid intent: rp_navigation, market_order, news_gta6, agent_api, account_bug, modding_help, general_info.
 Valid urgency: low, medium, high.
 Valid sentiment: positive, neutral, frustrated.`;
@@ -1008,7 +1035,7 @@ serve(async (req) => {
 
     const hubContext = `VICE CITY HUB LIVE CONTEXT:
 Site: ${HUB_BASE_URL}/
-Pages: Home (index.html), News — The Wire (news.html), RP Hub (rp.html), Market (market.html), Agent Gateway (agents.html), Community (community.html), Leonida Database (document.html), Guides & Easter Eggs — walkthroughs, side quests, Easter eggs, collectibles, tips, cheat codes, safe codes, glitch status (guides.html).
+Pages: Home (index.html), News — The Wire (news.html), RP Hub (rp.html), Market (market.html), Agent Gateway (agents.html), Community (community.html), Leonida Database (document.html), Guides & Easter Eggs — walkthroughs, side quests, Easter eggs, collectibles, tips, cheat codes, safe codes, glitch status (guides.html), Factions — dossiers on the GTA VI gangs and crews (La Polilla Negra, Kingfishers, Kolt & Associates, M7, Final Chapter MC, San4San, PTT Youngin$, The Guardia Brothers, Brian Heder's Crew, Raul Bautista's Crew, Boobie Ike's Empire, Other Criminals): who they are, history, hideouts, secrets, spoiler shield; not the RP Hub's player factions (factions.html).
 Agent API: https://lpglkglhjdqnktybksth.supabase.co/functions/v1/agent-api/v1 (REST + MCP JSON-RPC 2.0, default caps $100/order, $250/day).
 Market Payments: Printful merch (merchv:... variant SKUs), Web3 domains, RP store plans via PayPal or USDC (Base/Solana).
 Support email: vicecityhub@proton.me.

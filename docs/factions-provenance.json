@@ -1,0 +1,176 @@
+{
+  "updated": "2027-01-02",
+  "note": "Audit trail for src/data/factions.json. Never deployed: scripts/verify-dist.mjs fails if any of these addresses appears in dist/. Facts were gathered from these pages and rewritten in our own words; a claim that rests on one outlet is worded 'one guide' or 'one wiki' on the page. Photo wishes feed the report to the owner (which picture each faction still wants).",
+  "entries": {
+    "la-polilla-negra": {
+      "name": "La Polilla Negra",
+      "checked": "2026-12-28",
+      "confidence": "high",
+      "sources": [
+        { "name": "Gfinity", "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide" },
+        { "name": "Playday", "url": "https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/" },
+        { "name": "AllThings.how", "url": "https://allthings.how/gta-6-gangs-list/" },
+        { "name": "Timesaver", "url": "https://timesaver.gg/blog/gta-6-gangs" },
+        { "name": "KeenGamer robbery locations", "url": "https://www.keengamer.com/articles/guides/gta-6-all-la-polilla-negra-robbery-locations-safe-codes-and-loot/" },
+        { "name": "KeenGamer Watson Bay Safehouse", "url": "https://www.keengamer.com/articles/guides/gta-6-watson-bay-safehouse-walkthrough-safe-code-vf-g1-and-kamacho/" },
+        { "name": "GamingProMax VF-G1 and Kamacho", "url": "https://gamingpromax.com/gta-6-la-polilla-negra-vf-g1-black-moth-kamacho/" },
+        { "name": "GameGuides La Polilla Negra", "url": "https://www.gamerguides.com/grand-theft-auto-vi/maps/state-of-leonida/la-polilla-negra" },
+        { "name": "KeenGamer Cartel Heist", "url": "https://www.keengamer.com/articles/guides/gta-6-cartel-heist-walkthrough-how-to-get-the-perfect-heist-and-save-nicole/" },
+        { "name": "The Games Wiki Cartel Heist", "url": "https://thegameswiki.com/gta6/wiki/the-cartel-heist" },
+        { "name": "The Games Wiki gangs", "url": "https://thegameswiki.com/gta6/wiki/gangs-and-factions" }
+      ],
+      "caveats": "No source names a leader, a founding year or explains the moth; no source places a shrine in either hideout (the owner's picture is a concept image). The bank/cartel link and Nicole Park's cartel past rest on one AI-assisted wiki and are published as Unconfirmed.",
+      "photo": { "status": "supplied", "file": "factions/la-polilla-negra.webp" },
+      "photoOptional": "A second picture is welcome but not needed: the Palmer Fishing Warehouse on its island, or the Black Moth Kamacho in the safehouse garage (in-game, wide, no HUD)."
+    },
+    "kingfishers": {
+      "name": "Kingfishers",
+      "checked": "2026-12-28",
+      "confidence": "high",
+      "sources": [
+        { "name": "Gfinity", "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide" },
+        { "name": "Playday", "url": "https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/" },
+        { "name": "AllThings.how", "url": "https://allthings.how/gta-6-gangs-list/" },
+        { "name": "Timesaver", "url": "https://timesaver.gg/blog/gta-6-gangs" },
+        { "name": "KeenGamer Kingfishers robbery locations", "url": "https://www.keengamer.com/articles/guides/gta-6-all-kingfishers-robbery-locations-safe-code-and-loot/" },
+        { "name": "The Games Wiki gangs", "url": "https://thegameswiki.com/gta6/wiki/gangs-and-factions" }
+      ],
+      "caveats": "The Everglades reading and the Gone Fishing mission come from one AI-assisted wiki; the page words both as one wiki.",
+      "photo": { "status": "wanted", "wanted": "One wide in-game screenshot (16:9, at least 1280 px wide, no HUD): the Fishing Shacks on Wetman Bay or the Manatee Motel, ideally with the crowned-alligator emblem in frame.", "file": "factions/kingfishers.webp" }
+    },
+    "kolt-and-associates": {
+      "name": "Kolt & Associates",
+      "checked": "2026-12-28",
+      "confidence": "high",
+      "sources": [
+        { "name": "Gfinity", "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide" },
+        { "name": "Playday", "url": "https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/" },
+        { "name": "AllThings.how", "url": "https://allthings.how/gta-6-gangs-list/" },
+        { "name": "Timesaver", "url": "https://timesaver.gg/blog/gta-6-gangs" },
+        { "name": "The Games Wiki gangs", "url": "https://thegameswiki.com/gta6/wiki/gangs-and-factions" }
+      ],
+      "caveats": "No source gives a leader, names or a founding date.",
+      "photo": { "status": "wanted", "wanted": "One wide in-game screenshot (16:9, at least 1280 px wide, no HUD): Kingpin Bowling or the La Cascara Motel, daylight or neon night.", "file": "factions/kolt-and-associates.webp" }
+    },
+    "m7": {
+      "name": "M7",
+      "checked": "2026-12-28",
+      "confidence": "high",
+      "sources": [
+        { "name": "Gfinity", "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide" },
+        { "name": "Playday", "url": "https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/" },
+        { "name": "AllThings.how", "url": "https://allthings.how/gta-6-gangs-list/" },
+        { "name": "Timesaver", "url": "https://timesaver.gg/blog/gta-6-gangs" },
+        { "name": "GTA Wiki Terro", "url": "https://gta.wiki/w/Terro" },
+        { "name": "The Games Wiki gangs", "url": "https://thegameswiki.com/gta6/wiki/gangs-and-factions" }
+      ],
+      "caveats": "The Marabunta Grande link is the GTA wiki's reading. The details of South Leonida Real Estate follow the GTA wiki; the second wiki adds a few more beats that are not used.",
+      "photo": { "status": "wanted", "wanted": "One wide in-game screenshot (16:9, at least 1280 px wide, no HUD): the Nova Auto Junkyard and M7 compound in Hamlet, or Terro with the face tattoo visible.", "file": "factions/m7.webp" }
+    },
+    "final-chapter-mc": {
+      "name": "Final Chapter MC",
+      "checked": "2026-12-28",
+      "confidence": "high",
+      "sources": [
+        { "name": "Gfinity", "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide" },
+        { "name": "Playday", "url": "https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/" },
+        { "name": "AllThings.how", "url": "https://allthings.how/gta-6-gangs-list/" },
+        { "name": "Timesaver", "url": "https://timesaver.gg/blog/gta-6-gangs" },
+        { "name": "The Games Wiki gangs", "url": "https://thegameswiki.com/gta6/wiki/gangs-and-factions" }
+      ],
+      "caveats": "The 1982 date is read from a vest in an official screenshot (the source flags it as inferred). Devil's Dozen MC is a single player capture; published as a Rumor.",
+      "photo": { "status": "wanted", "wanted": "One wide in-game screenshot (16:9, at least 1280 px wide, no HUD): the Biker Hideout bar or Hog Stars Garage, ideally a vest with the 1982 patch in frame.", "file": "factions/final-chapter-mc.webp" }
+    },
+    "san4san": {
+      "name": "San4San",
+      "checked": "2026-12-28",
+      "confidence": "high",
+      "sources": [
+        { "name": "Gfinity", "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide" },
+        { "name": "Playday", "url": "https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/" },
+        { "name": "AllThings.how", "url": "https://allthings.how/gta-6-gangs-list/" },
+        { "name": "Timesaver", "url": "https://timesaver.gg/blog/gta-6-gangs" },
+        { "name": "The Games Wiki gangs", "url": "https://thegameswiki.com/gta6/wiki/gangs-and-factions" }
+      ],
+      "caveats": "The Boobie Ike debt and the Stockyard/Rockridge territory come from one AI-assisted wiki; the page words them as one wiki.",
+      "photo": { "status": "wanted", "wanted": "One wide in-game screenshot (16:9, at least 1280 px wide, no HUD): Sound4Sound Studio or JanJak's Garage in La Perle, neon night preferred.", "file": "factions/san4san.webp" }
+    },
+    "ptt-youngins": {
+      "name": "PTT Youngin$",
+      "checked": "2026-12-28",
+      "confidence": "high",
+      "sources": [
+        { "name": "Gfinity", "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide" },
+        { "name": "Playday", "url": "https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/" },
+        { "name": "AllThings.how", "url": "https://allthings.how/gta-6-gangs-list/" },
+        { "name": "Timesaver", "url": "https://timesaver.gg/blog/gta-6-gangs" },
+        { "name": "The Games Wiki gangs", "url": "https://thegameswiki.com/gta6/wiki/gangs-and-factions" }
+      ],
+      "caveats": "Sources disagree on when the Ultimate Edition bonus raid unlocks; the page says so.",
+      "photo": { "status": "wanted", "wanted": "One wide in-game screenshot (16:9, at least 1280 px wide, no HUD): the Kamar Devon Community Center or the Southside Trap House.", "file": "factions/ptt-youngins.webp" }
+    },
+    "guardia-brothers": {
+      "name": "The Guardia Brothers",
+      "checked": "2026-12-28",
+      "confidence": "high",
+      "sources": [
+        { "name": "Gfinity", "url": "https://www.gfinityesports.com/article/all-gangs-factions-in-gta-6-complete-enemy-guide" },
+        { "name": "Playday", "url": "https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/" },
+        { "name": "AllThings.how", "url": "https://allthings.how/gta-6-gangs-list/" },
+        { "name": "Timesaver", "url": "https://timesaver.gg/blog/gta-6-gangs" },
+        { "name": "The Games Wiki gangs", "url": "https://thegameswiki.com/gta6/wiki/gangs-and-factions" }
+      ],
+      "caveats": "No source names a patriarch or a founding year.",
+      "photo": { "status": "wanted", "wanted": "One wide in-game screenshot (16:9, at least 1280 px wide, no HUD): Casa Guardia in Little Cuba or the Saber Shipping Yard in Balsero.", "file": "factions/guardia-brothers.webp" }
+    },
+    "other-criminals": {
+      "name": "Other Criminals",
+      "checked": "2026-12-28",
+      "confidence": "medium",
+      "sources": [
+        { "name": "Playday", "url": "https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/" },
+        { "name": "Timesaver", "url": "https://timesaver.gg/blog/gta-6-gangs" },
+        { "name": "GameGuides Other Criminals", "url": "https://www.gamerguides.com/grand-theft-auto-vi/database/illegal-operations/other-criminals" }
+      ],
+      "caveats": "An earlier claim about a Dominican cartel at Vespucci Mansion and an ex-military group in Balsero rests on one search snippet and is NOT published. Only the 16 place names from the guide are listed, with no details.",
+      "photo": { "status": "wanted", "wanted": "One wide in-game screenshot (16:9, at least 1280 px wide, no HUD): one iconic independent operation, for example the Vespucci Mansion or the Mill Station Radar Base.", "file": "factions/other-criminals.webp" }
+    },
+    "heder-smuggling-crew": {
+      "name": "Brian Heder's Crew",
+      "checked": "2026-12-28",
+      "confidence": "high",
+      "sources": [
+        { "name": "Rockstar Games Brian page", "url": "https://www.rockstargames.com/VI/brian" },
+        { "name": "Giga character roundup", "url": "https://www.giga.de/games/gta-6-hinter-lucia-und-jason-verbirgt-sich-ein-ganzes-netz-aus-schmugglern-rappern-und-gangstern--01KS5JZJ9GAH244XV9EMC9K4XY" },
+        { "name": "The Games Wiki gangs", "url": "https://thegameswiki.com/gta6/wiki/gangs-and-factions" }
+      ],
+      "caveats": "Donnie as Brian's pilot and the Gone Fishing capture come from one AI-assisted wiki; the page words them as one wiki.",
+      "photo": { "status": "wanted", "wanted": "One wide in-game screenshot (16:9, at least 1280 px wide, no HUD): Brian's Boat Works and Marina in the Keys, daylight.", "file": "factions/heder-smuggling-crew.webp" }
+    },
+    "bautista-heist-crew": {
+      "name": "Raul Bautista's Crew",
+      "checked": "2026-12-28",
+      "confidence": "medium",
+      "sources": [
+        { "name": "Giga character roundup", "url": "https://www.giga.de/games/gta-6-hinter-lucia-und-jason-verbirgt-sich-ein-ganzes-netz-aus-schmugglern-rappern-und-gangstern--01KS5JZJ9GAH244XV9EMC9K4XY" },
+        { "name": "KeenGamer Cartel Heist", "url": "https://www.keengamer.com/articles/guides/gta-6-cartel-heist-walkthrough-how-to-get-the-perfect-heist-and-save-nicole/" },
+        { "name": "The Games Wiki Cartel Heist", "url": "https://thegameswiki.com/gta6/wiki/the-cartel-heist" },
+        { "name": "The Games Wiki gangs", "url": "https://thegameswiki.com/gta6/wiki/gangs-and-factions" }
+      ],
+      "caveats": "The crew roster and the planning room come from the AI-assisted wiki and the heist walkthrough; Raul himself is described by the Giga roundup. Late-game story: published behind the major-spoiler shield.",
+      "photo": { "status": "wanted", "wanted": "One wide in-game screenshot (16:9, at least 1280 px wide, no HUD): the crew's planning room in the Stockyard, or Raul at the planning table. Avoid shots of the Chapter 3 finale (spoilers).", "file": "factions/bautista-heist-crew.webp" }
+    },
+    "boobie-ike-empire": {
+      "name": "Boobie Ike's Empire",
+      "checked": "2026-12-28",
+      "confidence": "high",
+      "sources": [
+        { "name": "Rockstar Games Boobie page", "url": "https://www.rockstargames.com/VI/boobie" },
+        { "name": "Giga character roundup", "url": "https://www.giga.de/games/gta-6-hinter-lucia-und-jason-verbirgt-sich-ein-ganzes-netz-aus-schmugglern-rappern-und-gangstern--01KS5JZJ9GAH244XV9EMC9K4XY" },
+        { "name": "The Games Wiki gangs", "url": "https://thegameswiki.com/gta6/wiki/gangs-and-factions" }
+      ],
+      "caveats": "Left out on purpose: DWNPLY and Cash City, Kordell Grant's crew, FAP, Captain Mendez's team, Allied Crystal and High Rollerz (single AI-assisted wiki each).",
+      "photo": { "status": "wanted", "wanted": "One wide in-game screenshot (16:9, at least 1280 px wide, no HUD): the Jack of Hearts exterior at night, neon sign lit.", "file": "factions/boobie-ike-empire.webp" }
+    }
+  }
+}

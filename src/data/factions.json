@@ -1,0 +1,347 @@
+{
+  "updated": "2027-01-02",
+  "entries": [
+    {
+      "id": "la-polilla-negra",
+      "name": "La Polilla Negra",
+      "aka": "The Black Moth",
+      "kind": "gang",
+      "color": "#C77DFF",
+      "monogram": "LPN",
+      "tagline": "Colombia's biggest cartel keeps its Leonida office on the Watson Bay waterfront.",
+      "summary": "In the game's Gangs menu, La Polilla Negra (Spanish for the black moth) is Colombia's largest and most dangerous drug cartel: former paramilitaries, distributors and enforcers who run global trafficking. Leonida is one of its main ways into the US, so it keeps two high-security hideouts around Watson Bay.",
+      "home": "Watson Bay, Mariana County",
+      "trade": "Drug trafficking, cocaine",
+      "history": [
+        "The Gangs menu presents the cartel as Colombia's largest and most dangerous: a network of former paramilitaries, distributors and enforcers that runs global drug trafficking. Leonida is named as one of its main entry points into the US, and the game gives it two hideouts around Watson Bay.",
+        "That is the whole backstory we could find. No source we checked names a leader, gives a founding year or explains the moth; the name turns up on gold-finish guns and on one very customized SUV."
+      ],
+      "secrets": [
+        { "kind": "loot", "spoiler": "none", "text": "Palmer Fishing Warehouse stores cocaine and a gold La Polilla Negra KZ-59 assault rifle. A GLR40 grenade launcher lies on the ground floor, a Crowex Octane Elite watch is in there too, and the cash safe upstairs holds roughly $3,000 to $3,700 according to guides." },
+        { "kind": "loot", "spoiler": "none", "text": "Watson Bay Safehouse holds the cartel's own VF-G1: a suppressed rifle with a golden finish and the cartel insignia, suppressor and optic already fitted, and a fixed configuration. Add a B&G Ark Royal Quantum watch, a cash safe, grenades and sticky bombs, and cocaine on the kitchen counter." },
+        { "kind": "loot", "spoiler": "none", "text": "The Black Moth Kamacho, a customized Canis Kamacho off-road SUV, waits in the safehouse garage and has no tracker. Guides report that Moses at the Port Gellhorn garage pays $16,315 for it, or registers it to you for $6,700 if you want to keep it." },
+        { "kind": "detail", "spoiler": "none", "text": "Both hideouts are rated high security and restock after a cooldown, so one trip covers both and the cartel can be robbed again. At the safehouse, guards cover the driveway gate, the rear and the outdoor stairs; the ground floor is locked, so guides go in through the upper floor." },
+        { "kind": "detail", "spoiler": "none", "text": "One source calls La Polilla Negra the only foreign cartel with hideouts on the map. Robbing it also counts toward the Pest Control trophy, which wants at least one operation from each of the nine groups." },
+        { "kind": "story", "spoiler": "mild", "text": "Later in the story Andrea mentions that the cartel moves drugs through a warehouse. One guide says this unlocks a robbery opportunity on the pause map." },
+        { "kind": "story", "spoiler": "major", "text": "The Chapter 3 finale, The Cartel Heist, has Raul's crew rob the Sinfrontera National Bank. In the setup mission The Missing Link they capture Monty, a La Polilla Negra enforcer, and interrogate him to learn the bank's details." },
+        { "kind": "theory", "spoiler": "major", "text": "Unconfirmed: one wiki says the cartel launders money through the bank and that Nicole Park, the crew's bank-security expert, used to work cartel protection. A detailed walkthrough mentions neither, so treat the cartel-owns-the-bank idea as a rumor until a second source agrees." }
+      ],
+      "hideouts": [
+        { "name": "Palmer Fishing Warehouse", "area": "Bobcat Key, west of Watson Bay", "note": "Abandoned warehouse on a tiny island, reached by a bridge: cocaine, an upstairs safe and the gold KZ-59 rifle." },
+        { "name": "Watson Bay Safehouse", "area": "Edge of Watson Bay", "note": "Large waterfront house where, per one guide, senior members plan operations; guarded, with the VF-G1 rifle and the Kamacho inside." }
+      ],
+      "image": {
+        "src": "factions/la-polilla-negra.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "A candlelit altar on a speckled stone table: a bearded saint statue in a dark red robe holding a palm leaf and a scroll, a bronze bust of a woman, a skull resting on a book, a rolled parchment and tall white candles in brass holders, set against a rusty corrugated wall with a green map and a whiteboard that carries a black angular drawing.",
+        "caption": "Concept image by Vice City Hub, not an in-game screenshot."
+      },
+      "confidence": "high",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "kingfishers",
+      "name": "Kingfishers",
+      "aka": null,
+      "kind": "gang",
+      "color": "#39FF14",
+      "monogram": "KF",
+      "tagline": "Swamp royalty with a crowned alligator, a cocaine pipeline and an RV park for a throne room.",
+      "summary": "Smugglers from the Grassrivers swamps who use their knowledge of the waterways to move drugs and contraband from the coast into South Leonida. They traffic cocaine and illegal exotic animals, and they are usually the first gang players meet, in Chapter 1.",
+      "home": "Grassrivers swamps",
+      "trade": "Cocaine, exotic animals, contraband",
+      "history": [
+        "The game gives no founding story. Their pitch is local knowledge: they know the swamp well enough to move goods from the coast into South Leonida by waterway.",
+        "The one piece of branding we found is a crowned alligator emblem. One wiki ties the gang to the Everglades smuggling culture of the late 1970s and early 1980s; that is the wiki's reading, not a statement from Rockstar."
+      ],
+      "secrets": [
+        { "kind": "detail", "spoiler": "none", "text": "Fishing Shacks, a cluster of sand islands in Wetman Bay reached by boat, is described as the easiest early robbery; guides put the take at $4,000 to $16,000. One guide says the storage shed is where the gang skins a crocodile, bodies on the sand carry extra cash and a weapons locker returns the W-22 if you lose it." },
+        { "kind": "detail", "spoiler": "none", "text": "Manatee Motel, south of Hamlet, can start with a loose tiger attacking a man inside, so you may arrive mid-fight. One guide says killing the tiger brings a truck of Kingfishers and then the police, and that picking up the Laird 350 sniper rifle yourself unlocks it permanently." },
+        { "kind": "loot", "spoiler": "none", "text": "Each hideout has its own Kingfishers-branded gun: a suppressed W-22 small-game rifle on the kitchen counter at Fishing Shacks, an Akulus revolver on a bed in the orange-and-white RV at Sunrise RV Park, and a Laird 350 scoped sniper rifle in an open gun case at Manatee Motel." },
+        { "kind": "detail", "spoiler": "none", "text": "Sunrise RV Park, on the north shore of Cottonmouth Lake, is packed with guards, and one guide says it is available only in Chapter 2." },
+        { "kind": "story", "spoiler": "mild", "text": "One wiki says Gone Fishing, the intro mission at Sunrise RV Park, has the Kingfishers capture Donnie, and Jason rescues him." }
+      ],
+      "hideouts": [
+        { "name": "Fishing Shacks", "area": "Wetman Bay", "note": "Sand islands with a main shack and a storage shed: cocaine, a suppressed rifle and no safe." },
+        { "name": "Sunrise RV Park", "area": "North shore of Cottonmouth Lake", "note": "Heavily guarded camp with cocaine, two safes and a revolver on a bed." },
+        { "name": "Manatee Motel", "area": "South of Hamlet", "note": "Cash from exotic-animal buyers, a sniper rifle and one very unhappy tiger." }
+      ],
+      "image": null,
+      "confidence": "high",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "kolt-and-associates",
+      "name": "Kolt & Associates",
+      "aka": null,
+      "kind": "gang",
+      "color": "#FF9F1C",
+      "monogram": "K&A",
+      "tagline": "A criminal clan with a bowling alley, a boatyard and a very busy motel.",
+      "summary": "A criminal clan from Port Gellhorn that runs the illegal painkiller trade along Leonida's Gulf Coast. Their hideouts are where the pills get dealt, with weed farmed on the side.",
+      "home": "Port Gellhorn, Kelly County",
+      "trade": "Illegal painkillers, weed",
+      "history": [
+        "The menu calls them a criminal clan rather than a street gang. Beyond that, the sources we checked give no names, no founding date and no boss: the group is defined by its product."
+      ],
+      "secrets": [
+        { "kind": "detail", "spoiler": "none", "text": "Five hideouts: Kingpin Bowling, June Warehouse (weapons), La Cascara Motel (pill dealing plus a weed farm), Brooks Boatworks and a Stash House." },
+        { "kind": "loot", "spoiler": "none", "text": "La Cascara Motel is the big payday; guides put the haul at $21,600 to $47,200." },
+        { "kind": "detail", "spoiler": "none", "text": "One guide says the Stash House first shows up on the map as a Kolt entry and becomes the Stash House once you discover it." },
+        { "kind": "detail", "spoiler": "none", "text": "Walkthroughs cannot agree on the name: some write Kolts, while the in-game tooltip says Kolt." }
+      ],
+      "hideouts": [
+        { "name": "Kingpin Bowling", "area": null, "note": "Bowling-alley hideout and one of five Kolt bases." },
+        { "name": "June Warehouse", "area": null, "note": "Warehouse stocked with weapons." },
+        { "name": "La Cascara Motel", "area": null, "note": "Pill dealing plus a weed farm; the richest raid." },
+        { "name": "Brooks Boatworks", "area": null, "note": "Boatyard hideout used as a Kolt base." },
+        { "name": "Stash House", "area": null, "note": "Shows up as a Kolt entry on the map until you discover it." }
+      ],
+      "image": null,
+      "confidence": "high",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "m7",
+      "name": "M7",
+      "aka": null,
+      "kind": "gang",
+      "color": "#FF3B5C",
+      "monogram": "M7",
+      "tagline": "Face tattoos, extortion and a boss known for homemade pizza.",
+      "summary": "A Salvadoran gang based in Hamlet, known for face tattoos, extreme violence, extortion and meth dealing. The compound doubles as a junkyard, and a weed grow sits far to the north near the mountain.",
+      "home": "Hamlet",
+      "trade": "Meth, extortion",
+      "history": [
+        "The boss is Terro, a Salvadoran-American with a shaved head and extensive tattoos, including on his face. His central tattoo reads Marabunta, and his lieutenants are Viper and Bones.",
+        "The GTA wiki links M7 to the Marabunta Grande gang from GTA V. The game itself only ever says M7, so treat that link as a reading, not an official statement."
+      ],
+      "secrets": [
+        { "kind": "detail", "spoiler": "none", "text": "Terro is voiced by G. K. Umeh and is known for making pizza at home. His name may be a nickname rather than a birth name." },
+        { "kind": "story", "spoiler": "major", "text": "In the mission South Leonida Real Estate, Lucia and Mia wreck an M7 house with an excavator and are captured by Viper's men. Mia talks her way out by offering to help relocate the gang's headquarters. Then Viper tries a coup at a house on Formosa Avenue: Bones is killed, Terro is shot in the leg and Lucia holds the gang off. Terro ends up paying Mia for the house." }
+      ],
+      "hideouts": [
+        { "name": "M7 Compound and Nova Auto Junkyard", "area": "Hamlet", "note": "Drugs and cash in the gang's home base." },
+        { "name": "Weed Grow", "area": "Far north, outside Millport", "note": "Remote grow near the mountain." },
+        { "name": "Lake Tallaloko compound", "area": "East shore of Lake Tallaloko", "note": "Fenced compound that one guide lists as a robbery opportunity." }
+      ],
+      "image": null,
+      "confidence": "high",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "final-chapter-mc",
+      "name": "Final Chapter MC",
+      "aka": null,
+      "kind": "gang",
+      "color": "#FFE135",
+      "monogram": "FC",
+      "tagline": "Veterans' charity in public, meth lab north of Belville.",
+      "summary": "An outlaw motorcycle club in Ambrosia that markets itself as a family-friendly, patriotic club running charity events for veterans, while it deals meth, extorts and runs racketeering on the side.",
+      "home": "Ambrosia, Kelly County",
+      "trade": "Meth, extortion, racketeering",
+      "history": [
+        "Rockstar's Ambrosia reveal on May 6, 2025 showed a biker gang without naming it; the released game names the club Final Chapter.",
+        "The vests in an official screenshot appear to show a 1982 date and an Ambrosia rocker, which would point to a founding year. That is read from the vest, not a stated fact."
+      ],
+      "secrets": [
+        { "kind": "detail", "spoiler": "none", "text": "Four hideouts, four different crimes: a meth lab (Farm Fix), a bar with a members-only back room (Biker Hideout), money laundering at Hog Stars Garage and cocaine distribution at Irons Building Supply." },
+        { "kind": "loot", "spoiler": "none", "text": "Farm Fix Meth Lab is the richest raid; one guide gives $22,500 to $37,600 and another $16,500 to $30,600. One wiki also lists unique guns at the last two hideouts, a Final Chapter Shortstraw and a KVGA-12." },
+        { "kind": "theory", "spoiler": "none", "text": "Rumor: one player capture from November 26, 2026 appears to show a second biker club, Devil's Dozen MC. It has no hideouts and no menu entry, a rivalry with Final Chapter is fan speculation, and the source notes that Rockstar has announced no story DLC." }
+      ],
+      "hideouts": [
+        { "name": "Farm Fix Meth Lab", "area": "North of Belville", "note": "The club's meth lab." },
+        { "name": "Biker Hideout", "area": null, "note": "A bar with a members-only back room." },
+        { "name": "Hog Stars Garage", "area": "Acacia Street, next to a car wash", "note": "Money laundering front." },
+        { "name": "Irons Building Supply", "area": null, "note": "Cocaine distribution behind a building-supply sign." }
+      ],
+      "image": null,
+      "confidence": "high",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "san4san",
+      "name": "San4San",
+      "aka": null,
+      "kind": "gang",
+      "color": "#00E5FF",
+      "monogram": "S4S",
+      "tagline": "Vice City's old guard: they record tracks and move cocaine from the same studio.",
+      "summary": "One of Vice City's oldest criminal crews, based in La Perle with ties to the music scene and the drug trade. Their name first appeared on jewelry in Trailer 1 in December 2023.",
+      "home": "La Perle, Vice City",
+      "trade": "Cocaine, weed, music",
+      "history": [
+        "The game describes San4San as one of the city's longest-established criminal groups, based in La Perle and tied to the music scene as well as the drug trade. One wiki also puts their territory in the Stockyard and Rockridge.",
+        "The name first appeared on a piece of jewelry in Trailer 1, in December 2023."
+      ],
+      "secrets": [
+        { "kind": "detail", "spoiler": "none", "text": "Sound4Sound Studio is a recording studio and a cocaine hub in one; guides report $8,000 to $18,900 on the raid." },
+        { "kind": "detail", "spoiler": "none", "text": "Two of the five hideouts are fronts: JanJak's Garage (weed) and an Illegal Sneaker Trade run from the back of the Drip Drops store." },
+        { "kind": "detail", "spoiler": "mild", "text": "One wiki says San4San owes Boobie Ike cocaine, which ties the crew to his empire." }
+      ],
+      "hideouts": [
+        { "name": "Sound4Sound Studio", "area": null, "note": "Records tracks and moves cocaine." },
+        { "name": "La Perle Trap House", "area": "La Perle", "note": "Trap house on the crew's home turf." },
+        { "name": "JanJak's Garage", "area": null, "note": "Garage that fronts a weed operation." },
+        { "name": "Parlor Apartments", "area": "Rockridge", "note": "A floor of an apartment block." },
+        { "name": "Illegal Sneaker Trade", "area": null, "note": "Run from the back of the Drip Drops store." }
+      ],
+      "image": null,
+      "confidence": "high",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "ptt-youngins",
+      "name": "PTT Youngin$",
+      "aka": null,
+      "kind": "gang",
+      "color": "#FF2E93",
+      "monogram": "PTT",
+      "tagline": "Loud, viral and reckless: Southside's gang with a content strategy.",
+      "summary": "A newer Southside gang, described as one of the loudest and most socially active crews in the area: viral videos and reckless, unpredictable violence.",
+      "home": "Southside, Vice City",
+      "trade": "Street violence, viral videos",
+      "history": [
+        "The game frames them as a newer Southside crew. The sources we checked give no founding story, leader or colors: what defines the gang is its attitude and its audience."
+      ],
+      "secrets": [
+        { "kind": "detail", "spoiler": "none", "text": "Two hideouts are in the base game: Southside Trap House and Kamar Devon Community Center. The Ultimate Edition adds a bonus raid, the Illegal Goods Store, which does not count toward the Pest Control trophy or 100%." },
+        { "kind": "detail", "spoiler": "none", "text": "Walkthroughs disagree on when that Ultimate Edition raid unlocks, so check your in-game map before planning a route." }
+      ],
+      "hideouts": [
+        { "name": "Southside Trap House", "area": "Southside", "note": "Trap house on the gang's home turf." },
+        { "name": "Kamar Devon Community Center", "area": null, "note": "A community center turned hideout." },
+        { "name": "Illegal Goods Store", "area": null, "note": "Ultimate Edition bonus raid; not needed for Pest Control or 100%." }
+      ],
+      "image": null,
+      "confidence": "high",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "guardia-brothers",
+      "name": "The Guardia Brothers",
+      "aka": null,
+      "kind": "gang",
+      "color": "#3D8BFF",
+      "monogram": "GB",
+      "tagline": "A Cuban crime family with generations of practice and a landmark for a stash house.",
+      "summary": "A multigenerational Cuban mob family working out of Little Cuba and Balsero in Vice City. Drugs, robbery, hijacking, extortion, kidnapping and politics are all part of the family business.",
+      "home": "Little Cuba and Balsero, Vice City",
+      "trade": "Drugs, hijacking, extortion",
+      "history": [
+        "They are described as a family that has done this for generations, with a hand in politics as well as crime. The sources we checked do not name a patriarch or give a founding year.",
+        "Casa Guardia, an old landmark in Little Cuba, serves as their stash house and a staging point for robberies."
+      ],
+      "secrets": [
+        { "kind": "detail", "spoiler": "none", "text": "Saber Shipping Yard and Saber Shipping Facility in Balsero both hold cocaine, and guides report $19,400 to $27,000 at Casa Guardia." }
+      ],
+      "hideouts": [
+        { "name": "Saber Shipping Yard", "area": "Balsero", "note": "Cocaine stored at the docks." },
+        { "name": "Saber Shipping Facility", "area": "Balsero", "note": "Second shipping base with more cocaine." },
+        { "name": "Casa Guardia", "area": "Little Cuba", "note": "Old landmark used as a stash house and staging point." }
+      ],
+      "image": null,
+      "confidence": "high",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "heder-smuggling-crew",
+      "name": "Brian Heder's Crew",
+      "aka": null,
+      "kind": "crew",
+      "color": "#00D4AA",
+      "monogram": "BH",
+      "tagline": "A smuggler from the Keys' glory days, a boat yard and a long tab of favors.",
+      "summary": "Brian Heder is a classic drug runner from the Keys' smuggling heyday who now lets his crew do the dirty work. He still moves product through his boat yard, Brian's Boat Works and Marina, which he runs with his third wife Lori.",
+      "home": "Leonida Keys",
+      "trade": "Drug running, shakedowns",
+      "history": [
+        "Rockstar's own page says Brian looks like a beach bum but moves like a great white shark, and jokes that he hauled so much marijuana by plane that he could make Leonida levitate.",
+        "Jason Duval works for Brian: he drives drug runs and helps with local shakedowns, and in exchange he lives rent-free in one of Brian's properties. Jason's best friend Cal Hampton also works for Brian and is described as paranoid and loyal."
+      ],
+      "secrets": [
+        { "kind": "detail", "spoiler": "none", "text": "Brian avoids dealing with customers directly and leaves the rough work to his crew. Lori, his third wife, helps run the boat yard and serves sangria, according to Rockstar's page." },
+        { "kind": "story", "spoiler": "mild", "text": "One wiki lists Brian's pilot Donnie among the crew and has the Kingfishers capture him in the intro mission Gone Fishing, where Jason rescues him." }
+      ],
+      "hideouts": [
+        { "name": "Brian's Boat Works and Marina", "area": "Leonida Keys", "note": "Boat yard and marina where Brian still moves product." }
+      ],
+      "image": null,
+      "confidence": "high",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "bautista-heist-crew",
+      "name": "Raul Bautista's Crew",
+      "aka": null,
+      "kind": "crew",
+      "color": "#F5F5F5",
+      "monogram": "RB",
+      "tagline": "One veteran bank robber, a planning room in the Stockyard and a very long to-do list.",
+      "summary": "Raul Bautista is an experienced Vice City bank robber who is always looking for his next big score. His crew plans jobs from a room in the Stockyard; Felipe, Andrea and bank-security expert Nicole Park are among the regulars.",
+      "home": "Vice City, Stockyard",
+      "trade": "Bank heists",
+      "history": [
+        "Raul is described as an experienced bank robber who never stops looking for the next big score. His crew plans its jobs from a room in the Stockyard."
+      ],
+      "secrets": [
+        { "kind": "story", "spoiler": "major", "text": "The Cartel Heist closes Chapter 3: the crew robs the Sinfrontera National Bank after the setup missions Company Property, Hidden Charges, The Missing Link and Safe Word. Walkthroughs put the vault at roughly $10 to $10.5 million in cash stacks." },
+        { "kind": "story", "spoiler": "major", "text": "A vault guard named Lex has the login that disables the alarm. Nicole Park survives only if you pull off the Perfect Heist, with Felipe arriving in time; otherwise she dies in a scripted moment during the emergency escape." }
+      ],
+      "hideouts": [
+        { "name": "Stockyard planning room", "area": "Stockyard, Vice City", "note": "Where the crew plans its jobs." }
+      ],
+      "image": null,
+      "confidence": "medium",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "boobie-ike-empire",
+      "name": "Boobie Ike's Empire",
+      "aka": null,
+      "kind": "crew",
+      "color": "#FF00FF",
+      "monogram": "BI",
+      "tagline": "A strip club, a record label and a hit that never comes.",
+      "summary": "Boobie Ike is a Vice City local legend with real estate, a strip club called the Jack of Hearts and a recording studio. He backs Only Raw Records with Dre'Quan Priest, and the label needs a hit: club money pays for the studio, and drug money pays for everything else.",
+      "home": "Vice City",
+      "trade": "Nightlife, music, drugs",
+      "history": [
+        "One report describes Boobie Ike as a former street dealer who is portrayed as putting himself first when money is involved.",
+        "Dre'Quan Priest, a small-time musician and Boobie's business partner, handles the label's deals and signed the rap duo Real Dimez, Bae-Luxe and Roxy. DWNPLY, a local rapper, previously had a hit with them."
+      ],
+      "secrets": [
+        { "kind": "detail", "spoiler": "none", "text": "Bae-Luxe and Roxy of Real Dimez have known each other since high school and once collected protection money from dealers, before turning to music and signing with Only Raw Records." }
+      ],
+      "hideouts": [
+        { "name": "Jack of Hearts", "area": "Vice City", "note": "Strip club owned by Boobie; its cash pays for the studio." }
+      ],
+      "image": null,
+      "confidence": "high",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "other-criminals",
+      "name": "Other Criminals",
+      "aka": "Independents",
+      "kind": "other",
+      "color": "#9AA4B2",
+      "monogram": "OC",
+      "tagline": "Everyone else who thought crime might pay: weed farms, meth fronts and a mansion.",
+      "summary": "The ninth group in the Gangs menu is a catch-all for small independent crews that belong to none of the eight gangs. Guides count 13 of the 39 operations here, and one guide lists 16 places under the name.",
+      "home": "Across Leonida",
+      "trade": "Weed, meth, assorted fronts",
+      "history": [
+        "The sources we checked give no boss, territory or emblem for this group: it is simply the menu entry for the small independent crews. It still counts, because the Pest Control trophy wants one raid from each of the nine groups."
+      ],
+      "secrets": [
+        { "kind": "detail", "spoiler": "none", "text": "Names listed under Other Criminals in one guide include Vespucci Mansion, Mill Station Radar Base, Exotic Animals Front, Cigar Import Front, Industrial Weed Grow, Gas Station Meth Front, Moonstone Boutique and one entry simply called Strange Noises. The guide gives no details for any of them." }
+      ],
+      "hideouts": [],
+      "image": null,
+      "confidence": "medium",
+      "checked": "2026-12-28"
+    }
+  ]
+}

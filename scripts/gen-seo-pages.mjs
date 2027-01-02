@@ -184,6 +184,7 @@ ${ag.length ? `<ul class="list">${ag.map((a) => `<li class="card"><b style="colo
     archive: 'Every story we have published, one page each.',
     document: 'Every car, bike and boat in one searchable database.',
     guides: 'Walkthroughs, Easter eggs, collectibles, tips, cheats, safe codes and glitches. Spoiler-shielded.',
+    factions: 'Every gang and crew of GTA VI: who they are, where they hide, what they trade and what they keep secret. Spoiler-shielded.',
     investigations: 'Unsolved GTA VI mysteries on a shared evidence board with red strings, annotations and verification tags.',
     community: 'Forum, streams, podcasts and listings by the community.',
     rp: 'GTA RP servers, jobs, factions and mods.',

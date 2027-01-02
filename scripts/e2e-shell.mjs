@@ -186,7 +186,7 @@ async function go(page, p, { tap = false } = {}) {
 const STORY = fs.readdirSync(path.join(DIST, 'n')).filter((d) => /^\d+-/.test(d)).sort().pop();
 
 const SECTIONS = [
-  ['/vicecityhub/document.html', 'React'], ['/vicecityhub/guides.html', 'React'], ['/vicecityhub/community.html', 'React'], ['/vicecityhub/market.html', 'React'],
+  ['/vicecityhub/document.html', 'React'], ['/vicecityhub/guides.html', 'React'], ['/vicecityhub/factions.html', 'React'], ['/vicecityhub/community.html', 'React'], ['/vicecityhub/market.html', 'React'],
   ['/vicecityhub/rp.html', 'React'], ['/vicecityhub/agents.html', 'React'],
   ['/vicecityhub/index.html', 'React'], ['/vicecityhub/news.html', 'React'],
   ['/vicecityhub/n/', 'static'], ...(STORY ? [[`/vicecityhub/n/${STORY}/`, 'static']] : []),
@@ -604,7 +604,7 @@ async function scenarioMenu(browser) {
 // The sitewide header used to wrap into two rows at 360 px (the logo is 237 px wide), the static pages scrolled sideways at
 // 340 px and below, and a few pages (home at 320 px, the agent API page everywhere) were wider than the screen.
 async function scenarioPhoneLayout(browser) {
-  const PAGES = [['React', 'index.html'], ['React', 'guides.html'], ['React', 'agents.html'], ['static', 'supporters/'], ['static', 'alley/']];
+  const PAGES = [['React', 'index.html'], ['React', 'guides.html'], ['React', 'factions.html'], ['React', 'agents.html'], ['static', 'supporters/'], ['static', 'alley/']];
   for (const width of [320, 360, 375, 412]) {
     const ctx = await newContext(browser, { mobile: true, width });
     for (const [kind, p] of PAGES) {

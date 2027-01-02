@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { validateFile } from './lib/guides-schema.mjs';
+import { validateFile as validateFactionsFile, validateProvenance as validateFactionsProvenance } from './lib/factions-schema.mjs';
 
 const DIST = 'dist';
 const cfg = JSON.parse(readFileSync('site.config.json', 'utf8'));
@@ -132,6 +133,32 @@ check('guides.html: H1 + canonical', read('guides.html').includes('<h1') && read
     !!idx && idx.count === guides.entries.length && Array.isArray(idx.items) && idx.items.length === guides.entries.length && idx.items.every((i) => ids.has(i.id)),
     idx ? `${idx.items?.length} items` : 'missing or not valid JSON');
   check('data/guides-search.json: no sources, evidence or addresses', !!idx && !/https?:\/\//i.test(idxRaw) && !/"sources"|"evidence"/.test(idxRaw));
+}
+// Factions: one page, data validated, every dossier reachable for crawlers, the pictures deployed, and no source address leaks into the build
+check('sitemap lists factions.html', sm.includes('/factions.html'));
+check('factions.html: H1 + canonical', read('factions.html').includes('<h1') && read('factions.html').includes('rel=\"canonical\"'));
+{
+  const factions = JSON.parse(readFileSync('src/data/factions.json', 'utf8'));
+  const prov = JSON.parse(readFileSync('docs/factions-provenance.json', 'utf8'));
+  const problems = [...validateFactionsFile(factions), ...validateFactionsProvenance(prov, factions)];
+  check(`factions data: ${factions.entries.length} entries valid (schema, provenance, no sources in the published file)`, problems.length === 0, problems.slice(0, 3).join(' | '));
+  const f = read('factions.html');
+  const missing = factions.entries.filter((e) => !f.includes(`#${e.id}`));
+  check('factions.html: <noscript> index links every faction', missing.length === 0, missing.slice(0, 3).map((e) => e.id).join(', '));
+  check('factions.html: ItemList + about in JSON-LD', f.includes('"@type":"ItemList"') && f.includes('Grand Theft Auto VI'));
+  const pics = factions.entries.filter((e) => e.image);
+  const noPic = pics.filter((e) => !existsSync(join(DIST, e.image.src)));
+  check(`factions: the ${pics.length} published picture(s) are in dist`, noPic.length === 0, noPic.map((e) => e.image.src).join(', '));
+  const stray = existsSync(join(DIST, 'factions')) ? readdirSync(join(DIST, 'factions')).filter((n) => !/\.(webp|avif)$/.test(n)) : [];
+  check('factions: dist/factions holds pictures only (no page per faction)', stray.length === 0, stray.slice(0, 3).join(', '));
+  // the audit trail stays in the repo: not one source address may appear in anything that is deployed
+  const urls = [...new Set(Object.values(prov.entries).flatMap((e) => e.sources.map((x) => x.url)))];
+  const files = [];
+  const walk = (d) => { for (const n of readdirSync(join(DIST, d), { withFileTypes: true })) { const rel = d ? `${d}/${n.name}` : n.name; if (n.isDirectory()) walk(rel); else if (/\.(js|html|json|txt|xml|css)$/.test(n.name)) files.push(rel); } };
+  walk('');
+  const leaks = [];
+  for (const file of files) { const t = read(file); for (const u of urls) if (t.includes(u)) { leaks.push(`${file}: ${u}`); break; } }
+  check(`factions: none of the ${urls.length} source addresses is in the deployed files`, leaks.length === 0, leaks.slice(0, 3).join(' | '));
 }
 check('sitemap has no noindex pages', !/post\.html|profile\.html|reset-password\.html/.test(sm));
 const rb = read('robots.txt');

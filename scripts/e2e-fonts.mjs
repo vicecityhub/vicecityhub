@@ -69,12 +69,12 @@ const nDir = fs.existsSync(path.join(distDir, 'n'))
   ? fs.readdirSync(path.join(distDir, 'n')).filter((x) => fs.statSync(path.join(distDir, 'n', x)).isDirectory()).sort()[0]
   : null;
 const PAGES = [
-  'index.html', 'guides.html', 'rp.html', 'market.html', 'news.html', 'agents.html', 'community.html', 'document.html',
+  'index.html', 'guides.html', 'factions.html', 'rp.html', 'market.html', 'news.html', 'agents.html', 'community.html', 'document.html',
   'post.html', 'profile.html', 'supporters/', 'map/', 'alley/', nDir ? `n/${nDir}/` : null,
 ].filter((p) => p && (p.endsWith('/') ? fs.existsSync(path.join(distDir, p, 'index.html')) : fs.existsSync(path.join(distDir, p))))
   .filter((p) => !only || only.some((o) => p.includes(o)));
 const WIDTHS = quick ? [390, 1280] : [390, 820, 1024, 1280];
-const SHOTS = new Set(['index.html', 'guides.html', 'rp.html', 'market.html', 'supporters/']);
+const SHOTS = new Set(['index.html', 'guides.html', 'factions.html', 'rp.html', 'market.html', 'supporters/']);
 const RP_TABS = ['LEONIDA FILES', 'IDENTITY FORGE', 'MOD VAULT', 'STORE DISTRICT', 'COMMUNITY BOARD', 'SERVER INTEL'];
 
 // Static pages name their fonts and images by the address of the real site; serve those from dist/ too, otherwise the headings fall back to
@@ -212,6 +212,21 @@ for (const pg of PAGES) {
           await page.waitForTimeout(700);
           push(`rp:${t}`, await measure());
           if (w === 390 || w === 1280) await snap(page, `rp-${t.replace(/ /g, '_')}-${w}`);
+        }
+      }
+      if (pg === 'factions.html') {
+        const tabs = await page.locator('[role="tab"]').allInnerTexts();
+        for (const t of tabs) {
+          await page.locator('[role="tab"]', { hasText: t.trim() }).first().click({ timeout: 3000 }).catch(() => {});
+          await page.waitForTimeout(600);
+          push(`factions:${t.trim().replace(/\s+/g, ' ').slice(0, 20)}`, await measure());
+        }
+        const card = page.locator('#factions-panel article button').first();
+        if (await card.count()) {
+          await card.click({ timeout: 3000 }).catch(() => {});
+          await page.waitForTimeout(600);
+          push('factions:modal', await measure());
+          if (w === 390 || w === 1280) await snap(page, `factions-modal-${w}`);
         }
       }
       if (pg === 'guides.html') {

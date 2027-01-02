@@ -195,7 +195,7 @@ test('wiring: Edge Function, client types and both widgets know about guides', (
   assert.match(fn, /category === "guides"/);
   assert.match(fn, /mergeGuideMatches\(matches, cache\.guides/);
   assert.match(fn, /shouldUseWebSearch\(query, matches\.length, webMode, guideFirst\)/);
-  assert.match(fn, /"Pages: [^"]*guides\.html|guides\.html\)\./, 'the model is told the Guides page exists');
+  assert.match(fn, /"Pages: [^"]*guides\.html|guides\.html\)[.,]/, 'the model is told the Guides page exists');
   assert.match(fn, /GUIDES_PROMPT \+\s*languageHint\(query\);/, 'the system prompt carries the guide rules and the answer language');
   assert.match(fn, /function languageHint\(query: string\)[\s\S]*?\\p\{Script=Cyrillic\}[\s\S]*?Russian/, 'a Cyrillic question gets a Russian answer, not English or Spanish');
   assert.match(fn, /analysis && guideFirst[\s\S]*?guideTopicCluster\(query\) \?\? "Game Guides"/, 'guide questions are filed under one canonical topic name');

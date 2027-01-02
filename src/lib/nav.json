@@ -15,6 +15,7 @@
       "items": [
         { "href": "document.html", "label": "Vehicles", "key": "document" },
         { "href": "guides.html", "label": "Guides & Easter Eggs", "key": "guides", "badge": "NEW" },
+        { "href": "factions.html", "label": "Factions", "key": "factions", "badge": "NEW" },
         { "href": "investigations.html", "label": "Investigations", "key": "investigations", "badge": "NEW" }
       ]
     },

@@ -17,7 +17,7 @@ import { useToasts } from './layout/useToasts';
 
 interface LayoutProps {
   children: React.ReactNode;
-  activePage: 'home' | 'news' | 'market' | 'document' | 'guides' | 'investigations' | 'community' | 'profile' | 'rp' | 'agents';
+  activePage: 'home' | 'news' | 'market' | 'document' | 'guides' | 'factions' | 'investigations' | 'community' | 'profile' | 'rp' | 'agents';
 }
 
 /**

@@ -42,6 +42,11 @@ export default function agentSurface(): Plugin {
   const guides = (): { id: string; category: string; title: string; summary: string }[] =>
     readJson<{ entries: { id: string; category: string; title: string; summary: string }[] }>(join(root, 'src', 'data', 'guides.json'))?.entries || [];
 
+  // Factions: same idea, the dossiers live in a JavaScript app (tabs, a modal), so crawlers without scripts get the index here. No source addresses: the data file has none.
+  const FACTION_KINDS: [string, string][] = [['gang', 'Street gangs'], ['crew', 'Story crews'], ['other', 'Independents']];
+  const factions = (): { id: string; name: string; kind: string; tagline: string; summary: string }[] =>
+    readJson<{ entries: { id: string; name: string; kind: string; tagline: string; summary: string }[] }>(join(root, 'src', 'data', 'factions.json'))?.entries || [];
+
   // donations: purpose text comes from the generated public/data/donate.json (itself mirrored from the live /v1/donate)
   const DON_PURPOSE = readJson<{ purpose?: string }>(join(root, 'public', 'data', 'donate.json'))?.purpose
     || "Donations go to developing AI projects (the Hub's agent-ready tooling, open public APIs and autonomous agents) and to the benefit of AI development in general.";
@@ -83,6 +88,15 @@ export default function agentSurface(): Plugin {
       g.push({
         '@type': 'ItemList', '@id': `${url}#list`, numberOfItems: all.length,
         itemListElement: GUIDE_SECTIONS.map(([c, label], i) => ({ '@type': 'ListItem', position: i + 1, name: `${label} (${all.filter((e) => e.category === c).length})`, url: `${url}#${c}` })),
+      });
+      const node = g.find((x) => x['@id'] === `${url}#page`);
+      if (node) node.about = { '@type': 'VideoGame', name: 'Grand Theft Auto VI' };
+    }
+    if (page.feed === 'factions') {
+      const all = factions();
+      g.push({
+        '@type': 'ItemList', '@id': `${url}#list`, numberOfItems: all.length,
+        itemListElement: all.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.name, description: clip(e.tagline, 200), url: `${url}#${e.id}` })),
       });
       const node = g.find((x) => x['@id'] === `${url}#page`);
       if (node) node.about = { '@type': 'VideoGame', name: 'Grand Theft Auto VI' };
@@ -164,6 +178,10 @@ export default function agentSurface(): Plugin {
     if (page.feed === 'guides') {
       data += GUIDE_SECTIONS.map(([c, label]) => `<section><h2>${esc(label)}</h2><ul>${guides().filter((e) => e.category === c)
         .map((e) => `<li><a href="${esc(`${SITE}/${page.file}#${e.id}`)}">${esc(e.title)}</a> — ${esc(clip(e.summary, 220))}</li>`).join('')}</ul></section>`).join('');
+    }
+    if (page.feed === 'factions') {
+      data += FACTION_KINDS.map(([k, label]) => `<section><h2>${esc(label)}</h2><ul>${factions().filter((e) => e.kind === k)
+        .map((e) => `<li><a href="${esc(`${SITE}/${page.file}#${e.id}`)}">${esc(e.name)}</a> — ${esc(clip(e.summary, 240))}</li>`).join('')}</ul></section>`).join('');
     }
     if (page.feed === 'catalog') {
       const rows = feed('catalog').slice(0, 40).map((i) => `<li>${esc(i.title)} — ${esc(i.kind)} — ${typeof i.price_usd === 'number' ? '$' + Number(i.price_usd).toFixed(2) : esc(i.price_note || 'price on request')} — SKU ${esc(i.sku)}</li>`).join('');
